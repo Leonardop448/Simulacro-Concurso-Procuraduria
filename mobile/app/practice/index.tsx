@@ -47,7 +47,15 @@ export default function PracticeConfigScreen() {
         <View className="mb-6">
           <Text className="text-lg font-semibold mb-3 text-gray-700">Nivel de Cargo</Text>
           <View className="flex-row flex-wrap gap-2">
-            {CARGOS.map((c) => (\n              <TouchableOpacity\n                key={c.value}\n                onPress={() => setCargo(c.value)}\n                className={`px-4 py-2 rounded-full border ${cargo === c.value ? 'bg-blue-900 border-blue-900' : 'bg-white border-gray-300'}`}\n              >\n                <Text className={cargo === c.value ? 'text-white' : 'text-gray-600'}>{c.label}</Text>\n              </TouchableOpacity>\n            ))}
+            {CARGOS.map((c) => (
+              <TouchableOpacity
+                key={c.value}
+                onPress={() => setCargo(c.value)}
+                className={`px-4 py-2 rounded-full border ${cargo === c.value ? 'bg-blue-900 border-blue-900' : 'bg-white border-gray-300'}`}
+              >
+                <Text className={cargo === c.value ? 'text-white' : 'text-gray-600'}>{c.label}</Text>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
 
