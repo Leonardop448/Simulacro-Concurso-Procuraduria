@@ -1,7 +1,7 @@
 # Etapa 1: Build de dependencias
 FROM node:20-alpine AS builder
 WORKDIR /app
-COPY package-backend.json package.json
+COPY package.json package.json
 COPY server.js server.js
 COPY questions-seed.json questions-seed.json
 RUN npm install --production
