@@ -25,14 +25,26 @@ export interface Question {
   vigencia_normativa: string; // Formato YYYY-MM-DD
 }
 
+export type ExamMode = 'simulacro' | 'estudio';
+
+export interface PracticeConfig {
+  mode: ExamMode;
+  type: 'conocimientos' | 'comportamentales' | 'general';
+  cargo?: NivelCargo;
+  eje?: EjeTematico;
+  limit: number;
+}
+
 export interface ExamAttempt {
   id: string;
   userId: string;
   score: number;
   totalQuestions: number;
+  correctAnswers: number;
   percentage: number;
   passed: boolean;
-  isPaid: boolean; // Controla si pagó los $5.000 COP para ver correcciones
+  isPaid: boolean;
+  tipoPrueba: string;
   answers: {
     questionId: string;
     selectedOption: OpcionClave;

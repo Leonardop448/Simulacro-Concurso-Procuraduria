@@ -20,39 +20,28 @@ class ApiService {
 
       return await response.json();
     } catch (error) {
-      console.warn(`[ApiService] Usando modo offline/fallback para ${endpoint}:`, error);
+      console.warn(`[ApiService] Error en ${endpoint}:`, error);
       throw error;
     }
   }
 
-  // Obtener preguntas desde Easypanel
-  async getQuestions(cargo?: string): Promise<Question[]> {
-    try {
-      const query = cargo ? `?cargo=${cargo}` : '';
-      return await this.request<Question[]>(`/questions${query}`);
-    } catch (e) {
-      // Retornar semilla de respaldo en caso de no haber conexión al VPS aún
-      return [
-        {
-          id: "PGN-001",
-          ejes_tematicos: ["constitucional", "nucleo_basico"],
-          nivel_cargo: ["profesional", "asesor", "tecnico", "asistencial"],
-          enunciado: "De acuerdo con la Constitución Política de Colombia y el régimen disciplinario, la Procuraduría General de la Nación ejerce el control disciplinario...",
-          opciones: {
-            A: "Los Ministros de Despacho",
-            B: "Los miembros del Congreso de la República",
-            C: "Los gobernadores y alcaldes de ciudades capitales",
-            D: "Los directores de departamentos administrativos"
-          },
-          respuesta_correcta: "B",
-          retroalimentacion_normativa: "Conforme al artículo 277 de la Constitución Política y la Ley 1952 de 2019...",
-          vigencia_normativa: "2026-11-30"
-        }
-      ];
-    }
+  // Obtener preguntas filtradas y aleatorias
+  async getQuestions(params: {
+    type?: 'conocimientos' | 'comportamentales';
+    cargo?: string;
+    eje?: string;
+    limit?: number;
+  }): Promise<{ questions: Question[], totalAvailable: number }> {
+    const query = new URLSearchParams();
+    if (params.type) query.append('type', params.type);
+    if (params.cargo) query.append('cargo', params.cargo);
+    if (params.eje) query.append('eje', params.eje);
+    if (params.limit) query.append('limit', params.limit.toString());
+
+    return await this.request<{ questions: Question[], totalAvailable: number }>(`/questions?${query.toString()}`);
   }
 
-  // Enviar examen resuelto para calificación en VPS
+  // Enviar examen resuelto
   async submitExam(answers: { questionId: string; selectedOption: string }[], userId: string): Promise<ExamAttempt> {
     return await this.request<ExamAttempt>('/exams/submit', {
       method: 'POST',
@@ -60,8 +49,12 @@ class ApiService {
     });
   }
 
-  // Registrar comprobante de pago Bancolombia ($5.000 COP)
-  async verifyBancolombiaPayment(paymentData: BancolombiaPaymentRequest): Promise<{ success: boolean; isPaid: boolean; message: string }> {
+  // Verificar pago Bancolombia
+  async verifyBancolombiaPayment(paymentData: {
+    attemptId: string;
+    userPhone: string;
+    transactionReference: string
+  }): Promise<{ success: boolean; isPaid: boolean; message: string }> {
     return await this.request<{ success: boolean; isPaid: boolean; message: string }>('/payments/verify-bancolombia', {
       method: 'POST',
       body: JSON.stringify(paymentData),

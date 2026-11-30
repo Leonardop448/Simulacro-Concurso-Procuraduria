@@ -1,16 +1,20 @@
-import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, ActivityIndicator, Alert } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Question, OpcionClave } from '../../src/types';
 import { apiService } from '../../src/services/apiService';
+import { Question } from '../../src/types';
+import { COLORS } from '../../src/constants/config';
 
-export default function ExamScreen() {
+export default function ExamExecutionScreen() {
+  const { type, cargo, mode, limit } = useLocalSearchParams();
   const router = useRouter();
+
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, OpcionClave>>({});
   const [loading, setLoading] = useState(true);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [showFeedback, setShowFeedback] = useState(false);
 
   useEffect(() => {
     loadQuestions();
@@ -18,23 +22,36 @@ export default function ExamScreen() {
 
   const loadQuestions = async () => {
     try {
-      const data = await apiService.getQuestions();
-      setQuestions(data);
+      setLoading(true);
+      const data = await apiService.getQuestions({
+        type: type as any,
+        cargo: cargo as string,
+        limit: parseInt(limit as string) || 20
+      });
+      setQuestions(data.questions);
     } catch (error) {
-      Alert.alert("Error", "No se pudieron cargar las preguntas desde el VPS.");
+      Alert.alert('Error', 'No se pudieron cargar las preguntas del servidor.');
+      router.back();
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSelectOption = (option: OpcionClave) => {
-    const currentQ = questions[currentIndex];
-    setAnswers({ ...answers, [currentQ.id]: option });
+  const handleSelectOption = (option: string) => {
+    if (showFeedback) return;
+
+    const questionId = questions[currentIndex].id;
+    setAnswers(prev => ({ ...prev, [questionId]: option }));
+
+    if (mode === 'study') {
+      setShowFeedback(true);
+    }
   };
 
-  const handleNext = () => {
+  const nextQuestion = () => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
+      setShowFeedback(false);
     } else {
       finishExam();
     }
@@ -43,115 +60,127 @@ export default function ExamScreen() {
   const finishExam = async () => {
     try {
       setLoading(true);
-      const formattedAnswers = Object.entries(answers).map(([questionId, selectedOption]) => ({
-        questionId,
-        selectedOption,
+      const formattedAnswers = Object.entries(answers).map(([id, option]) => ({
+        questionId: id,
+        selectedOption: option
       }));
 
-      // Simular envío al backend en Easypanel
-      const attempt = await apiService.submitExam(formattedAnswers, "user-demo-id");
+      const result = await apiService.submitExam(formattedAnswers, 'user-123'); // ID harcodeado temporal
 
-      // Navegar a resultados pasando el ID del intento
       router.replace({
         pathname: '/exam/results',
-        params: { attemptId: attempt.id || 'att-local-123', score: String(attempt.score || 80) }
+        params: { result: JSON.stringify(result) }
       });
-    } catch (e) {
-      // Fallback a resultados offline
-      router.replace({
-        pathname: '/exam/results',
-        params: { attemptId: 'att-local-123', score: '80' }
-      });
+    } catch (error) {
+      Alert.alert('Error', 'No se pudo enviar el examen.');
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading || questions.length === 0) {
+  if (loading) {
     return (
-      <SafeAreaView className="flex-1 bg-slate-900 justify-center items-center">
-        <ActivityIndicator size="large" color="#C5A880" />
-        <Text className="text-slate-300 mt-4">Sincronizando preguntas desde el VPS...</Text>
-      </SafeAreaView>
+      <View className="flex-1 justify-center items-center bg-white">
+        <ActivityIndicator size="large" color={COLORS.primary} />
+        <Text className="mt-4 text-gray-500">Cargando simulacro...</Text>
+      </View>
     );
   }
 
-  const currentQ = questions[currentIndex];
-  const selectedOption = answers[currentQ.id];
+  const currentQuestion = questions[currentIndex];
+  if (!currentQuestion) return null;
+
+  const selectedOption = answers[currentQuestion.id];
+  const isCorrect = selectedOption === currentQuestion.respuesta_correcta;
 
   return (
-    <SafeAreaView className="flex-1 bg-slate-900 p-6 justify-between">
-      <ScrollView contentContainerStyle={{ paddingBottom: 20 }}>
-        {/* Barra superior de progreso */}
-        <View className="flex-row justify-between items-center mb-6">
-          <TouchableOpacity onPress={() => router.back()}>
-            <Text className="text-slate-400 font-semibold">← Salir</Text>
-          </TouchableOpacity>
-          <Text className="text-amber-400 font-bold">
-            Pregunta {currentIndex + 1} de {questions.length}
-          </Text>
-          <View className="w-10" />
-        </View>
+    <SafeAreaView className="flex-1 bg-white">
+      {/* Header / Progreso */}
+      <View className="px-4 py-3 border-b border-gray-100 flex-row justify-between items-center">
+        <Text className="font-bold text-gray-400">Pregunta {currentIndex + 1} de {questions.length}</Text>
+        <TouchableOpacity onPress={() => Alert.alert('Salir', '¿Seguro que quieres abandonar?', [{text: 'Cancelar'}, {text: 'Salir', onPress: () => router.back()}])}>
+          <Text className="text-red-500 font-medium">Salir</Text>
+        </TouchableOpacity>
+      </View>
 
+      <ScrollView className="flex-1 px-5 py-4">
         {/* Ejes Temáticos */}
-        <View className="flex-row flex-wrap gap-2 mb-4">
-          {currentQ.ejes_tematicos.map((eje) => (
-            <View key={eje} className="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
-              <Text className="text-xs text-amber-300 capitalize">{eje.replace('_', ' ')}</Text>
+        <View className="flex-row gap-2 mb-4">
+          {currentQuestion.ejes_tematicos.map(eje => (
+            <View key={eje} className="bg-blue-50 px-2 py-1 rounded">
+              <Text className="text-blue-700 text-[10px] uppercase font-bold">{eje.replace('_', ' ')}</Text>
             </View>
           ))}
         </View>
 
         {/* Enunciado */}
-        <View className="bg-slate-800 p-5 rounded-2xl mb-6 border border-slate-700">
-          <Text className="text-white text-base leading-6 font-medium">
-            {currentQ.enunciado}
-          </Text>
-        </View>
+        <Text className="text-lg text-gray-800 leading-7 font-semibold mb-6">
+          {currentQuestion.enunciado}
+        </Text>
 
         {/* Opciones */}
-        <View className="space-y-3">
-          {(['A', 'B', 'C', 'D'] as OpcionClave[]).map((key) => {
-            const isSelected = selectedOption === key;
-            return (
-              <TouchableOpacity
-                key={key}
-                onPress={() => handleSelectOption(key)}
-                className={`p-4 rounded-xl border flex-row items-center mb-3 ${
-                  isSelected
-                    ? 'bg-amber-600/20 border-amber-500'
-                    : 'bg-slate-800 border-slate-700'
-                }`}
-              >
-                <View className={`w-8 h-8 rounded-lg items-center justify-center mr-3 ${
-                  isSelected ? 'bg-amber-600' : 'bg-slate-700'
-                }`}>
-                  <Text className={`font-bold ${isSelected ? 'text-white' : 'text-slate-300'}`}>
-                    {key}
-                  </Text>
-                </View>
-                <Text className={`flex-1 text-sm ${isSelected ? 'text-white font-medium' : 'text-slate-300'}`}>
-                  {currentQ.opciones[key]}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+        {Object.entries(currentQuestion.opciones).map(([key, value]) => {
+          let bgColor = 'bg-white';
+          let borderColor = 'border-gray-200';
+          let textColor = 'text-gray-700';
+
+          if (selectedOption === key) {
+            if (showFeedback) {
+              bgColor = isCorrect ? 'bg-green-50' : 'bg-red-50';
+              borderColor = isCorrect ? 'border-green-500' : 'border-red-500';
+            } else {
+              bgColor = 'bg-blue-50';
+              borderColor = 'border-blue-900';
+            }
+          } else if (showFeedback && key === currentQuestion.respuesta_correcta) {
+            bgColor = 'bg-green-50';
+            borderColor = 'border-green-500';
+          }
+
+          return (
+            <TouchableOpacity
+              key={key}
+              onPress={() => handleSelectOption(key)}
+              disabled={showFeedback}
+              className={`p-4 mb-3 rounded-2xl border-2 flex-row items-center ${bgColor} ${borderColor}`}
+            >
+              <View className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${selectedOption === key ? 'bg-blue-900' : 'bg-gray-100'}`}>
+                <Text className={`font-bold ${selectedOption === key ? 'text-white' : 'text-gray-500'}`}>{key}</Text>
+              </View>
+              <Text className="flex-1 text-gray-700 leading-5">{value}</Text>
+            </TouchableOpacity>
+          );
+        })}
+
+        {/* Retroalimentación en Modo Estudio */}
+        {showFeedback && (
+          <View className={`mt-4 p-5 rounded-3xl border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
+            <Text className={`font-bold text-lg mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
+              {isCorrect ? '¡Correcto!' : 'Respuesta Incorrecta'}
+            </Text>
+            <Text className="text-gray-700 leading-6 mb-3">
+              {currentQuestion.retroalimentacion_normativa}
+            </Text>
+            <Text className="text-gray-500 text-xs font-bold uppercase">
+              Vigencia: {currentQuestion.vigencia_normativa}
+            </Text>
+          </View>
+        )}
       </ScrollView>
 
-      {/* Botón Siguiente / Finalizar */}
-      <View className="pt-4 border-t border-slate-800">
-        <TouchableOpacity
-          onPress={handleNext}
-          disabled={!selectedOption}
-          className={`py-4 rounded-xl items-center ${
-            selectedOption ? 'bg-amber-600 active:bg-amber-700' : 'bg-slate-800 opacity-50'
-          }`}
-        >
-          <Text className="text-white font-bold text-base">
-            {currentIndex < questions.length - 1 ? 'Siguiente Pregunta' : 'Finalizar Simulacro'}
-          </Text>
-        </TouchableOpacity>
+      {/* Footer / Navegación */}
+      <View className="p-5 border-t border-gray-100">
+        {(mode === 'simulacro' || showFeedback) && (
+          <TouchableOpacity
+            onPress={nextQuestion}
+            className="bg-blue-900 p-4 rounded-2xl items-center"
+            style={{ backgroundColor: COLORS.primary }}
+          >
+            <Text className="text-white font-bold text-lg">
+              {currentIndex === questions.length - 1 ? 'FINALIZAR' : 'SIGUIENTE'}
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
     </SafeAreaView>
   );
