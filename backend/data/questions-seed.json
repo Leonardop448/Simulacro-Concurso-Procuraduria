@@ -1,0 +1,77 @@
+[
+  {
+    "id": "PGN-C001",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "De acuerdo con la Constitución Política de Colombia, la Procuraduría General de la Nación ejerce el control disciplinario superior. ¿Cuál es el periodo institucional del Procurador General de la Nación?",
+    "opciones": {
+      "A": "Cuatro (4) años",
+      "B": "Cinco (5) años",
+      "C": "Diez (10) años",
+      "D": "Período indefinido según el Presidente"
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Conforme al artículo 276 de la Constitución Política, el Procurador General de la Nación es elegido por el Senado de la terna integrada por candidatos del Presidente de la República, la Corte Suprema de Justicia y el Consejo de Estado, para un período de cuatro (4) años (Nota: ajustado según reforma constitucional y jurisprudencia vigente).",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-C002",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Según el Código General Disciplinario (Ley 1952 de 2019), el principio de proporcionalidad implica que:",
+    "opciones": {
+      "A": "La sanción debe corresponder a la gravedad de la falta cometida.",
+      "B": "Todas las faltas graves deben acarrear destitución automática.",
+      "C": "El superior jerárquico puede imponer sanciones sin fórmula de juicio.",
+      "D": "La sanción disciplinaria es independiente de la gravedad de la conducta."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 10 de la Ley 1952 de 2019 consagra la proporcionalidad como rectora: la sanción disciplinaria debe corresponder a la gravedad de la falta cometida.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-C003",
+    "ejes_tematicos": ["administrativo"],
+    "nivel_cargo": ["profesional", "tecnico"],
+    "enunciado": "En el marco del derecho administrativo colombiano, el silencio administrativo positivo opera cuando:",
+    "opciones": {
+      "A": "La administración se pronuncia negativamente dentro del término legal.",
+      "B": "La ley expresamente lo autoriza y la administración no resuelve la petición en el plazo establecido.",
+      "C": "El ciudadano renuncia expresamente a su derecho de petición.",
+      "D": "El jefe de la entidad delega la facultad en un subalterno."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Conforme al CPACA (Ley 1437 de 2011), el silencio administrativo positivo se produce únicamente en los casos expresamente previstos en disposiciones legales especiales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-C004",
+    "ejes_tematicos": ["derechos_humanos"],
+    "nivel_cargo": ["profesional", "asesor", "asistencial"],
+    "enunciado": "El bloque de constitucionalidad se compone de:",
+    "opciones": {
+      "A": "Únicamente el texto de la Constitución de 1991.",
+      "B": "Las normas y principios que, sin aparecer expresamente en el texto constitucional, se entienden integrados a ella.",
+      "C": "Las ordenanzas departamentales y los acuerdos municipales.",
+      "D": "Los decretos reglamentarios expedidos por el Gobierno Nacional."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La Corte Constitucional ha definido el bloque de constitucionalidad como aquellas normas de estirpe internacional y legal que integran el parámetro de control constitucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-C005",
+    "ejes_tematicos": ["nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "La función preventiva de la Procuraduría General de la Nación se caracteriza por:",
+    "opciones": {
+      "A": "Ejercerse de manera inquisitiva y sancionatoria estricta.",
+      "B": "Acompañar y advertir preventivamente a las autoridades administrativas sin coadministrar.",
+      "C": "Sustituir a los funcionarios negligentes en sus labores cotidianas.",
+      "D": "Imponer multas pecuniarias directas sin previo pliego de cargos."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Conforme al Decreto 262 de 2000, la función preventiva es de acompañamiento y advertencia, orientada a evitar la vulneración del orden jurídico sin que ello signifique coadministración.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]
