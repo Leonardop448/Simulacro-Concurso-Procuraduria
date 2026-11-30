@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { APP_CONFIG, COLORS } from '../../src/constants/config';
+import { APP_CONFIG, COLORS } from '../src/constants/config';
 
 export default function HomeScreen() {
   const router = useRouter();
