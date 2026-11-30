@@ -1,15 +1,15 @@
-const express = require('express');
-const cors = require('cors');
-const fs = require('fs');
-const path = require('path');
+const express = require("express");
+const cors = require("cors");
+const fs = require("fs");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 const PORT = process.env.PORT || 3000;
-const DATA_DIR = path.join(__dirname, 'data');
-const SEED_FILE = path.join(DATA_DIR, 'questions-seed.json');
+const DATA_DIR = path.join(__dirname, "data");
+const SEED_FILE = path.join(DATA_DIR, "questions-seed.json");
 
 // Asegurar que la carpeta data exista
 if (!fs.existsSync(DATA_DIR)) {
@@ -20,21 +20,25 @@ if (!fs.existsSync(DATA_DIR)) {
 let questions = [];
 try {
   if (fs.existsSync(SEED_FILE)) {
-    const rawData = fs.readFileSync(SEED_FILE, 'utf8');
+    const rawData = fs.readFileSync(SEED_FILE, "utf8");
     questions = JSON.parse(rawData);
-    console.log(`[Backend] Se cargaron ${questions.length} preguntas desde ${SEED_FILE}`);
+    console.log(
+      `[Backend] Se cargaron ${questions.length} preguntas desde ${SEED_FILE}`,
+    );
   } else {
     // Si no existe en data, intentar copiar el inicial de la raíz si existe
-    const rootSeed = path.join(__dirname, 'questions-seed.json');
+    const rootSeed = path.join(__dirname, "questions-seed.json");
     if (fs.existsSync(rootSeed)) {
-      const rawData = fs.readFileSync(rootSeed, 'utf8');
+      const rawData = fs.readFileSync(rootSeed, "utf8");
       questions = JSON.parse(rawData);
       fs.writeFileSync(SEED_FILE, rawData);
-      console.log(`[Backend] Se inicializó data/questions-seed.json desde la raíz`);
+      console.log(
+        `[Backend] Se inicializó data/questions-seed.json desde la raíz`,
+      );
     }
   }
 } catch (error) {
-  console.error('[Backend] Error cargando base de datos:', error);
+  console.error("[Backend] Error cargando base de datos:", error);
 }
 
 let attempts = [];
@@ -46,7 +50,7 @@ function getRandomSubarray(arr, count) {
 }
 
 // Endpoint de información y bienvenida
-app.get('/', (req, res) => {
+app.get("/", (req, res) => {
   res.json({
     name: "Simulacro PGN API",
     version: "1.0.0",
@@ -54,44 +58,65 @@ app.get('/', (req, res) => {
       "/api/v1/health",
       "/api/v1/questions",
       "/api/v1/exams/submit",
-      "/api/v1/payments/verify-bancolombia"
-    ]
+      "/api/v1/payments/verify-bancolombia",
+    ],
   });
 });
 
 // Endpoint de salud
-app.get('/api/v1/health', (req, res) => {
+app.get("/api/v1/health", (req, res) => {
   res.json({
-    status: 'ok',
-    app: 'Simulacro PGN Backend',
+    status: "ok",
+    app: "Simulacro PGN Backend",
     totalQuestionsInDatabase: questions.length,
-    timestamp: new Date()
+    timestamp: new Date(),
   });
 });
 
 // Obtener banco de preguntas con soporte para aleatorización y selección por tipo de prueba
-app.get('/api/v1/questions', (req, res) => {
+app.get("/api/v1/questions", (req, res) => {
   let result = [...questions];
   const { type, limit, cargo, eje } = req.query;
 
+  // Filtrar por tipo de prueba (conocimientos vs comportamentales)
+  if (type === "comportamentales") {
+    result = result.filter(
+      (q) =>
+        q.type === "comportamentales" ||
+        (Array.isArray(q.ejes_tematicos) &&
+          q.ejes_tematicos.includes("comportamental")),
+    );
+  } else if (type === "conocimientos") {
+    result = result.filter(
+      (q) =>
+        q.type === "conocimientos" ||
+        (Array.isArray(q.ejes_tematicos) &&
+          !q.ejes_tematicos.includes("comportamental")),
+    );
+  }
+
   // Filtrar por nivel de cargo si se especifica
   if (cargo) {
-    result = result.filter(q => q.nivel_cargo && q.nivel_cargo.includes(cargo));
+    result = result.filter(
+      (q) => q.nivel_cargo && q.nivel_cargo.includes(cargo),
+    );
   }
 
   // Filtrar por eje temático si se especifica
   if (eje) {
-    result = result.filter(q => q.ejes_tematicos && q.ejes_tematicos.includes(eje));
+    result = result.filter(
+      (q) => q.ejes_tematicos && q.ejes_tematicos.includes(eje),
+    );
   }
 
   // Mezclar preguntas (Randomize)
   result = getRandomSubarray(result, result.length);
 
   // Definir límites por defecto según tipo de prueba PGN
-  let finalLimit = parseInt(limit);
+  let finalLimit = parseInt(limit, 10);
   if (isNaN(finalLimit)) {
-    if (type === 'conocimientos') finalLimit = 100;
-    else if (type === 'comportamentales') finalLimit = 60;
+    if (type === "conocimientos") finalLimit = 100;
+    else if (type === "comportamentales") finalLimit = 60;
     else finalLimit = result.length;
   }
 
@@ -100,20 +125,26 @@ app.get('/api/v1/questions', (req, res) => {
   res.json({
     totalAvailable: result.length,
     selectedCount: selectedQuestions.length,
-    tipoPrueba: type || 'general',
-    questions: selectedQuestions
+    tipoPrueba: type || "general",
+    questions: selectedQuestions,
   });
 });
 
 // Agregar o actualizar pregunta (Administración)
-app.post('/api/v1/questions', (req, res) => {
+app.post("/api/v1/questions", (req, res) => {
   const newQuestion = req.body;
 
-  if (!newQuestion.id || !newQuestion.enunciado || !newQuestion.respuesta_correcta) {
-    return res.status(400).json({ error: "Faltan campos obligatorios para la pregunta." });
+  if (
+    !newQuestion.id ||
+    !newQuestion.enunciado ||
+    !newQuestion.respuesta_correcta
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Faltan campos obligatorios para la pregunta." });
   }
 
-  const existingIndex = questions.findIndex(q => q.id === newQuestion.id);
+  const existingIndex = questions.findIndex((q) => q.id === newQuestion.id);
   if (existingIndex >= 0) {
     questions[existingIndex] = newQuestion; // Actualiza si ya existe
   } else {
@@ -122,31 +153,31 @@ app.post('/api/v1/questions', (req, res) => {
 
   // Intentar persistir en el archivo para que sobreviva a reinicios leves del proceso (no al recrear contenedor sin volumen)
   try {
-    fs.writeFileSync(SEED_FILE, JSON.stringify(questions, null, 2), 'utf8');
+    fs.writeFileSync(SEED_FILE, JSON.stringify(questions, null, 2), "utf8");
   } catch (err) {
-    console.warn('[Backend] No se pudo persistir en archivo local:', err);
+    console.warn("[Backend] No se pudo persistir en archivo local:", err);
   }
 
   res.json({
     success: true,
     message: "Pregunta guardada exitosamente en el VPS",
-    totalQuestions: questions.length
+    totalQuestions: questions.length,
   });
 });
 
 // Enviar examen y calificar
-app.post('/api/v1/exams/submit', (req, res) => {
+app.post("/api/v1/exams/submit", (req, res) => {
   const { answers, userId } = req.body;
 
   let correctCount = 0;
-  const evaluatedAnswers = (answers || []).map(ans => {
-    const q = questions.find(item => item.id === ans.questionId);
+  const evaluatedAnswers = (answers || []).map((ans) => {
+    const q = questions.find((item) => item.id === ans.questionId);
     const isCorrect = q ? q.respuesta_correcta === ans.selectedOption : false;
     if (isCorrect) correctCount++;
     return {
       questionId: ans.questionId,
       selectedOption: ans.selectedOption,
-      isCorrect
+      isCorrect,
     };
   });
 
@@ -154,8 +185,8 @@ app.post('/api/v1/exams/submit', (req, res) => {
   const percentage = Math.round((correctCount / total) * 100);
 
   const attempt = {
-    id: 'att-' + Date.now(),
-    userId: userId || 'anonymous',
+    id: "att-" + Date.now(),
+    userId: userId || "anonymous",
     score: percentage,
     totalQuestions: total,
     correctAnswers: correctCount,
@@ -163,7 +194,7 @@ app.post('/api/v1/exams/submit', (req, res) => {
     passed: percentage >= 70,
     isPaid: false, // Requiere transferencia Bancolombia de $5.000 COP
     answers: evaluatedAnswers,
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   };
 
   attempts.push(attempt);
@@ -171,23 +202,25 @@ app.post('/api/v1/exams/submit', (req, res) => {
 });
 
 // Verificar pago Bancolombia ($5.000 COP)
-app.post('/api/v1/payments/verify-bancolombia', (req, res) => {
+app.post("/api/v1/payments/verify-bancolombia", (req, res) => {
   const { attemptId, userPhone, transactionReference } = req.body;
 
-  const attempt = attempts.find(a => a.id === attemptId);
+  const attempt = attempts.find((a) => a.id === attemptId);
   if (attempt) {
     attempt.isPaid = true;
   }
 
-  console.log(`[Pago Bancolombia recibido] Intento: ${attemptId}, Teléfono: ${userPhone}, Ref: ${transactionReference}, Monto: $5.000 COP`);
+  console.log(
+    `[Pago Bancolombia recibido] Intento: ${attemptId}, Teléfono: ${userPhone}, Ref: ${transactionReference}, Monto: $5.000 COP`,
+  );
 
   res.json({
     success: true,
     isPaid: true,
-    message: "Pago verificado exitosamente y resultados desbloqueados."
+    message: "Pago verificado exitosamente y resultados desbloqueados.",
   });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Simulacro PGN Backend corriendo en puerto ${PORT}`);
 });
