@@ -1,0 +1,302 @@
+[
+  {
+    "id": "PGN-026",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "En el régimen disciplinario (Ley 1952 de 2019 y Ley 2094 de 2021), ¿qué garantiza la separación de funciones entre la etapa de instrucción y la etapa de juzgamiento?",
+    "opciones": {
+      "A": "Que el mismo funcionario investigue, formule cargos y dicte el fallo definitivo en única instancia.",
+      "B": "Que quien investiga y acusa sea distinto de quien juzga y decide, salvaguardando la imparcialidad y el debido proceso.",
+      "C": "Que los procesos disciplinarios se tramiten sin término de caducidad ni prescripción.",
+      "D": "Que el investigado no requiera defensa técnica durante el juicio."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La separación entre instrucción y juzgamiento en el Código General Disciplinario (Ley 1952 de 2019 y Ley 2094 de 2021) fortalece la garantía de imparcialidad y el derecho de defensa del disciplinado.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-027",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál es el término general de prescripción de la acción disciplinaria previsto en el Código General Disciplinario?",
+    "opciones": {
+      "A": "Un (1) año contado desde la ocurrencia del hecho.",
+      "B": "Tres (3) años contados desde la ejecutoria del fallo.",
+      "C": "Cinco (5) años contados en los términos establecidos por el Código General Disciplinario (Ley 1952 de 2019).",
+      "D": "Diez (10) años en todos los casos sin excepción."
+    },
+    "respuesta_correcta": "C",
+    "retroalimentacion_normativa": "El Código General Disciplinario (Ley 1952 de 2019) establece el término general de prescripción de cinco (5) años, computado conforme a las reglas legales según la naturaleza instantánea o continuada de la conducta.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-028",
+    "ejes_tematicos": ["disciplinario", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué constituye un conflicto de intereses en el ejercicio de la función pública?",
+    "opciones": {
+      "A": "Tener opiniones políticas distintas a las del superior jerárquico.",
+      "B": "Una situación en la que el interés particular, personal, familiar o económico del servidor puede incidir o comprometer la objetividad e imparcialidad de su decisión o actuación.",
+      "C": "Solicitar permisos remunerados previstos en la ley.",
+      "D": "Participar en capacitaciones institucionales programadas."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Existe conflicto de intereses cuando el servidor público tiene un interés particular que puede influir indebidamente en el desempeño imparcial y objetivo de sus obligaciones oficiales, lo que exige declararse impedido.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-029",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Si un servidor público advierte que está incurso en un conflicto de intereses frente a un asunto que debe conocer o decidir, ¿qué debe hacer?",
+    "opciones": {
+      "A": "Resolver el asunto rápidamente para evitar comentarios.",
+      "B": "Declararse impedido mediante manifestación motivada y abstenerse de actuar hasta que se decida el impedimento.",
+      "C": "Esperar a que una parte lo recuse en la audiencia final.",
+      "D": "Archivar el expediente sin dejar constancia."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El deber de imparcialidad obliga al servidor con conflicto de intereses a declararse impedido y apartarse de la actuación conforme al trámite legal de impedimentos y recusaciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-030",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según el artículo 1.º de la Constitución Política de Colombia, ¿cómo se define el Estado colombiano?",
+    "opciones": {
+      "A": "Como una república federal con autonomía fiscal absoluta de los departamentos.",
+      "B": "Como un Estado social de derecho, organizado en forma de república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista.",
+      "C": "Como un Estado confesional regido por un solo credo.",
+      "D": "Como una confederación de municipios independientes."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El artículo 1.º de la Constitución Política define a Colombia como un Estado social de derecho organizado en forma de república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-031",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál es la regla constitucional sobre la prevalencia del interés general frente al interés particular?",
+    "opciones": {
+      "A": "El interés particular prevalece cuando se trata de actividades comerciales.",
+      "B": "El interés general prevalece sobre el interés particular, sin perjuicio de los derechos adquiridos con arreglo a las leyes.",
+      "C": "Ambos intereses tienen igual jerarquía en toda actuación administrativa.",
+      "D": "Solo aplica durante los estados de excepción."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La primacía del interés general es un principio esencial del Estado social de derecho y orienta tanto la actividad legislativa como la función administrativa y el control de los organismos de vigilancia.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-032",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿A quién corresponde principalmente ejercer la guarda de la integridad y supremacía de la Constitución en Colombia?",
+    "opciones": {
+      "A": "Al Consejo de Estado.",
+      "B": "A la Corte Constitucional.",
+      "C": "A la Contraloría General de la República.",
+      "D": "Al Consejo Nacional Electoral."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El artículo 241 de la Constitución Política confía a la Corte Constitucional la guarda de la integridad y supremacía de la Constitución en los estrictos y precisos términos allí señalados.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-033",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1437 de 2011 (CPACA), ¿qué caracteriza al silencio administrativo negativo?",
+    "opciones": {
+      "A": "Que transcurrido el plazo legal sin respuesta notificada, se entiende que la petición o recurso fue resuelto negativamente, habilitando los pasos o recursos procedentes.",
+      "B": "Que la entidad pierde definitivamente su competencia para pronunciarse sobre el asunto.",
+      "C": "Que el ciudadano queda exento de agotar cualquier recurso en sede administrativa.",
+      "D": "Que el acto administrativo queda automáticamente revocado."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En el CPACA (Ley 1437 de 2011), el silencio administrativo negativo opera como ficción legal cuando la administración no resuelve ni notifica dentro del término legal, entendiéndose negada la solicitud.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-034",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Según el CPACA, ¿cuál es una causal de revocación directa de los actos administrativos?",
+    "opciones": {
+      "A": "Cuando el acto sea manifiestamente contrario a la Constitución Política o a la ley.",
+      "B": "Cuando el particular solicite cambiar la fecha de notificación por comodidad personal.",
+      "C": "Cuando haya vencido el término para interponer recurso de reposición sin haberlo hecho.",
+      "D": "Cuando cambie el jefe de la dependencia sin modificar el marco normativo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Conforme al CPACA, los actos administrativos deben ser revocados por las mismas autoridades que los hayan expedido o por sus inmediatos superiores jerárquicos cuando sean manifiestamente opuestos a la Constitución o a la ley, no estén conformes con el interés público o social o atenten contra él, o causen agravio injustificado a una persona.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-035",
+    "ejes_tematicos": ["procedimiento_adm", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál es la finalidad principal de la notificación de los actos administrativos de carácter particular y concreto?",
+    "opciones": {
+      "A": "Dar publicidad al contenido de la decisión para que el interesado conozca su alcance y pueda ejercer su derecho de contradicción y defensa.",
+      "B": "Impedir que el acto produzca efectos en cualquier circunstancia futura.",
+      "C": "Reemplazar la motivación jurídica del acto administrativo.",
+      "D": "Suspender de oficio todos los términos del expediente."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La notificación es un requisito de publicidad y garantía del debido proceso que permite al afectado conocer la decisión administrativa y hacer uso oportuno de los recursos de ley.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-036",
+    "ejes_tematicos": ["gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Dentro del Modelo Integrado de Planeación y Gestión (MIPG), ¿qué busca el control social y la participación ciudadana?",
+    "opciones": {
+      "A": "Restringir el acceso de la ciudadanía a la información de gestión institucional.",
+      "B": "Involucrar a los ciudadanos y veedurías en el seguimiento, evaluación y control de la gestión pública para fortalecer la transparencia y la rendición de cuentas.",
+      "C": "Sustituir las funciones de planeación estratégica de la entidad.",
+      "D": "Limitar las consultas públicas a temas exclusivamente presupuestales."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El enfoque participativo y de transparencia en la gestión pública promueve la rendición de cuentas, el control social y la interlocución abierta con la ciudadanía.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-037",
+    "ejes_tematicos": ["gestion_publica", "disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Qué rol cumple la interventoría o supervisión en la ejecución de un contrato estatal?",
+    "opciones": {
+      "A": "Hacer seguimiento técnico, administrativo, financiero, contable y jurídico sobre el cumplimiento del objeto contratado para proteger el interés público y los recursos del Estado.",
+      "B": "Modificar libremente el valor o alcance del contrato sin respaldo legal ni autorización competente.",
+      "C": "Eximir al contratista de cumplir las especificaciones técnicas pactadas.",
+      "D": "Asumir directamente la ejecución material de las obras o servicios del contratista."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La supervisión e interventoría protegen la moralidad administrativa y el patrimonio público verificando la correcta ejecución del contrato y reportando oportunamente incumplimientos o irregularidades.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-038",
+    "ejes_tematicos": ["nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En la organización del Estado colombiano, ¿cuál es la función esencial de la Contraloría General de la República frente a la Procuraduría General de la Nación?",
+    "opciones": {
+      "A": "La Contraloría ejerce el control fiscal y la vigilancia de la gestión fiscal de la administración; la Procuraduría ejerce la vigilancia superior de la conducta oficial de quienes desempeñan funciones públicas y la función disciplinaria.",
+      "B": "Ambas entidades ejercen exactamente las mismas funciones disciplinarias y penales.",
+      "C": "La Procuraduría aprueba el presupuesto anual de todas las entidades territoriales.",
+      "D": "La Contraloría elige al Procurador General de la Nación."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Constitución distingue el control fiscal (a cargo de las contralorías, sobre la gestión fiscal y recursos públicos) de la función disciplinaria y de control de conducta oficial del Ministerio Público (en cabeza de la Procuraduría).",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-039",
+    "ejes_tematicos": ["nucleo_basico", "procedimiento_adm"],
+    "nivel_cargo": ["tecnico", "asistencial", "profesional"],
+    "enunciado": "En gestión documental y archivo público, ¿qué significa que un documento público tenga valor primario?",
+    "opciones": {
+      "A": "Es el valor que interesa a la administración productora y a los ciudadanos mientras el trámite está vigente o conserva utilidad administrativa, legal, fiscal o contable.",
+      "B": "Es el valor histórico permanente para investigadores siglos después.",
+      "C": "Es el valor comercial de venta de un documento en el mercado.",
+      "D": "Es el valor asignado únicamente a documentos destruidos."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El valor primario corresponde a la utilidad administrativa, jurídica, fiscal o contable que tiene el documento para la entidad productora y los usuarios durante su ciclo de vigencia.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-040",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una jornada de alta carga laboral, notas que un compañero de equipo está atrasado con una entrega vinculada al resultado de todo el grupo. ¿Cuál es la acción más adecuada?",
+    "opciones": {
+      "A": "Señalar el retraso públicamente ante otras áreas para deslindar responsabilidades.",
+      "B": "Acercarte de forma respetuosa, ofrecer apoyo o redistribuir tareas según prioridades y buscar soluciones conjuntas para cumplir el objetivo.",
+      "C": "Dejar de trabajar en tu parte hasta que él termine la suya.",
+      "D": "Hacer su trabajo en silencio y guardar resentimiento."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El trabajo en equipo y la orientación a resultados se fortalecen con comunicación asertiva, colaboración oportuna y foco en el cumplimiento colectivo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-041",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al recibir información reservada o sensible en razón de tus funciones, un familiar o conocido te pide un dato preliminar sobre un proceso en curso. ¿Cómo debes responder?",
+    "opciones": {
+      "A": "Darle un adelanto informal bajo la condición de que no lo comente.",
+      "B": "Explicar amablemente que por deber legal y reserva institucional no puedes divulgar información de procesos ni actuaciones antes de los canales y términos oficiales.",
+      "C": "Enviar el dato por mensajería personal sin dejar registro.",
+      "D": "Evadir la pregunta sin dar claridad sobre el deber de reserva."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La confidencialidad, reserva legal y honradez exigen proteger la información sujeta a reserva o trámite, comunicando con claridad y respeto los límites legales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-042",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Debes emitir un concepto o recomendación técnica sobre un expediente complejo y notas que falta un soporte documental clave para concluir con rigor. ¿Qué debes hacer?",
+    "opciones": {
+      "A": "Emitir una conclusión definitiva conjeturando sobre lo que no está probado.",
+      "B": "Solicitar formalmente o gestionar el soporte faltante y advertir con claridad las limitaciones probatorias o documentales antes de sentar una postura definitiva.",
+      "C": "Ocultar la falta del documento para no retrasar el trámite.",
+      "D": "Copiar un concepto anterior de un caso similar sin revisar las particularidades."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El rigor técnico, la objetividad y la diligencia exigen basar las decisiones y conceptos en soportes verificables y explicitar con transparencia cualquier vacío documental.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-043",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano presenta una solicitud con información incompleta y no sabe cómo completar el requisito. ¿Cuál es la actitud más orientada al servicio?",
+    "opciones": {
+      "A": "Devolver la solicitud con una nota escueta sin explicar qué falta.",
+      "B": "Indicar con claridad y amabilidad qué documento o dato falta, cómo tramitarlo y qué ocurre con su solicitud mientras lo aporta.",
+      "C": "Exigirle que lea toda la normativa por su cuenta antes de volver.",
+      "D": "Ignorar la solicitud hasta que el ciudadano insista."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La vocación de servicio público se expresa en orientar con claridad, cortesía y oportunidad para que el ciudadano pueda ejercer sus derechos y cumplir sus trámites sin barreras innecesarias.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-044",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Ante una situación imprevista que altera el cronograma habitual de trabajo, ¿qué conducta demuestra mayor capacidad de respuesta y organización?",
+    "opciones": {
+      "A": "Paralizarse o suspender todas las actividades hasta que el cronograma vuelva a la normalidad.",
+      "B": "Evaluar el impacto real, reorganizar prioridades con criterio de urgencia e importancia y comunicar los ajustes de tiempos de manera oportuna.",
+      "C": "Atender tareas secundarias sencillas y postergar indefinidamente las prioritarias.",
+      "D": "Asumir más compromisos de los que es posible cumplir sin avisar."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La gestión eficaz del tiempo y la adaptabilidad requieren priorizar con criterio frente a imprevistos y mantener una comunicación transparente sobre los tiempos reales de entrega.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-045",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una diligencia o atención institucional, una persona te trata de manera grosera o provocadora. ¿Cuál es la respuesta profesional más apropiada?",
+    "opciones": {
+      "A": "Responder en el mismo tono para no perder autoridad.",
+      "B": "Mantener la calma, el respeto y la objetividad, delimitar con cortesía las normas de trato y dejar constancia objetiva de los hechos si corresponde.",
+      "C": "Cerrar la atención de forma abrupta sin dejar registro ni explicación.",
+      "D": "Ceder a peticiones indebidas solo para evitar la discusión."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El autocontrol, el respeto y la objetividad permiten sostener un trato digno y profesional incluso en escenarios tensos, sin comprometer la legalidad ni la integridad del servicio.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]
