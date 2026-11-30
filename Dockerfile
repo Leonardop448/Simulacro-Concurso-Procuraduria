@@ -20,4 +20,5 @@ COPY --from=builder /app/questions-seed.json ./questions-seed.json
 
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+# Usar shell form para asegurar expansión y ejecución correcta de Node
+CMD node server.js
