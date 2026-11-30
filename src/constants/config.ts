@@ -4,8 +4,8 @@ export const APP_CONFIG = {
   version: "1.0.0",
   bundleIdentifier: "com.procuraduria.simulacro",
   packageName: "com.procuraduria.simulacro",
-  // Conexión a tu backend en Easypanel (Modificar según tu dominio o IP del VPS)
-  apiBaseUrl: "https://api-simulacro.tudominio.com/api/v1",
+  // Conexión a tu backend en Easypanel
+  apiBaseUrl: "https://varios-appprocuraduria.3akfbq.easypanel.host/api/v1",
   paymentDetails: {
     bankName: "Bancolombia",
     accountType: "Ahorros",
