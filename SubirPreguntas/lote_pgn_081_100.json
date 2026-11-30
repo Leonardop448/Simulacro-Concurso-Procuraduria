@@ -1,0 +1,302 @@
+[
+  {
+    "id": "PGN-081",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el régimen disciplinario colombiano (Ley 1952 de 2019 y Ley 2094 de 2021), ¿qué significa que una falta disciplinaria se impute a título de culpa grave?",
+    "opciones": {
+      "A": "Que el servidor actuó con intención deliberada de vulnerar la ley para obtener beneficio propio.",
+      "B": "Que el servidor incurrió en la falta por inobservancia del cuidado necesario que cualquier servidor público imprime a sus actuaciones, sin llegar a la ignorancia supina ni al dolo.",
+      "C": "Que el hecho ocurrió por fuerza mayor imprevisible e irresistible.",
+      "D": "Que la conducta no está descrita en la ley como falta disciplinaria."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "En el derecho disciplinario, la culpa grave se configura por la inobservancia del cuidado necesario que cualquier servidor público imprime a las actuaciones, conforme a los criterios de culpabilidad de la Ley 1952 de 2019.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-082",
+    "ejes_tematicos": ["disciplinario", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es el propósito de la etapa de juzgamiento dentro del proceso disciplinario bajo el esquema de separación de funciones?",
+    "opciones": {
+      "A": "Adelantar la investigación inicial sin que exista pliego de cargos.",
+      "B": "Conocer el expediente tras la formulación de cargos, garantizar la práctica y contradicción de pruebas en juicio y proferir el fallo de primera instancia.",
+      "C": "Reemplazar la competencia de los jueces de la República en procesos penales.",
+      "D": "Archivar de oficio todas las quejas sin revisión jurídica."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La etapa de juzgamiento se surte ante autoridad distinta de la instructora, asegurando el debate probatorio, la contradicción y la decisión imparcial sobre la responsabilidad disciplinaria.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-083",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿En qué consiste la inhabilidad general como sanción disciplinaria?",
+    "opciones": {
+      "A": "En la imposibilidad de ejercer la función pública en cualquier cargo o función, por el término señalado en el fallo, de conformidad con la Constitución y la ley.",
+      "B": "En el cambio de horario laboral durante tres meses.",
+      "C": "En la obligación de asistir a un curso virtual sin efectos sobre el cargo.",
+      "D": "En la devolución de un viático menor."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La inhabilidad general impide el desempeño de funciones públicas por el lapso fijado en la sanción disciplinaria, en concordancia con el régimen legal y constitucional vigente.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-084",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según el artículo 2.º de la Constitución Política de Colombia, ¿cuáles son fines esenciales del Estado?",
+    "opciones": {
+      "A": "Servir a la comunidad, promover la prosperidad general y garantizar la efectividad de los principios, derechos y deberes consagrados en la Constitución, entre otros.",
+      "B": "Concentrar todas las decisiones administrativas en el nivel central sin participación ciudadana.",
+      "C": "Limitar la protección de los derechos únicamente a los ciudadanos de la capital.",
+      "D": "Priorizar el lucro privado sobre el bienestar colectivo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 2.º de la Constitución señala como fines esenciales del Estado servir a la comunidad, promover la prosperidad general, garantizar principios, derechos y deberes, facilitar la participación de todos y defender la independencia nacional y la convivencia pacífica.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-085",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál es la regla constitucional respecto a la aplicación inmediata de los derechos fundamentales?",
+    "opciones": {
+      "A": "Los derechos fundamentales de aplicación inmediata consagrados en la Constitución no requieren trámite previo cuando su naturaleza lo permite, y se protegen mediante mecanismos como la acción de tutela.",
+      "B": "Ningún derecho constitucional puede invocarse hasta que se expida un decreto reglamentario municipal.",
+      "C": "Solo rigen los días hábiles de lunes a viernes.",
+      "D": "Pueden suspenderse indefinidamente por orden de cualquier jefe de oficina."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Constitución establece derechos fundamentales de aplicación inmediata (como los enunciados en el artículo 85 y demás protegidos por tutela) para garantizar su eficacia directa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-086",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué órgano integra junto con la Procuraduría General de la Nación el Ministerio Público según la Constitución Política?",
+    "opciones": {
+      "A": "La Defensoría del Pueblo (y los personeros municipales como delegados/ejerciendo funciones del Ministerio Público en el ámbito local).",
+      "B": "La Auditoría General de la República.",
+      "C": "El Banco de la República.",
+      "D": "La Superintendencia de Sociedades."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 118 de la Constitución dispone que el Ministerio Público será ejercido por el Procurador General de la Nación, por el Defensor del Pueblo, por los procuradores delegados y los agentes del Ministerio Público, ante las autoridades jurisdiccionales, y por los personeros municipales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-087",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1437 de 2011 (CPACA), ¿qué caracteriza al silencio administrativo positivo?",
+    "opciones": {
+      "A": "Que solo procede en los casos expresamente previstos en la ley, en los cuales, vencido el término sin notificarse decisión, se entiende favorable la petición en los términos legales.",
+      "B": "Que aplica automáticamente a toda petición de cualquier materia sin excepción legal.",
+      "C": "Que impide acudir ante la administración o ante los jueces.",
+      "D": "Que anula todos los demás actos de la entidad."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En el CPACA, el silencio administrativo positivo es excepcional y opera únicamente cuando la ley lo establece expresamente, cumpliendo los requisitos legales correspondientes.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-088",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el procedimiento administrativo (CPACA), ¿qué finalidad tiene la motivación de los actos administrativos?",
+    "opciones": {
+      "A": "Expresar de manera clara y suficiente las razones de hecho y de derecho que sustentan la decisión, permitiendo el control de legalidad y el ejercicio del derecho de defensa.",
+      "B": "Ocultar los fundamentos jurídicos para evitar recursos.",
+      "C": "Sustituir la firma del funcionario competente.",
+      "D": "Evitar que el acto produzca efectos jurídicos."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La motivación adecuada de los actos administrativos es garantía del debido proceso y del control judicial y administrativo, evitando la arbitrariedad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-089",
+    "ejes_tematicos": ["procedimiento_adm", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según la Ley 1755 de 2015, ¿qué sucede si una petición de información o documentos no es resuelta dentro del término legal de diez (10) días?",
+    "opciones": {
+      "A": "Se entiende que la petición ha sido aceptada y, por consiguiente, la autoridad ya no puede negar la entrega de dichos documentos o información, debiendo entregarlos dentro de los tres (3) días siguientes.",
+      "B": "Se archiva definitivamente sin posibilidad de obtener la información.",
+      "C": "Se traslada automáticamente a la Contraloría para su archivo.",
+      "D": "Se prorroga por cinco años sin necesidad de avisar."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Ley 1755 de 2015 establece que si en el término de diez (10) días no se ha dado respuesta a peticiones de documentos e información, se entiende aceptada la solicitud y la administración debe entregarlos en los tres (3) días siguientes.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-090",
+    "ejes_tematicos": ["gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué busca la política de racionalización de trámites dentro de la gestión pública?",
+    "opciones": {
+      "A": "Simplificar, estandarizar, eliminar o automatizar trámites innecesarios o redundantes para facilitar el acceso de los ciudadanos a sus derechos y servicios sin perder los controles esenciales.",
+      "B": "Aumentar el número de sellos, copias y visitas presenciales obligatorias.",
+      "C": "Cobrar tarifas arbitrarias por consultas públicas gratuitas.",
+      "D": "Eliminar la atención a personas que no tengan correo electrónico."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La racionalización de trámites mejora la eficiencia administrativa y la experiencia ciudadana al suprimir cargas injustificadas y aprovechar medios tecnológicos adecuados.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-091",
+    "ejes_tematicos": ["gestion_publica", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la contratación estatal, ¿qué función cumple el estudio previo antes de adelantar un proceso de selección?",
+    "opciones": {
+      "A": "Definir la necesidad que la entidad pretende satisfacer, la conveniencia y oportunidad del contrato, el objeto, las especificaciones técnicas, el valor estimado, los riesgos previsibles y los requisitos exigidos.",
+      "B": "Adjudicar el contrato antes de conocer su presupuesto ni alcance.",
+      "C": "Reemplazar la publicación del proceso en las plataformas oficiales.",
+      "D": "Eximir al contratista del cumplimiento de obligaciones."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La planeación y los estudios previos son esenciales en la contratación estatal para justificar la necesidad, estimar costos y riesgos y estructurar el proceso con rigor técnico y jurídico.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-092",
+    "ejes_tematicos": ["nucleo_basico", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál es el alcance del deber de los servidores públicos de cumplir la Constitución, las leyes y los reglamentos?",
+    "opciones": {
+      "A": "Es un deber vinculante que delimita su competencia y orienta todas sus actuaciones hacia el interés general y la legalidad.",
+      "B": "Es facultativo según la preferencia personal de cada servidor.",
+      "C": "Solo aplica cuando el servidor lo considere conveniente para su área.",
+      "D": "Queda suspendido cuando el superior imparte una orden verbal contraria a la ley."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En un Estado social de derecho, los servidores públicos están sometidos al principio de legalidad y responden por infringir la Constitución y las leyes y por extralimitación u omisión en el ejercicio de sus funciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-093",
+    "ejes_tematicos": ["nucleo_basico", "gestion_publica"],
+    "nivel_cargo": ["tecnico", "asistencial", "profesional"],
+    "enunciado": "En gestión documental y archivo, ¿qué garantiza la integridad y trazabilidad de los documentos electrónicos de archivo?",
+    "opciones": {
+      "A": "Que el documento no haya sido alterado o modificado de forma no autorizada y que pueda conocerse su origen, fecha, autoría, uso y custodia a lo largo del tiempo.",
+      "B": "Que cualquiera pueda borrar o sobrescribir registros oficiales sin dejar rastro.",
+      "C": "Que los archivos se guarden en carpetas sin nombres ni fechas.",
+      "D": "Que se pierdan los metadatos al copiar el archivo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La autenticidad, integridad, fiabilidad y disponibilidad son atributos fundamentales de la gestión documental para asegurar validez probatoria y administrativa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-094",
+    "ejes_tematicos": ["nucleo_basico", "disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué implica el principio de proporcionalidad al momento de graduar o imponer una sanción disciplinaria?",
+    "opciones": {
+      "A": "Que la sanción corresponda a la gravedad de la falta, al grado de culpabilidad y a los criterios legales de graduación, evitando excesos arbitrarios o desproporciones.",
+      "B": "Que se aplique siempre la sanción máxima posible sin importar si la falta es leve o culposa.",
+      "C": "Que no se tengan en cuenta atenuantes ni agravantes previstos en la ley.",
+      "D": "Que la sanción dependa del estado de ánimo del operador disciplinario."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La proporcionalidad y razonabilidad exigen que la sanción guarde adecuada correspondencia con la naturaleza y gravedad de la falta y el grado de culpabilidad del disciplinado.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-095",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante la revisión de un proyecto de decisión, detectas que un argumento central se apoya en una interpretación dudosa de una norma. ¿Cuál es la actuación más responsable?",
+    "opciones": {
+      "A": "Dejarlo pasar para no retrasar el trámite.",
+      "B": "Señalar con claridad y fundamento técnico el punto dudoso, revisar la normativa y jurisprudencia aplicable y proponer una redacción sólida y verificable.",
+      "C": "Cambiar el sentido del documento sin avisar a quien lo elaboró.",
+      "D": "Asegurar que la interpretación es indiscutible sin haberla verificado."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El rigor jurídico-técnico, la diligencia y la honradez profesional exigen identificar inconsistencias o dudas normativas a tiempo y aportar sustento claro para decisiones robustas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-096",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un usuario solicita orientación sobre un servicio que no presta tu entidad, pero sabes qué entidad o ruta institucional es la competente. ¿Cómo debes responder?",
+    "opciones": {
+      "A": "Decirle simplemente 'aquí no es' y dar por terminada la atención.",
+      "B": "Informarle con amabilidad que el tema no corresponde a la entidad, orientarlo sobre la entidad o canal competente y darle indicaciones claras para que pueda acudir allí.",
+      "C": "Remitirlo a una oficina equivocada para salir rápido del turno.",
+      "D": "Pedirle que busque en internet sin darle ninguna pista."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La orientación al servicio y la vocación pública se reflejan en brindar información útil y precisa que guíe al ciudadano hacia la instancia adecuada con trato respetuoso.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-097",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En un equipo de trabajo se presentan dos prioridades urgentes al mismo tiempo y los recursos no alcanzan para ejecutar ambas a máxima velocidad sin comprometer la calidad. ¿Qué debes hacer?",
+    "opciones": {
+      "A": "Hacer ambas a medias y de forma apresurada para aparentar cumplimiento.",
+      "B": "Analizar urgencia, impacto legal/institucional y plazos con el liderazgo del equipo, acordar la priorización y comunicar con claridad los tiempos de cada entrega.",
+      "C": "Elegir la que te parezca más fácil y olvidar la otra.",
+      "D": "Bloquear el avance esperando que se resuelvan solas."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La priorización estratégica, la comunicación clara y el compromiso con la calidad permiten gestionar restricciones reales sin sacrificar el rigor ni los plazos críticos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-098",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al trabajar con información de múltiples fuentes dentro de una misma actuación, notas que dos registros muestran fechas distintas para el mismo evento. ¿Cuál es la conducta correcta?",
+    "opciones": {
+      "A": "Elegir cualquiera de las dos fechas al azar para avanzar más rápido.",
+      "B": "Contrastar los soportes originales o trazables, verificar la causa de la discrepancia y dejar constancia clara de la fecha verificada.",
+      "C": "Omitir la fecha en el informe para evitar preguntas.",
+      "D": "Asumir que el registro más reciente siempre es exacto sin comprobarlo."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La exactitud, objetividad y trazabilidad exigen verificar discrepancias en los datos mediante fuentes confiables y documentar con claridad los hallazgos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-099",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una actividad en equipo, un compañero propone una idea distinta a la tuya y logra demostrar que resuelve el problema más rápido y con menor riesgo. ¿Cuál es la mejor reacción?",
+    "opciones": {
+      "A": "Insistir en tu idea inicial por orgullo personal.",
+      "B": "Reconocer objetivamente el valor de la propuesta, apoyar su implementación y aportar desde tu rol para que el resultado sea exitoso.",
+      "C": "Restar mérito a la idea delante de los demás.",
+      "D": "Desentenderte de la ejecución porque no fue tu propuesta."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El trabajo colaborativo, la humildad intelectual y la orientación a resultados anteponen el éxito del objetivo común sobre el amor propio.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-100",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al finalizar una actuación o entrega asignada, ¿qué hábito consolida la calidad y la confiabilidad del trabajo en el servicio público?",
+    "opciones": {
+      "A": "Revisar completitud, claridad, soporte normativo o fáctico y trazabilidad antes del cierre, registrando lecciones aprendidas para futuras actuaciones.",
+      "B": "Entregar sin revisar ortografía, anexos ni fechas porque el plazo ya está encima.",
+      "C": "Eliminar los borradores y notas de control sin dejar registro ordenado.",
+      "D": "Dar por terminado el asunto sin verificar si quedó atendido lo solicitado."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El cierre diligente, la verificación de calidad y la trazabilidad fortalecen la excelencia operativa, la rendición de cuentas y la mejora continua en la función pública.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]

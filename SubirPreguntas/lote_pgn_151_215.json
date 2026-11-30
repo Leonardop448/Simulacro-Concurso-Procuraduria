@@ -1,0 +1,977 @@
+[
+  {
+    "id": "PGN-151",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una jornada de atención al público, un ciudadano solicita prioridad argumentando que conoce a un directivo de la entidad, aunque no cumple los criterios de atención preferencial establecidos por la ley. ¿Cuál es la actuación más adecuada?",
+    "opciones": {
+      "A": "Concederle el turno prioritario para evitar un reclamo ante el directivo.",
+      "B": "Explicarle con respeto y claridad las reglas de asignación de turnos y los criterios legales de atención preferencial, invitándolo a tomar su turno ordinario.",
+      "C": "Pedirle que hable directamente con el directivo para que autorice la excepción.",
+      "D": "Ignorar su solicitud y atender al siguiente usuario sin dar explicación."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La integridad pública y el principio de igualdad exigen aplicar las mismas reglas de atención a todos los ciudadanos sin privilegios por influencias personales, manteniendo un trato respetuoso.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-152",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Al proyectar un concepto técnico sobre una actuación administrativa, adviertes que una de las partes involucradas es una empresa en la que trabaja un familiar cercano tuyo. ¿Qué debes hacer?",
+    "opciones": {
+      "A": "Proyectar el concepto procurando ser muy estricto para demostrar imparcialidad.",
+      "B": "Manifestar por escrito tu impedimento ante el superior competente y abstenerte de participar en el trámite hasta que se resuelva.",
+      "C": "Pedirle a un compañero que firme el concepto que tú redactes.",
+      "D": "Continuar el trámite en silencio porque no eres quien firma la decisión final."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La transparencia y la prevención de conflictos de intereses obligan a declararse impedido y apartarse de cualquier intervención cuando exista un vínculo familiar o personal que pueda comprometer la objetividad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-153",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un compañero de oficina te comenta que suele llevarse resmas de papel e insumos de papelería de la entidad para las tareas escolares de sus hijos, argumentando que 'sobra material'. ¿Cuál es la postura más coherente con la ética pública?",
+    "opciones": {
+      "A": "No decir nada porque se trata de elementos de bajo valor económico.",
+      "B": "Señalarle de manera franca y respetuosa que los bienes públicos son de uso exclusivamente institucional y que apropiarse de ellos afecta el patrimonio y la integridad del servicio.",
+      "C": "Pedirle que también te consiga insumos para tus asuntos personales.",
+      "D": "Divulgar el comentario en tono de burla entre los demás compañeros."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El cuidado de los recursos públicos y la honestidad exigen proteger el patrimonio estatal sin importar su cuantía, promoviendo una cultura de integridad entre pares.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-154",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En medio de una diligencia compleja, un usuario te ofrece dinero en efectivo 'para agradecerte la buena gestión y agilizar el trámite'. ¿Cómo debes responder?",
+    "opciones": {
+      "A": "Rechazar el ofrecimiento de forma inmediata, firme y respetuosa, dejar constancia del hecho en el expediente o acta y reportarlo al superior jerárquico.",
+      "B": "Rechazarlo en voz baja sin dejar registro para no incomodar al ciudadano.",
+      "C": "Aceptarlo y donarlo a una causa benéfica.",
+      "D": "Decirle que vuelva después del horario laboral para conversar."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Frente a intentos de soborno o dádivas, el servidor público debe rechazarlos tajantemente, documentar el incidente y reportarlo por los canales institucionales para salvaguardar la moralidad administrativa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-155",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Recibes una instrucción verbal de un superior que contraviene abiertamente una disposición legal vigente en materia de contratación. ¿Cuál es la actuación correcta?",
+    "opciones": {
+      "A": "Cumplirla de inmediato porque la obediencia jerárquica es absoluta.",
+      "B": "Exponerle de manera respetuosa y documentada la incompatibilidad legal de la instrucción y abstenerse de ejecutar una actuación contraria a la ley.",
+      "C": "Ejecutarla dejando una nota privada en tu cuaderno personal sin advertirle.",
+      "D": "Incumplirla sin darle ninguna explicación ni respuesta."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El deber de obediencia no ampara órdenes manifiestamente ilícitas; la ética pública y el principio de legalidad exigen advertir con respeto y sustento jurídico la improcedencia de la orden.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-156",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al registrar tus horas extras o desplazamientos en comisión de servicios, notas que el sistema permite reportar un día adicional que no trabajaste sin que nadie lo verifique. ¿Qué haces?",
+    "opciones": {
+      "A": "Reportar exclusivamente el tiempo y los desplazamientos efectivamente realizados y soportados.",
+      "B": "Incluir el día adicional para compensar otras veces en que te quedaste unos minutos más.",
+      "C": "Consultar con otros compañeros si suelen hacerlo para actuar igual.",
+      "D": "Reportar el día adicional y devolver el dinero solo si te lo reclaman."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La honestidad en el servicio público implica actuar con rectitud y veracidad incluso cuando no existe supervisión directa ni controles automáticos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-157",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Te solicitan emitir un informe sobre el desempeño de un proveedor con el cual tuviste una relación laboral hace seis meses. ¿Cuál es la conducta más transparente?",
+    "opciones": {
+      "A": "Informar por escrito el antecedente laboral al superior jerárquico para que evalúe si existe conflicto de intereses o impedimento antes de intervenir.",
+      "B": "Emitir el informe sin mencionar el vínculo previo porque ya terminó la relación laboral.",
+      "C": "Emitir un informe desfavorable para que nadie sospeche favoritismo.",
+      "D": "Pedirle al proveedor que te envíe los datos del informe para agilizar."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Declarar oportunamente vínculos previos relevantes protege la transparencia institucional y evita cuestionamientos sobre la objetividad del concepto técnico.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-158",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano llega a la ventanilla buscando radicar una queja disciplinaria, pero trae el relato desordenado y sin saber a qué dependencia dirigirla. ¿Cuál es la mejor actitud de servicio?",
+    "opciones": {
+      "A": "Devolverle los papeles y pedirle que regrese cuando tenga un documento redactado por un abogado.",
+      "B": "Escucharlo con atención y respeto, ayudarle a identificar los datos básicos necesarios para la radicación y orientarlo sobre el canal institucional correspondiente.",
+      "C": "Recibir los papeles sin revisarlos y guardarlos en una carpeta pendiente.",
+      "D": "Decirle que si no tiene pruebas documentales completas no puede radicar nada."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La orientación al servicio al ciudadano busca eliminar barreras de acceso y acompañar con empatía y claridad a quien acude ante la entidad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-159",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Atiendes telefónicamente a una persona que habla con dificultad y tarda en explicar su consulta mientras tienes otras llamadas en espera. ¿Cómo debes proceder?",
+    "opciones": {
+      "A": "Interrumpirla constantemente para que resuma rápido.",
+      "B": "Mantener un tono paciente y respetuoso, confirmar con preguntas claras lo que necesita y darle una respuesta completa y comprensible.",
+      "C": "Transferir la llamada a otra extensión para desocupar tu línea.",
+      "D": "Pedirle que envíe un correo electrónico porque por teléfono es muy demorado."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El trato digno y la escucha activa exigen adaptar el ritmo y claridad de la comunicación a las necesidades de cada usuario sin discriminación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-160",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Al redactar la respuesta a un derecho de petición ciudadano sobre un tema jurídico complejo, ¿qué enfoque garantiza mejor el servicio al ciudadano?",
+    "opciones": {
+      "A": "Copiar y pegar artículos extensos de la ley sin explicar cómo aplican al caso concreto del peticionario.",
+      "B": "Estructurar la respuesta de forma clara, directa y comprensible, explicando en lenguaje sencillo la decisión y citando de manera precisa el sustento normativo.",
+      "C": "Responder en tres líneas genéricas sin abordar cada punto preguntado.",
+      "D": "Utilizar tecnicismos innecesarios para dar mayor formalidad al oficio."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Una respuesta de fondo, clara y en lenguaje ciudadano garantiza el goce efectivo del derecho de petición y fortalece la confianza en las instituciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-161",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Faltan diez minutos para finalizar tu jornada laboral y llega un ciudadano desde una zona rural lejana con un trámite urgente que toma quince minutos. ¿Qué haces?",
+    "opciones": {
+      "A": "Cerrar la atención puntual y decirle que vuelva mañana a primera hora.",
+      "B": "Atenderlo con disposición y diligencia para resolverle o dejar radicado su trámite, evitando que deba desplazarse nuevamente sin necesidad.",
+      "C": "Recibirle los documentos sin verificarlos y dejarlos sobre el escritorio.",
+      "D": "Pedirle que deje los documentos con el vigilante de la entrada."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La vocación de servicio público prioriza la atención oportuna y humana al ciudadano, especialmente cuando existen barreras geográficas o de desplazamiento.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-162",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Notas que varios ciudadanos cometen el mismo error al diligenciar un formulario institucional porque las instrucciones son confusas. ¿Cuál es la acción más proactiva?",
+    "opciones": {
+      "A": "Devolver cada formulario mal diligenciado sin explicar el motivo.",
+      "B": "Orientar a los usuarios en el momento y proponer al área responsable un ajuste claro en el texto del formulario o una guía visual de apoyo.",
+      "C": "Llenarles tú mismo todos los formularios sin avisar que el formato tiene fallas.",
+      "D": "Quejarte con tus compañeros sobre la falta de atención de los usuarios."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La orientación al servicio y la mejora continua implican identificar fallas recurrentes en la experiencia del usuario y proponer soluciones preventivas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-163",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Un ciudadano reclama airadamente porque considera injusta una decisión administrativa adoptada por la entidad. ¿Cuál es la respuesta más profesional?",
+    "opciones": {
+      "A": "Discutir con él para convencerlo de que está equivocado.",
+      "B": "Escuchar su inconformidad sin interrumpir, explicarle con serenidad las razones de la decisión y orientarlo sobre los recursos o mecanismos legales que tiene para controvertirla.",
+      "C": "Decirle que la decisión ya está tomada y que no hay nada que hacer.",
+      "D": "Culpar al funcionario que firmó el acto para calmar al ciudadano."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El respeto, el autocontrol y la garantía del derecho de contradicción exigen mantener la serenidad e informar con claridad las vías legales disponibles.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-164",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En un grupo de trabajo recién conformado, dos compañeros tienen estilos de comunicación opuestos y empiezan a surgir malentendidos que retrasan las entregas. ¿Cómo puedes contribuir?",
+    "opciones": {
+      "A": "Tomar partido por el compañero con quien tienes más afinidad.",
+      "B": "Promover una conversación breve y enfocada en el objetivo común para acordar canales claros de comunicación, roles y fechas de entrega.",
+      "C": "Trabajar de forma aislada para evitar involucrarte en el conflicto.",
+      "D": "Reportar de inmediato una queja formal sin intentar dialogar primero."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El trabajo en equipo requiere facilitar el diálogo constructivo, alinear expectativas y enfocar al grupo en las metas compartidas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-165",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Coordinas una mesa técnica entre tres dependencias y una de ellas no envía los insumos prometidos en la fecha acordada. ¿Cuál es la acción más eficaz?",
+    "opciones": {
+      "A": "Esperar pasivamente hasta que los envíen y justificar el retraso general en esa área.",
+      "B": "Contactar de inmediato al enlace de esa dependencia para identificar el obstáculo, acordar una entrega parcial o ajuste de cronograma y mantener informado al equipo.",
+      "C": "Excluir a esa dependencia del informe final sin consultarle.",
+      "D": "Enviar un correo con copia a toda la entidad señalando su incumplimiento."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La coordinación efectiva y el liderazgo colaborativo buscan resolver bloqueos operativos con comunicación directa y soluciones prácticas antes de escalar conflictos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-166",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Terminas tus tareas asignadas antes de lo previsto y observas que el equipo aún tiene pendiente consolidar varios anexos para un cierre urgente. ¿Qué haces?",
+    "opciones": {
+      "A": "Dar por terminada tu jornada y esperar nuevas instrucciones.",
+      "B": "Ofrecer tu apoyo al equipo para revisar o consolidar los anexos pendientes, asegurando que la entrega colectiva salga a tiempo y con calidad.",
+      "C": "Revisar asuntos personales mientras los demás terminan su parte.",
+      "D": "Recordarles a todos que tú ya cumpliste con tu responsabilidad."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La cooperación y la corresponsabilidad institucional se evidencian al poner la capacidad disponible al servicio de las metas colectivas del equipo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-167",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Durante la revisión colectiva de un documento, un compañero señala una debilidad en la sección que tú redactaste. ¿Cómo debes reaccionar?",
+    "opciones": {
+      "A": "Defender tu texto sin analizar la observación para no mostrar vulnerabilidad.",
+      "B": "Escuchar el argumento con apertura, verificar si el ajuste mejora la solidez del documento e incorporar las mejoras pertinentes.",
+      "C": "Buscar errores en la sección de ese compañero para equilibrar las críticas.",
+      "D": "Pedirle que redacte él toda la sección si no le gusta."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La colaboración efectiva exige apertura a la crítica constructiva y disposición para mejorar el producto final por encima del ego individual.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-168",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Recibes una solicitud urgente cuyo plazo de vencimiento legal es hoy, junto con tres tareas rutinarias que vencen la próxima semana. ¿Cómo organizas tu trabajo?",
+    "opciones": {
+      "A": "Atiendes las tareas en el orden exacto en que llegaron al correo electrónico.",
+      "B": "Priorizas de inmediato la solicitud con vencimiento legal hoy, verificas sus requisitos críticos y reprogramas las tareas rutinarias para después.",
+      "C": "Avanzas un poco en cada una de las cuatro tareas al mismo tiempo.",
+      "D": "Solicitas prórroga en la tarea urgente para poder terminar las rutinarias."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La orientación a resultados y la gestión del tiempo requieren priorizar según criticidad, vencimiento legal e impacto institucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-169",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Al analizar una base de datos de actuaciones disciplinarias para un informe mensual, notas una variación atípica en las cifras de una regional. ¿Cuál es la acción más rigurosa?",
+    "opciones": {
+      "A": "Reportar las cifras tal como salieron sin hacer comentarios.",
+      "B": "Verificar la fuente de los datos, validar si responde a un error de registro o a un fenómeno real y documentar el hallazgo con evidencia en el informe.",
+      "C": "Ajustar manualmente los números para que coincidan con el promedio histórico.",
+      "D": "Omitir los datos de esa regional en el consolidado general."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El rigor analítico y la confiabilidad de la información exigen validar anomalías en los datos antes de tomar decisiones o presentar reportes oficiales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-170",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Te piden realizar un seguimiento periódico a un conjunto de trámites con plazos perentorios. ¿Qué práctica garantiza mayor cumplimiento y control?",
+    "opciones": {
+      "A": "Confiar en la memoria y revisar los expedientes cuando alguien pregunte por ellos.",
+      "B": "Llevar una matriz o tablero de control con fechas de radicación, vencimientos legales, alertas tempranas y responsables.",
+      "C": "Revisar todos los expedientes únicamente el último día hábil de cada mes.",
+      "D": "Atender solo los trámites de los usuarios que llaman a insistir."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La planeación operativa y la trazabilidad mediante controles preventivos evitan vencimientos de términos y aseguran oportunidad en la gestión.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-171",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "La entidad actualiza la normativa interna y los formatos de control para la gestión de expedientes digitales. Algunos compañeros se resisten al cambio. ¿Qué haces?",
+    "opciones": {
+      "A": "Esperar unos meses a ver si la medida se revierte antes de aplicarla.",
+      "B": "Estudiar los nuevos lineamientos, aplicarlos en tus trámites diarios y compartir tips prácticos con tus compañeros para facilitar la transición.",
+      "C": "Usar los formatos nuevos solo cuando el jefe los revise directamente.",
+      "D": "Mantener una doble contabilidad en los formatos antiguos por precaución."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La adaptabilidad al cambio y el aprendizaje continuo se demuestran apropiando las actualizaciones institucionales y apoyando su adopción colectiva.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-172",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Se expide una sentencia de unificación jurisprudencial que modifica el criterio que tu dependencia venía aplicando en ciertos casos. ¿Cuál es la conducta esperada?",
+    "opciones": {
+      "A": "Seguir aplicando el criterio anterior para mantener uniformidad con los expedientes viejos.",
+      "B": "Analizar el alcance de la nueva jurisprudencia, socializar su impacto con el equipo y actualizar los criterios de proyección de actos y conceptos.",
+      "C": "Suspender todos los trámites relacionados hasta que el nivel central envíe una circular.",
+      "D": "Aplicar el nuevo criterio solo en los casos donde el ciudadano lo cite expresamente."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La actualización permanente y el rigor jurídico exigen incorporar oportunamente los cambios normativos y jurisprudenciales en la actuación administrativa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-173",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una capacitación institucional sobre seguridad digital, aprendes nuevas prácticas para proteger contraseñas y documentos confidenciales. ¿Cuál es el paso siguiente más coherente?",
+    "opciones": {
+      "A": "Anotar tus contraseñas en un papel pegado al monitor para no olvidarlas.",
+      "B": "Aplicar de inmediato las medidas aprendidas en tu puesto de trabajo y verificar que tus archivos compartidos tengan los permisos adecuados.",
+      "C": "Compartir tu usuario con compañeros de confianza para agilizar turnos.",
+      "D": "Considerar que esas medidas solo aplican al área de tecnología."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La apropiación del conocimiento y el compromiso institucional se reflejan en llevar a la práctica diaria los estándares de seguridad y protección de la información.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-174",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un superior te pide un dato estadístico urgente durante una reunión y no tienes la cifra exacta confirmada en ese instante. ¿Cómo respondes?",
+    "opciones": {
+      "A": "Das un número aproximado como si fuera exacto para salir del paso.",
+      "B": "Indicas con transparencia que no tienes el dato exacto en ese momento, te comprometes a verificarlo en la fuente oficial y lo envías en un plazo concreto.",
+      "C": "Dices que el sistema está fallando y que es imposible obtener esa cifra.",
+      "D": "Citas una cifra del año pasado sin aclarar que no corresponde al período actual."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La transparencia, la veracidad y la confiabilidad profesional exigen no inventar ni aproximar información crítica sin sustento verificable.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-175",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Observas que en una sala de espera institucional se está atendiendo por orden de llegada, pero hay una mujer embarazada y una persona con movilidad reducida esperando de pie. ¿Qué haces?",
+    "opciones": {
+      "A": "Esperar a que ellas pidan ayuda en la ventanilla.",
+      "B": "Acercarte con amabilidad, ofrecerles asiento y gestionar su atención preferencial conforme a los protocolos institucionales.",
+      "C": "Decirles que el turno se respeta estrictamente para evitar reclamos de los demás.",
+      "D": "Pedirles que regresen en un horario con menos afluencia de público."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El enfoque diferencial y el trato digno obligan a garantizar activamente la atención preferencial a sujetos de especial protección constitucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-176",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En un comité de evaluación, la mayoría de los integrantes se inclina por una solución rápida que omite un paso de verificación legal obligatorio. ¿Cuál es tu rol?",
+    "opciones": {
+      "A": "Acompañar la decisión de la mayoría para no frenar el consenso del grupo.",
+      "B": "Advertir con respeto y claridad el riesgo jurídico de omitir ese paso y proponer una ruta ágil que cumpla integralmente la norma.",
+      "C": "Abstenerte de votar sin explicar las razones jurídicas.",
+      "D": "Firmar el acta y enviar luego un correo anónimo alertando el error."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La integridad institucional y el rigor técnico exigen sostener el cumplimiento legal frente a presiones de grupo o afán de rapidez, aportando alternativas viables.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-177",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Al recibir un traslado de competencia desde otra entidad, notas que el expediente llega incompleto y faltan anexos mencionados en el oficio remisor. ¿Cómo procedes?",
+    "opciones": {
+      "A": "Devolver todo el expediente sin radicarlo.",
+      "B": "Radicar y dejar constancia detallada de los folios recibidos y faltantes, y requerir de inmediato a la entidad remisora el envío de los anexos pendientes sin paralizar lo que pueda adelantarse.",
+      "C": "Tramitar el caso asumiendo el contenido de los anexos que no llegaron.",
+      "D": "Guardar el expediente hasta que la otra entidad se dé cuenta del error."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La diligencia, la trazabilidad documental y el principio de eficacia exigen dejar constancia objetiva y gestionar activamente los soportes sin dilaciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-178",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un compañero de otra área te pide acceso a una carpeta restringida de investigaciones porque necesita verificar un dato para su informe. ¿Qué debes hacer?",
+    "opciones": {
+      "A": "Darle tu clave temporalmente mientras realiza la consulta.",
+      "B": "Explicarle que no puedes compartir credenciales ni accesos restringidos y orientarlo sobre el canal formal o autorización requerida para solicitar la información pertinente.",
+      "C": "Descargar toda la carpeta y enviársela por correo interno.",
+      "D": "Dejar tu sesión abierta en el computador para que él busque lo que necesita."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La reserva de la información y la seguridad institucional prohíben compartir credenciales o conceder accesos no autorizados fuera de los conductos formales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-179",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una jornada laboral intensa, sientes frustración por repetidas interrupciones mientras redactas un informe complejo. ¿Cómo manejas la situación?",
+    "opciones": {
+      "A": "Responder de forma cortante a quienes se acercan a consultarte.",
+      "B": "Mantener un trato amable, organizar bloques de tiempo concentrado avisando al equipo y atender las consultas puntuales de manera ordenada.",
+      "C": "Apagar todos los canales de comunicación institucional sin avisar.",
+      "D": "Dejar el informe incompleto y culpar a las interrupciones."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La autorregulación emocional y la organización personal permiten mantener relaciones respetuosas y productividad en entornos de alta demanda.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-180",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Te designan para liderar un proyecto de mejora en la atención ciudadana con participación de personal técnico y asistencial. ¿Cómo fomentas el compromiso del equipo?",
+    "opciones": {
+      "A": "Diseñar todo el plan en solitario y asignar tareas sin explicar su propósito.",
+      "B": "Escuchar las experiencias de quienes atienden directamente al público, integrar sus aportes en el plan de mejora y definir metas claras con reconocimiento al esfuerzo colectivo.",
+      "C": "Delegar toda la responsabilidad operativa y desentenderte del seguimiento.",
+      "D": "Centrarte únicamente en las métricas sin atender las dificultades del equipo."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El liderazgo participativo valora el conocimiento operativo de todos los niveles del equipo y construye corresponsabilidad en torno a objetivos claros.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-181",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al atender a una persona perteneciente a una comunidad indígena que requiere orientación sobre un trámite, notas barreras en la comprensión de términos administrativos. ¿Cómo procedes?",
+    "opciones": {
+      "A": "Entregarle un folleto impreso y pedirle que busque un traductor.",
+      "B": "Emplear un lenguaje claro, respetuoso e intercultural, verificar paso a paso que comprenda la información y activar los canales institucionales de apoyo diferencial si están disponibles.",
+      "C": "Hablar más rápido para intentar explicar todos los detalles posibles.",
+      "D": "Tratar el caso de manera estrictamente estándar sin adaptar la explicación."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El enfoque diferencial e intercultural en el servicio público garantiza el acceso efectivo a derechos mediante una comunicación respetuosa y adaptada.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-182",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Descubres que un archivo compartido en la red de la oficina contiene datos personales sensibles de ciudadanos sin restricción de lectura. ¿Cuál es la acción inmediata?",
+    "opciones": {
+      "A": "Ignorarlo porque tú no creaste esa carpeta.",
+      "B": "Reportar de inmediato la vulnerabilidad al responsable del archivo y al área de seguridad de la información para restringir el acceso y proteger los datos.",
+      "C": "Copiar el archivo a tu equipo personal como respaldo antes de avisar.",
+      "D": "Eliminar la carpeta completa sin consultar a nadie."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La protección de datos personales y la responsabilidad institucional exigen actuar preventivamente ante brechas de seguridad mediante los canales adecuados.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-183",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En tu área se acumulan solicitudes sencillas debido a que todos esperan que otro compañero las tome primero. ¿Qué conducta demuestra compromiso organizacional?",
+    "opciones": {
+      "A": "Esperar a que el supervisor asigne manualmente cada solicitud.",
+      "B": "Tomar iniciativa para atender un bloque de solicitudes y proponer una distribución equitativa entre el equipo para descongestionar la bandeja.",
+      "C": "Atender únicamente las solicitudes más cortas y dejar las demás.",
+      "D": "Anotar quiénes no están tomando solicitudes para reportarlos."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La iniciativa, la corresponsabilidad y la colaboración evitan cuellos de botella operativos y mantienen la oportunidad en el servicio.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-184",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Debes presentar los resultados de una evaluación preventiva ante directivos de una entidad vigilada que muestran resistencia frente a los hallazgos. ¿Cuál es el enfoque más efectivo?",
+    "opciones": {
+      "A": "Adoptar un tono confrontacional para imponer la autoridad del organismo de control.",
+      "B": "Presentar los hallazgos con objetividad, respaldo documental y normativo claro, enfocando el diálogo en la prevención de riesgos y en acuerdos concretos de mejora.",
+      "C": "Suavizar los hallazgos críticos para evitar tensiones en la reunión.",
+      "D": "Limitar la presentación a leer las normas sin analizar los hechos encontrados."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La comunicación asertiva y objetiva basada en evidencia fortalece la función preventiva y facilita el cumplimiento efectivo de recomendaciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-185",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un compañero nuevo te pide ayuda para entender cómo radicar un trámite en el sistema institucional justo cuando estás concentrado en tu trabajo. ¿Cómo actúas?",
+    "opciones": {
+      "A": "Decirle que lea el manual del usuario porque estás ocupado.",
+      "B": "Dedicarle unos minutos con amabilidad para explicarle los pasos clave o acordar un momento breve en seguida para guiarlo.",
+      "C": "Hacerle el trámite tú mismo sin explicarle cómo funciona.",
+      "D": "Decirle que le pregunte a otra persona porque esa no es tu función."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La solidaridad laboral y la transferencia de conocimiento fortalecen el desempeño colectivo y aceleran la integración de nuevos integrantes.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-186",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Al revisar una queja ciudadana, notas que se refiere a hechos ocurridos hace varios años y presenta vacíos de información. ¿Cuál es la actuación más diligente?",
+    "opciones": {
+      "A": "Archivarla de inmediato por considerar que es antigua y poco clara.",
+      "B": "Analizar rigurosamente los hechos narrados, verificar fechas de prescripción o caducidad, revisar antecedentes en el sistema y proyectar la actuación o requerimiento que corresponda en derecho.",
+      "C": "Dejarla en espera mientras se tramitan quejas más recientes.",
+      "D": "Responderle al ciudadano que formule una nueva queja más detallada."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La diligencia y el rigor técnico exigen evaluar cada caso de forma objetiva y completa antes de adoptar cualquier decisión de trámite o archivo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-187",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En una encuesta interna de clima laboral, tienes la oportunidad de expresar observaciones sobre dificultades de coordinación en tu área. ¿Cómo lo haces?",
+    "opciones": {
+      "A": "Con comentarios generales y quejas personales contra compañeros específicos.",
+      "B": "De manera objetiva, respetuosa y constructiva, identificando fallas en los procesos y proponiendo alternativas concretas de mejora.",
+      "C": "Respondiendo todo de forma perfecta para evitar cualquier revisión.",
+      "D": "Absteniéndote de participar porque consideras que nada va a cambiar."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La comunicación constructiva y el compromiso institucional aportan valor cuando se enfocan en mejorar procesos con respeto y objetividad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-188",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Durante una diligencia de inspección, el representante de la entidad visitada intenta desviar la conversación hacia temas personales para evitar entregar un soporte requerido. ¿Cómo manejas la situación?",
+    "opciones": {
+      "A": "Seguir la conversación cordial para generar confianza y pedir el documento otro día.",
+      "B": "Mantener un trato cortés pero firme, reconducir la diligencia hacia el objeto de la verificación y dejar constancia precisa de la solicitud y entrega o no entrega del soporte.",
+      "C": "Mostrar molestia abierta y dar por terminada la visita de inmediato.",
+      "D": "Aceptar una explicación verbal en reemplazo del soporte documental obligatorio."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La objetividad, el enfoque en resultados y la rigurosidad probatoria exigen mantener el control profesional de la diligencia con respeto y trazabilidad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-189",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano te agradece efusivamente por haberle orientado bien en un trámite complejo y te pide tu número celular personal para consultarte directamente en el futuro. ¿Qué respondes?",
+    "opciones": {
+      "A": "Le das tu número personal para brindarle una atención más cercana.",
+      "B": "Agradeces su amabilidad y le indicas los canales institucionales oficiales (líneas, correos y ventanillas) donde siempre podrá recibir seguimiento trazable y oportuno.",
+      "C": "Le das el número personal de otro compañero del área.",
+      "D": "Le dices que lo busque en redes sociales."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Canalizar las consultas a través de los medios institucionales garantiza igualdad en el acceso, trazabilidad de las actuaciones y límites éticos claros.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-190",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Notas que dos compañeros de tu equipo tienen criterios distintos sobre cómo clasificar un tipo de documento y cada uno lo hace a su manera. ¿Cuál es la mejor intervención?",
+    "opciones": {
+      "A": "Clasificarlo tú según tu propio criterio sin comentar nada.",
+      "B": "Proponer una revisión conjunta de la Tabla de Retención Documental o guía vigente y acordar un criterio único documentado para todo el equipo.",
+      "C": "Dejar que cada quien lo haga como prefiera mientras no haya auditoría.",
+      "D": "Reportar el desacuerdo al área de control interno."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La estandarización de criterios y el trabajo colaborativo aseguran coherencia operativa y calidad documental en la gestión institucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-191",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En medio de una jornada de atención virtual, un ciudadano escribe mensajes ofensivos en el chat de soporte porque lleva tiempo esperando respuesta. ¿Cómo debes responder?",
+    "opciones": {
+      "A": "Cerrar el chat inmediatamente por falta de respeto.",
+      "B": "Mantener un tono sereno y respetuoso, reconocer el tiempo de espera, solicitarle con cortesía los datos de su trámite para ayudarle y recordarle el marco de respeto mutuo.",
+      "C": "Responderle en el mismo tono exigiendo disculpas antes de atenderlo.",
+      "D": "Dejar el chat abierto sin responder hasta que el usuario se desconecte."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La inteligencia emocional y la vocación de servicio permiten desescalar tensiones con cortesía y enfocarse en resolver la necesidad legítima del ciudadano.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-192",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Te solicitan emitir concepto sobre un tema en el que existen dos posturas jurídicas razonables en la doctrina, pero solo una cuenta con respaldo de jurisprudencia constitucional reiterada. ¿Cómo estructuras tu análisis?",
+    "opciones": {
+      "A": "Presentas únicamente la postura que te parece más sencilla sin mencionar la otra.",
+      "B": "Expones de forma objetiva las posturas relevantes, fundamentas con rigor por qué prevalece el criterio respaldado por la jurisprudencia constitucional y concluyes con claridad.",
+      "C": "Dejas abierta la conclusión para que cada lector decida qué aplicar.",
+      "D": "Adoptas la postura contraria a la jurisprudencia para ser innovador."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El rigor técnico y la seguridad jurídica exigen argumentar con exhaustividad, objetividad y sujeción al precedente constitucional aplicable.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-193",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al finalizar una reunión de equipo donde se distribuyeron responsabilidades, notas que no quedó claro quién consolidará el informe final ni la fecha exacta de corte. ¿Qué haces?",
+    "opciones": {
+      "A": "Esperar a que alguien tome la iniciativa días después.",
+      "B": "Intervenir antes de cerrar la reunión (o enviar un resumen breve enseguida) para confirmar responsable de consolidación, fecha y hora de corte.",
+      "C": "Asumir que lo hará el líder del equipo sin preguntar.",
+      "D": "Enviar tu parte cuando la tengas lista sin coordinar formato."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La claridad en compromisos, roles y plazos previene malentendidos y garantiza entregas oportunas y articuladas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-194",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Te asignan el uso de una nueva herramienta informática para el seguimiento de actuaciones y descubres una función que automatiza un reporte manual que tomaba varias horas al equipo. ¿Qué haces?",
+    "opciones": {
+      "A": "Usarla solo para tus reportes y ahorrar tiempo en tu carga individual.",
+      "B": "Validar que los datos generados sean exactos, documentar brevemente cómo usarla y compartir el procedimiento con todo el equipo y el supervisor.",
+      "C": "Evitar usarla porque el método manual es más conocido.",
+      "D": "Aplicarla sin verificar si los resultados coinciden con los criterios oficiales."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La innovación responsable y el espíritu colaborativo multiplican el impacto positivo cuando se valida la calidad técnica y se comparte el aprendizaje con el equipo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-195",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano acude a la entidad con una discapacidad auditiva y necesita información detallada sobre el estado de un proceso. ¿Cuál es la conducta más adecuada?",
+    "opciones": {
+      "A": "Pedirle que regrese acompañado de un familiar que hable por él.",
+      "B": "Utilizar medios escritos claros, apoyo visual o los canales de interpretación/accesibilidad disponibles en la entidad, asegurando una comunicación respetuosa y efectiva.",
+      "C": "Hablarle más fuerte vocalizando exageradamente.",
+      "D": "Entregarle un número de teléfono para que llame más tarde."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La accesibilidad y el trato digno garantizan el derecho a la información y la igualdad de trato mediante ajustes razonables en la comunicación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-196",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En un proceso de selección o evaluación interna en el que participas como evaluador técnico, notas que uno de los aspirantes es un amigo cercano de la universidad. ¿Cómo debes actuar?",
+    "opciones": {
+      "A": "Calificarlo con total objetividad sin comentar la amistad para evitar demoras.",
+      "B": "Informar de inmediato el vínculo personal y declararte impedido para evaluar a ese aspirante, garantizando transparencia e igualdad de condiciones para todos.",
+      "C": "Calificarlo por debajo de su desempeño real para que no parezca favoritismo.",
+      "D": "Pedirle a otro evaluador que le suba la nota si le va mal."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La imparcialidad y el mérito exigen apartarse de evaluaciones cuando existan vínculos personales estrechos que puedan comprometer la objetividad o la confianza en el proceso.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-197",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al revisar el correo institucional al final de la tarde, encuentras una solicitud que llegó por error a tu bandeja pero corresponde a otra dependencia y tiene término corto. ¿Qué haces?",
+    "opciones": {
+      "A": "Eliminar el correo porque no es de tu competencia.",
+      "B": "Redirigirlo de inmediato al área competente dejando trazabilidad e informar al remitente o canal de radicación si corresponde para evitar pérdida de tiempo.",
+      "C": "Dejarlo sin leer hasta la semana siguiente.",
+      "D": "Responderle al ciudadano que envió mal el correo y cerrar el mensaje."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La corresponsabilidad institucional y el principio de celeridad exigen direccionar oportunamente las solicitudes mal enrutadas para proteger los derechos del ciudadano.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-198",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Durante una actividad en equipo, surge un desacuerdo sobre cómo distribuir una carga de trabajo adicional inesperada. ¿Cuál es la actitud más constructiva?",
+    "opciones": {
+      "A": "Negarte a asumir cualquier tarea adicional argumentando que ya tienes suficiente trabajo.",
+      "B": "Analizar juntos la carga actual de cada integrante, proponer una distribución equitativa según capacidades y plazos, y asumir tu parte con disposición.",
+      "C": "Asumir todo tú solo para evitar discusiones y luego quejarte del cansancio.",
+      "D": "Dejar que el supervisor decida sin aportar información sobre cargas reales."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La equidad, el diálogo abierto y la disposición colaborativa permiten absorber picos de trabajo sin deteriorar el clima ni la calidad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-199",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Te das cuenta de que olvidaste incluir un anexo importante en un oficio ya enviado a otra entidad. ¿Cuál es la acción más responsable?",
+    "opciones": {
+      "A": "Esperar a que la otra entidad lo reclame para enviarlo.",
+      "B": "Enviar de inmediato un alcance formal adjuntando el anexo faltante, referenciando el radicado original y dejando constancia en el expediente.",
+      "C": "Modificar el archivo digital interno para que parezca que sí se envió.",
+      "D": "Restarle importancia porque el texto principal ya explicaba el tema."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La diligencia, la transparencia y la integridad documental exigen subsanar de inmediato cualquier omisión dejando trazabilidad completa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-200",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Al analizar un caso complejo, notas que los antecedentes del expediente presentan contradicciones entre dos declaraciones. ¿Cuál es el proceder más riguroso?",
+    "opciones": {
+      "A": "Darle credibilidad automática a la declaración más extensa.",
+      "B": "Contrastar ambas declaraciones con los soportes documentales y pruebas objetivas del expediente, valorando su coherencia y pertinencia conforme a la sana crítica.",
+      "C": "Omitir la contradicción en el análisis para simplificar la decisión.",
+      "D": "Decidir con base en la impresión personal que te deja cada declarante."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La objetividad y el rigor analítico demandan contrastar versiones divergentes frente a pruebas verificables bajo criterios de sana crítica.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-201",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano llega a consultar el estado de una petición y descubre que, por un error administrativo interno, su solicitud no fue asignada a tiempo. ¿Cómo debes manejar la atención?",
+    "opciones": {
+      "A": "Decirle que es culpa del área de radicación y pedirle que vuelva otro día.",
+      "B": "Ofrecer una disculpa institucional respetuosa, gestionar de inmediato la asignación prioritaria del trámite y entregarle constancia clara de seguimiento y plazo.",
+      "C": "Sugerirle que radique una nueva petición desde cero para reiniciar los términos.",
+      "D": "Evitar reconocer el error interno para proteger la imagen de la entidad."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La responsabilidad institucional y la orientación al servicio implican asumir el error sin excusas, corregir de inmediato la demora y garantizar los derechos del ciudadano.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-202",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Durante una reunión interinstitucional, un representante de otra entidad hace una afirmación imprecisa sobre las competencias de la Procuraduría. ¿Cómo intervienes?",
+    "opciones": {
+      "A": "Interrumpirlo abruptamente para corregir su desconocimiento.",
+      "B": "Pedir la palabra con cortesía y precisar de forma clara, respetuosa y fundamentada el alcance constitucional y legal de las competencias de la entidad.",
+      "C": "Guardar silencio para no generar incomodidad en la mesa.",
+      "D": "Hacer gestos de desaprobación mientras habla."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La representación institucional efectiva combina respeto, claridad conceptual y precisión normativa para fortalecer la articulación entre entidades.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-203",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Trabajas en un entorno donde se manejan expedientes físicos y digitales simultáneamente. ¿Qué hábito reduce el riesgo de extravío o duplicidad de información?",
+    "opciones": {
+      "A": "Guardar copias sueltas en carpetas personales del escritorio de Windows.",
+      "B": "Seguir rigurosamente la nomenclatura oficial, indexar y foliar oportunamente, y registrar cada movimiento o actualización en el sistema institucional.",
+      "C": "Actualizar el sistema digital solo una vez al mes.",
+      "D": "Conservar los documentos físicos en tu puesto hasta que termine todo el proceso."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El orden metodológico y la disciplina en el registro garantizan integridad documental, trazabilidad y continuidad operativa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-204",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Un integrante de tu equipo atraviesa una situación personal difícil que está afectando temporalmente su ritmo de trabajo, aunque mantiene buena disposición. ¿Cuál es la respuesta más equilibrada?",
+    "opciones": {
+      "A": "Ignorar la situación y exigirle exactamente el mismo ritmo sin diálogo.",
+      "B": "Conversar con empatía y respeto, revisar prioridades y apoyos temporales dentro del equipo sin comprometer los plazos críticos, y orientarlo sobre los canales de bienestar institucional.",
+      "C": "Hacer su trabajo en secreto sin informarlo.",
+      "D": "Comentar su situación personal con toda la oficina para que le tengan paciencia."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El liderazgo humano y responsable equilibra empatía, confidencialidad y gestión operativa para sostener el bienestar del equipo y el cumplimiento institucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-205",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al recibir una llamada de un periodista o particular pidiendo declaraciones oficiales sobre una investigación reservada en curso, ¿cómo debes proceder?",
+    "opciones": {
+      "A": "Darle una explicación informal aclarando que es extraoficial.",
+      "B": "Indicar con cortesía que no estás autorizado para emitir declaraciones y que la información pública o institucional se canaliza exclusivamente a través de la oficina de comunicaciones o vocería oficial, respetando la reserva legal.",
+      "C": "Confirmarle únicamente si la investigación existe o no.",
+      "D": "Colgar la llamada inmediatamente sin responder."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La prudencia institucional, la reserva legal y el respeto por los canales oficiales protegen el debido proceso y la integridad de las actuaciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-206",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Te asignan revisar un lote de 40 expedientes en una semana y detectas desde el primer día que el tiempo estimado por expediente es mayor al previsto inicialmente. ¿Qué haces?",
+    "opciones": {
+      "A": "Reducir la profundidad de la revisión para cumplir la cuota numérica.",
+      "B": "Informar oportunamente al supervisor con datos reales de tiempo por expediente, proponer una priorización por riesgo o vencimiento y solicitar apoyo o ajuste de cronograma.",
+      "C": "Trabajar al ritmo habitual y avisar el último día que no alcanzaste.",
+      "D": "Revisar solo los expedientes más cortos para mostrar un avance alto."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La comunicación temprana basada en evidencia y el compromiso con la calidad permiten ajustar recursos o prioridades antes de incumplir plazos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-207",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En un espacio común de la oficina, escuchas a dos compañeros haciendo comentarios despectivos sobre el acento o lugar de origen de un usuario. ¿Cuál es la conducta más acorde con los valores públicos?",
+    "opciones": {
+      "A": "Reírte por cortesía para no crear un ambiente tenso.",
+      "B": "Intervenir con respeto recordando la importancia de tratar con dignidad y respeto a todas las personas sin prejuicios ni discriminación.",
+      "C": "Sumarte a la conversación con anécdotas similares.",
+      "D": "Ignorarlo completamente en toda ocasión."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El respeto, la inclusión y la igualdad exigen promover ambientes laborales libres de discriminación y estigmas hacia ciudadanos y compañeros.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-208",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Debes formular recomendaciones preventivas a un municipio frente a riesgos en la ejecución de recursos de alimentación escolar. ¿Qué enfoque maximiza el impacto institucional?",
+    "opciones": {
+      "A": "Enviar un oficio genérico recordando todas las leyes de contratación.",
+      "B": "Identificar los riesgos específicos con evidencia, formular recomendaciones concretas, medibles y con plazos claros, y establecer seguimiento periódico.",
+      "C": "Esperar a que termine el contrato para iniciar una investigación disciplinaria.",
+      "D": "Limitar las recomendaciones a sugerencias opcionales sin seguimiento."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La efectividad preventiva depende de recomendaciones precisas, basadas en evidencia, con responsables, plazos y mecanismos de verificación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-209",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano solicita copia de un documento público que reposa en tu archivo y tienes dudas sobre si contiene algún dato sujeto a reserva. ¿Cómo actúas?",
+    "opciones": {
+      "A": "Negar la entrega por precaución para evitar problemas.",
+      "B": "Consultar de inmediato los criterios legales de clasificación y reserva (Ley 1712 de 2014) o al área jurídica, y entregar oportunamente lo público protegiendo únicamente lo reservado.",
+      "C": "Entregar todo el documento completo sin verificar para cumplir rápido.",
+      "D": "Dejar vencer el término mientras decides qué hacer."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El equilibrio entre máxima divulgación y protección de reservas legales exige verificar con rigor antes de negar o entregar información.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-210",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Al participar en una capacitación virtual obligatoria, notas que varios compañeros dejan conectada la sesión pero siguen haciendo otras tareas sin prestar atención. ¿Cuál es tu actitud?",
+    "opciones": {
+      "A": "Hacer lo mismo porque el trabajo diario es más importante.",
+      "B": "Organizar tu tiempo previo para participar activamente, tomar nota de los puntos clave y aplicar lo aprendido en tu labor cotidiana.",
+      "C": "Pedirle a un compañero que te pase las respuestas de la evaluación final.",
+      "D": "Criticar públicamente en el chat a quienes no participan."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El compromiso con el desarrollo profesional y la excelencia institucional se demuestra aprovechando con responsabilidad los espacios de formación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-211",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una atención presencial, un usuario intenta grabar con su celular la conversación mientras le explicas el estado de su trámite. ¿Cómo reaccionas?",
+    "opciones": {
+      "A": "Exigirle de mala manera que apague el teléfono o no lo atiendes.",
+      "B": "Mantener la calma y el profesionalismo, brindarle la información clara y ajustada a la ley y proteger únicamente que no queden expuestos datos personales de terceros.",
+      "C": "Interrumpir la atención y llamar a seguridad.",
+      "D": "Cambiar tu explicación por temor a quedar grabado."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La transparencia, la serenidad y el apego a la ley permiten atender con seguridad y respeto en cualquier circunstancia, resguardando datos de terceros.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-212",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En un grupo de trabajo interdisciplinario, un profesional técnico y uno jurídico llegan a conclusiones opuestas sobre la viabilidad de un proyecto. ¿Cómo facilitas la solución?",
+    "opciones": {
+      "A": "Darle prioridad automática al criterio jurídico sin revisar el técnico.",
+      "B": "Promover una sesión conjunta para identificar los supuestos de cada análisis, integrar ambas perspectivas y construir una recomendación coherente y viable.",
+      "C": "Incluir ambas conclusiones contradictorias en el informe sin articularlas.",
+      "D": "Elegir la opción que implique menos trabajo para el equipo."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La sinergia interdisciplinaria requiere integrar criterios técnicos y jurídicos mediante diálogo analítico orientado a soluciones sólidas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-213",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Observas que un equipo de cómputo o impresora de uso compartido presenta fallas recurrentes que retrasan el trabajo de toda la oficina. ¿Qué haces?",
+    "opciones": {
+      "A": "Usar otro equipo y dejar que quien tenga más urgencia reporte el daño.",
+      "B": "Reportar de inmediato el incidente a soporte técnico con descripción clara de la falla y avisar al equipo mientras se soluciona.",
+      "C": "Intentar desarmar el equipo por tu cuenta sin conocimiento técnico.",
+      "D": "Quejarte diariamente de la calidad de los equipos de la entidad."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El cuidado de los bienes institucionales y la iniciativa operativa facilitan soluciones rápidas que benefician a todo el equipo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-214",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Recibes una retroalimentación de un compañero indicando que tus correos suelen ser demasiado extensos y cuesta identificar qué acción se solicita. ¿Cómo respondes?",
+    "opciones": {
+      "A": "Explicarle que es necesario incluir todos los detalles y seguir escribiendo igual.",
+      "B": "Agradecer la sugerencia y comenzar a estructurar tus correos con un asunto claro, resumen inicial de la acción requerida y puntos concretos.",
+      "C": "Dejar de enviar correos y resolver todo verbalmente.",
+      "D": "Responderle que debería leer con más detenimiento."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La comunicación efectiva y la apertura a la mejora continua optimizan la coordinación y reducen reprocesos en el equipo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-215",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al cierre de una jornada de atención masiva a ciudadanos, notas que el equipo está agotado pero todavía quedan personas en fila dentro del horario establecido. ¿Cuál es la conducta esperada?",
+    "opciones": {
+      "A": "Bajar el ritmo para que algunos usuarios desistan de esperar.",
+      "B": "Mantener un trato respetuoso, cordial y eficiente hasta atender a la última persona ingresada dentro del horario, apoyándose entre compañeros.",
+      "C": "Atender de manera apresurada omitiendo verificaciones importantes.",
+      "D": "Cerrar la puerta antes de la hora para terminar puntual con los que ya están adentro."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La perseverancia, el compromiso con el servicio público y el respeto por la dignidad ciudadana se sostienen hasta el cierre efectivo de la atención.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]

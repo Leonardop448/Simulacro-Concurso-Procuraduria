@@ -4,7 +4,7 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://varios-appprocuraduria.3akfbq.easypanel.host/api/v1/questions"
-JSON_FILE = "lote_pgn_046_080.json"
+JSON_FILE = "lote_pgn_216_280.json"
 
 HEADERS = {
     "Content-Type": "application/json",

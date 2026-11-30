@@ -1,0 +1,752 @@
+[
+  {
+    "id": "PGN-101",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el marco del Código General Disciplinario (Ley 1952 de 2019 y Ley 2094 de 2021), ¿qué ocurre cuando en una actuación disciplinaria se advierte que el hecho investigado ya fue objeto de decisión definitiva con identidad de sujeto, objeto y causa?",
+    "opciones": {
+      "A": "Se inicia un nuevo proceso disciplinario para reevaluar la conducta.",
+      "B": "Opera la garantía de non bis in ídem (cosa juzgada disciplinaria), impidiendo sancionar o juzgar nuevamente por los mismos hechos bajo el mismo título.",
+      "C": "Se traslada automáticamente el expediente a la oficina de control interno sin archivo.",
+      "D": "Se impone una sanción mínima de amonestación por precaución."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La prohibición de doble incriminación o non bis in ídem impide que una misma persona sea investigada o sancionada dos veces por el mismo hecho disciplinario cuando concurren identidad de objeto, causa y sujeto en los términos legales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-102",
+    "ejes_tematicos": ["disciplinario", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué implica el principio de favorabilidad en materia disciplinaria?",
+    "opciones": {
+      "A": "Que la ley permisiva o favorable, aun cuando sea posterior, se aplique de preferencia a la restrictiva o desfavorable en los términos previstos para las actuaciones disciplinarias.",
+      "B": "Que siempre se aplique la norma que imponga la sanción más severa.",
+      "C": "Que los términos legales solo corran a favor de la entidad investigadora.",
+      "D": "Que no se apliquen normas posteriores bajo ninguna circunstancia."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El principio de favorabilidad (artículo 29 constitucional y Código General Disciplinario) ordena aplicar preferentemente la disposición permisiva o favorable frente a la desfavorable.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-103",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál de las siguientes conductas es incompatible con los deberes y prohibiciones del servidor público en el manejo de bienes y recursos del Estado?",
+    "opciones": {
+      "A": "Utilizar los vehículos, equipos o insumos oficiales exclusivamente para el cumplimiento de las funciones y servicios asignados.",
+      "B": "Emplear bienes o recursos públicos para fines particulares, familiares o ajenos al servicio oficial.",
+      "C": "Registrar de forma oportuna las entregas y devoluciones de elementos de trabajo.",
+      "D": "Reportar oportunamente el daño o pérdida accidental de un equipo oficial."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Los bienes y recursos del Estado están destinados al servicio público y al interés general; destinarlos a usos privados o ajenos a la función infringe deberes y prohibiciones del régimen de los servidores públicos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-104",
+    "ejes_tematicos": ["disciplinario", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la actuación disciplinaria, ¿cuál es el propósito de la notificación personal de las decisiones que deban notificarse de esa manera?",
+    "opciones": {
+      "A": "Asegurar que el sujeto procesal conozca directamente la decisión adoptada para ejercer sus derechos de contradicción, defensa y recurso en los términos legales.",
+      "B": "Evitar que el investigado presente descargos o solicite pruebas.",
+      "C": "Sustituir la motivación jurídica del auto o fallo.",
+      "D": "Suspender definitivamente la actuación sin decisión de fondo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La notificación adecuada garantiza el debido proceso y el derecho de defensa, permitiendo al investigado o sujeto procesal conocer oportunamente las decisiones y los términos para actuar.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-105",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué caracteriza a una falta disciplinaria de ejecución instantánea frente a una de ejecución continuada o permanente a efectos del cómputo de términos?",
+    "opciones": {
+      "A": "La instantánea se consuma en un solo momento o acto, mientras que la continuada o permanente se prolonga o mantiene en el tiempo según la conducta típica descrita en la ley.",
+      "B": "La continuada nunca prescribe bajo ninguna circunstancia.",
+      "C": "La instantánea exige siempre más de diez años para configurarse.",
+      "D": "No existe diferencia alguna entre ambos conceptos."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La distinción entre conductas instantáneas y continuadas o permanentes es relevante para determinar el momento de consumación y el inicio del cómputo de prescripción conforme al Código General Disciplinario.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-106",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según la Constitución Política de Colombia, ¿cuál es la relación entre la Constitución y las demás normas del ordenamiento jurídico?",
+    "opciones": {
+      "A": "La Constitución es norma de normas; en todo caso de incompatibilidad entre la Constitución y la ley u otra norma jurídica, se aplicarán las disposiciones constitucionales.",
+      "B": "Los decretos municipales prevalecen sobre la Constitución cuando regulan asuntos locales.",
+      "C": "La Constitución solo rige cuando no existe ley ordinaria sobre la materia.",
+      "D": "Las circulares administrativas tienen mayor jerarquía que la Constitución."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 4.º de la Constitución Política consagra la supremacía constitucional y la excepción de inconstitucionalidad al establecer que la Constitución es norma de normas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-107",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál es una función esencial de la Procuraduría General de la Nación vinculada con la vigilancia superior de la conducta oficial?",
+    "opciones": {
+      "A": "Vigilar el cumplimiento de la Constitución, las leyes, las decisiones judiciales y los actos administrativos por quienes desempeñan funciones públicas, incluso quienes ejercen funciones de elección popular, en los términos de la Constitución y la ley.",
+      "B": "Expedir las leyes ordinarias y estatutarias en reemplazo del Congreso.",
+      "C": "Administrar el sistema financiero y fijar las tasas de interés.",
+      "D": "Actuar como tribunal de casación en materia civil."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 277 de la Constitución Política atribuye al Procurador General de la Nación, por sí o por medio de sus delegados y agentes, funciones de vigilancia superior de la conducta oficial de quienes desempeñan funciones públicas, entre otras.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-108",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué derecho fundamental consagra el artículo 23 de la Constitución Política de Colombia?",
+    "opciones": {
+      "A": "El derecho de toda persona a presentar peticiones respetuosas a las autoridades por motivos de interés general o particular y a obtener pronta resolución.",
+      "B": "El derecho a la propiedad intelectual sobre obras literarias únicamente.",
+      "C": "El derecho a la inviolabilidad del domicilio sin excepciones judiciales.",
+      "D": "El derecho a la libertad de cátedra exclusivamente en universidades privadas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 23 de la Constitución consagra el derecho de petición como garantía fundamental para solicitar información, actuaciones o pronunciamientos ante las autoridades y obtener pronta respuesta.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-109",
+    "ejes_tematicos": ["constitucional", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la organización del Estado colombiano, ¿a qué corresponde la función electoral según la Constitución Política?",
+    "opciones": {
+      "A": "A la organización electoral conformada por el Consejo Nacional Electoral y la Registraduría Nacional del Estado Civil, encargada de la organización y vigilancia de las elecciones y la identidad/registro.",
+      "B": "A la Procuraduría General de la Nación como entidad electoral exclusiva.",
+      "C": "A las contralorías departamentales.",
+      "D": "A la Fiscalía General de la Nación."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Constitución estructura la organización electoral en torno al Consejo Nacional Electoral y la Registraduría Nacional del Estado Civil, distinta de las ramas del poder público y de los organismos de control.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-110",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál es la regla constitucional sobre la responsabilidad de los particulares frente a las autoridades?",
+    "opciones": {
+      "A": "Los particulares son responsables ante las autoridades por infringir la Constitución y las leyes.",
+      "B": "Los particulares tienen la misma responsabilidad funcional por omisión del deber oficial que los servidores públicos en todo caso.",
+      "C": "Los particulares no están sujetos a la Constitución ni a las leyes.",
+      "D": "Los particulares solo responden ante autoridades extranjeras."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 6.º de la Constitución establece que los particulares son responsables ante las autoridades por infringir la Constitución y las leyes, mientras los servidores públicos lo son por la misma causa y por omisión o extralimitación en el ejercicio de sus funciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-111",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1437 de 2011 (CPACA), ¿qué implica el principio de eficacia en las actuaciones administrativas?",
+    "opciones": {
+      "A": "Que las autoridades busquen que los procedimientos logren su finalidad y, para el efecto, remuevan de oficio los obstáculos puramente formales y eviten decisiones inhibitorias.",
+      "B": "Que las autoridades rechacen solicitudes por defectos formales subsanables sin requerir al interesado.",
+      "C": "Que se omita la motivación de los actos administrativos para ahorrar tiempo.",
+      "D": "Que se desconozcan los términos legales cuando convenga a la entidad."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 3.º del CPACA consagra el principio de eficacia, orientado a que los procedimientos cumplan su finalidad, removiendo obstáculos puramente formales y evitando decisiones inhibitorias.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-112",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el CPACA, ¿cuándo adquiere firmeza un acto administrativo de carácter particular?",
+    "opciones": {
+      "A": "Cuando contra él no proceda ningún recurso, desde el día siguiente al de su notificación, comunicación o publicación según el caso; o cuando venza el término sin interponerse recursos o se decidan los interpuestos, entre otros supuestos legales.",
+      "B": "Únicamente diez años después de su expedición.",
+      "C": "Desde el momento en que se elabora el borrador interno sin notificarlo.",
+      "D": "Solo cuando lo aprueba un juez civil."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La firmeza del acto administrativo (CPACA) determina su carácter ejecutorio y está vinculada a la improcedencia de recursos, al vencimiento de términos sin recurrir o a la decisión de los recursos interpuestos.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-113",
+    "ejes_tematicos": ["procedimiento_adm", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según la Ley 1755 de 2015, ¿qué sucede si una autoridad no puede resolver una petición dentro del término legal ordinario?",
+    "opciones": {
+      "A": "Debe informarlo al interesado antes del vencimiento del término señalado en la ley, expresando los motivos de la demora y señalando a la vez el plazo razonable en que se resolverá o dará respuesta, que no podrá exceder del doble del inicialmente previsto.",
+      "B": "Puede dejar vencer el término en silencio sin informar nada al peticionario.",
+      "C": "Debe archivar la petición definitivamente.",
+      "D": "Puede prorrogarla por tiempo indefinido sin justificación."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Ley 1755 de 2015 exige informar antes del vencimiento del término las razones de la demora y el nuevo plazo razonable, el cual no puede exceder el doble del inicialmente previsto.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-114",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la Ley 1437 de 2011 (CPACA), ¿qué caracteriza al recurso de queja?",
+    "opciones": {
+      "A": "Procede cuando se rechace el recurso de apelación, para que el superior decida si fue bien o mal denegado, en los términos previstos por el CPACA.",
+      "B": "Es una queja disciplinaria contra el ciudadano que interpuso un recurso.",
+      "C": "Sirve para solicitar la nulidad de una sentencia de la Corte Constitucional.",
+      "D": "Solo aplica en procesos de familia."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En sede administrativa (CPACA), el recurso de queja permite acudir ante el superior cuando se deniega el recurso de apelación, para revisar la procedencia de dicha denegación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-115",
+    "ejes_tematicos": ["procedimiento_adm", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es el propósito de la sede electrónica y los medios electrónicos en las actuaciones administrativas según el CPACA?",
+    "opciones": {
+      "A": "Facilitar el acceso, la celeridad, la trazabilidad, la seguridad y la interoperabilidad de las actuaciones y notificaciones administrativas, respetando las garantías del debido proceso y el acceso de quienes no usen medios digitales.",
+      "B": "Impedir que los ciudadanos presenten solicitudes presenciales cuando tengan dificultades técnicas.",
+      "C": "Eliminar el registro de fechas y horas de radicación.",
+      "D": "Sustituir la legalidad de la actuación por automatismos sin control."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El uso de medios electrónicos en el CPACA busca agilizar y modernizar la función administrativa garantizando seguridad jurídica, integridad de los datos y acceso equitativo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-116",
+    "ejes_tematicos": ["gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué es la rendición de cuentas en la administración pública?",
+    "opciones": {
+      "A": "El deber y proceso continuo de las entidades y servidores públicos de informar, explicar y dialogar con la ciudadanía y los organismos de control sobre la gestión realizada, los resultados alcanzados y el uso de los recursos públicos.",
+      "B": "Un informe contable privado dirigido exclusivamente a los accionistas.",
+      "C": "Un trámite reservado que solo se realiza cada diez años sin participación ciudadana.",
+      "D": "Una auditoría fiscal de carácter penal."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La rendición de cuentas fortalece la transparencia, la legitimidad institucional y el control social mediante información clara, oportuna y diálogo abierto con la ciudadanía.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-117",
+    "ejes_tematicos": ["gestion_publica", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la contratación estatal (Ley 80 de 1993 y Ley 1150 de 2007), ¿qué busca el principio de transparencia?",
+    "opciones": {
+      "A": "Que las actuaciones de las autoridades sean públicas, que los procedimientos de selección se adelanten con reglas claras, objetivas y conocidas, y que los interesados puedan controvertir informes y actuaciones conforme a la ley.",
+      "B": "Que los pliegos de condiciones y criterios de evaluación se mantengan en reserva hasta después de firmado el contrato.",
+      "C": "Que se adjudique sin publicidad previa en los sistemas oficiales.",
+      "D": "Que se restrinja la información a los oferentes."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El principio de transparencia en la contratación estatal exige publicidad, claridad de reglas, igualdad de oportunidades, motivación de decisiones y posibilidad de control y contradicción.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-118",
+    "ejes_tematicos": ["gestion_publica", "disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es una función preventiva relevante de los servidores públicos frente a la preservación del patrimonio público?",
+    "opciones": {
+      "A": "Actuar con planeación, diligencia, control y oportunidad en el manejo de recursos, contratos y bienes para prevenir pérdidas, detrimentos o irregularidades antes de que ocurran.",
+      "B": "Esperar a que se configure un daño grave para revisar los procesos.",
+      "C": "Delegar sin seguimiento la vigilancia de recursos asignados a su área.",
+      "D": "Omitir reportes de alertas o inconsistencias presupuestales o contractuales."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La prevención y el control oportuno protegen los recursos públicos y previenen actuaciones irregulares mediante planeación, seguimiento y alerta temprana.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-119",
+    "ejes_tematicos": ["nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál es el objeto del Código de Integridad del Servicio Público en Colombia?",
+    "opciones": {
+      "A": "Promover valores comunes como honestidad, respeto, compromiso, diligencia y justicia en el actuar cotidiano de los servidores públicos para fortalecer la confianza ciudadana.",
+      "B": "Reemplazar la Constitución Política y el Código General Disciplinario.",
+      "C": "Regular los salarios y primas de los trabajadores del sector privado.",
+      "D": "Establecer sanciones penales privativas de la libertad."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El Código de Integridad orienta la ética cotidiana del servidor público a través de valores compartidos que guían la toma de decisiones y el trato hacia los ciudadanos y compañeros.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-120",
+    "ejes_tematicos": ["nucleo_basico", "gestion_publica"],
+    "nivel_cargo": ["tecnico", "asistencial", "profesional"],
+    "enunciado": "En gestión documental pública, ¿qué es la disposición final de un documento según las Tablas de Retención Documental (TRD)?",
+    "opciones": {
+      "A": "La decisión prevista en la TRD una vez cumplido el tiempo de retención en archivo de gestión y central, consistente en conservación total, eliminación, selección o reproducción técnica conforme a la normatividad archivística.",
+      "B": "Botar cualquier documento a la basura sin registro ni autorización normativa.",
+      "C": "Guardar todos los papeles indefinidamente en cajas sin inventario.",
+      "D": "Entregar documentos oficiales a terceros sin soporte legal."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La disposición final define el destino de las series y subseries documentales tras agotar los tiempos de retención, bajo criterios archivísticos, legales y de conservación.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-121",
+    "ejes_tematicos": ["nucleo_basico", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Qué caracteriza al control de constitucionalidad difuso o excepción de inconstitucionalidad?",
+    "opciones": {
+      "A": "La facultad/deber de aplicar preferentemente la Constitución frente a una norma incompatible con ella en un caso concreto sometido a decisión, con efectos inter partes (sin perjuicio del control concentrado de la Corte Constitucional).",
+      "B": "La derogatoria automática con efectos erga omnes de todas las leyes del país por un alcalde.",
+      "C": "La prohibición de citar artículos constitucionales en decisiones administrativas.",
+      "D": "La revisión previa de todos los contratos privados."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La excepción de inconstitucionalidad (artículo 4.º constitucional) opera ante incompatibilidad manifiesta en un caso concreto, diferenciándose del control abstracto de constitucionalidad concentrado en la Corte Constitucional.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-122",
+    "ejes_tematicos": ["nucleo_basico", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1712 de 2014, ¿cuál es el objetivo de los datos abiertos en el sector público?",
+    "opciones": {
+      "A": "Poner a disposición de la ciudadanía información pública en formatos abiertos, legibles por máquina, actualizados y reutilizables, respetando los límites de reserva y protección de datos personales.",
+      "B": "Publicar datos sensibles o historias clínicas de ciudadanos sin anonimizar.",
+      "C": "Bloquear el acceso a estadísticas públicas oficiales.",
+      "D": "Cobrar por descargar información pública estadística."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Los datos abiertos promueven transparencia, innovación, control social y participación ciudadana mediante formatos accesibles y reutilizables, bajo estricta protección de datos personales y reservas legales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-123",
+    "ejes_tematicos": ["disciplinario", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Qué garantía protege el derecho de defensa técnica dentro de una actuación disciplinaria?",
+    "opciones": {
+      "A": "El derecho del investigado a contar con asistencia y representación idónea (propia o a través de defensor/abogado según las reglas legales) para controvertir cargos, aportar y controvertir pruebas y presentar alegatos.",
+      "B": "La posibilidad de impedir que el investigado conozca los elementos probatorios practicados.",
+      "C": "La imposibilidad de recurrir decisiones sancionatorias.",
+      "D": "La realización de audiencias secretas sin registro para las partes."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El derecho de defensa y contradicción en el proceso disciplinario es componente esencial del debido proceso constitucional y legal.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-124",
+    "ejes_tematicos": ["procedimiento_adm", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué busca garantizar el principio de imparcialidad en las actuaciones administrativas?",
+    "opciones": {
+      "A": "Que las autoridades actúen teniendo en cuenta que la finalidad de los procedimientos consiste en asegurar y garantizar los derechos de todas las personas sin ningún género de discriminación, dando igual trato a quienes están en la misma situación.",
+      "B": "Que se favorezca a quienes tengan vínculos de amistad o afinidad con el funcionario.",
+      "C": "Que se apliquen criterios distintos a casos idénticos sin justificación objetiva.",
+      "D": "Que se omita el análisis de argumentos contrarios a la postura inicial."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El principio de imparcialidad (artículo 209 constitucional y artículo 3.º del CPACA) exige trato igualitario, objetividad y ausencia de favoritismos o discriminaciones.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-125",
+    "ejes_tematicos": ["gestion_publica", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué finalidad tiene el seguimiento a los planes de mejoramiento institucional en una entidad pública?",
+    "opciones": {
+      "A": "Verificar el cumplimiento efectivo y oportuno de las acciones correctivas y preventivas comprometidas frente a hallazgos o brechas de gestión, asegurando resultados reales y sostenibles.",
+      "B": "Elaborar un documento formal que se archiva sin revisar si se cumplieron las acciones.",
+      "C": "Sancionar penalmente a los usuarios que presentan sugerencias.",
+      "D": "Reemplazar la normatividad vigente por acuerdos internos informales."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El seguimiento a planes de mejoramiento cierra el ciclo de control y mejora continua, asegurando que las acciones correctivas corrijan causas de raíz y no queden solo en el papel.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-126",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el Código General Disciplinario (Ley 1952 de 2019 y Ley 2094 de 2021), ¿qué función cumple el alegato de conclusión previo al fallo?",
+    "opciones": {
+      "A": "Permitir a los sujetos procesales presentar sus argumentos finales de análisis probatorio y jurídico sobre los cargos y la responsabilidad disciplinaria antes de que se profiera decisión de fondo.",
+      "B": "Impedir que el investigado se pronuncie sobre las pruebas practicadas en el juicio.",
+      "C": "Reemplazar la valoración probatoria del operador disciplinario.",
+      "D": "Archivar el expediente sin motivar el fallo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Los alegatos de conclusión garantizan la contradicción y el derecho de defensa en la etapa de juzgamiento, permitiendo sintetizar el debate probatorio y jurídico antes del fallo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-127",
+    "ejes_tematicos": ["disciplinario", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué caracteriza a la falta disciplinaria cometida con ignorancia supina en el régimen disciplinario?",
+    "opciones": {
+      "A": "El desconocimiento grave y manifiesto de normas, deberes o reglas elementales inherentes a la función que no puede justificarse razonablemente en quien ejerce el cargo, vinculándose a la culpa gravísima en los términos legales.",
+      "B": "El actuar con intención expresa de defraudar al Estado.",
+      "C": "La imposibilidad física absoluta de cumplir una orden legal.",
+      "D": "La ejecución de una conducta expresamente autorizada por la ley."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La ignorancia supina y la desatención elemental son manifestaciones de infracción grave del deber objetivo de cuidado asociadas a la culpa gravísima en la normativa disciplinaria.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-128",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué ocurre cuando dentro de una actuación disciplinaria se demuestra plenamente que el hecho no existió o que la conducta no es constitutiva de falta disciplinaria?",
+    "opciones": {
+      "A": "Procede la terminación del proceso y el archivo definitivo de la actuación en los términos previstos por el Código General Disciplinario.",
+      "B": "Se debe imponer una sanción disciplinaria leve por precaución.",
+      "C": "Se suspende indefinidamente sin decisión.",
+      "D": "Se convierte automáticamente en condena penal."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Cuando el hecho no ocurrió, el investigado no lo cometió, la conducta no constituye falta disciplinaria o existe causal de exclusión de responsabilidad o extinción de la acción, procede el archivo conforme a la ley.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-129",
+    "ejes_tematicos": ["disciplinario", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En materia probatoria disciplinaria, ¿qué implica el principio de libertad probatoria con respeto a las reglas de exclusión?",
+    "opciones": {
+      "A": "Que la falta y la responsabilidad pueden demostrarse con los medios de prueba legalmente admisibles, siempre que se respeten el debido proceso y se excluyan las pruebas ilícitas o obtenidas con violación de derechos fundamentales.",
+      "B": "Que vale cualquier prueba obtenida mediante coacción o vulneración de derechos fundamentales.",
+      "C": "Que solo se admite prueba testimonial sin soporte documental.",
+      "D": "Que el investigado no puede solicitar pruebas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La prueba en el proceso disciplinario exige legalidad, contradicción y respeto por los derechos fundamentales, excluyendo pruebas ilícitas y valorando las pruebas en conjunto bajo sana crítica.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-130",
+    "ejes_tematicos": ["disciplinario", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué deber tiene el servidor público frente a la administración de archivos y documentos oficiales bajo su custodia?",
+    "opciones": {
+      "A": "Custodiarlos, conservarlos, tramitarlos y entregarlos debidamente inventariados conforme a las normas archivísticas y al término de su gestión o encargo, evitando pérdidas, alteraciones o retenciones indebidas.",
+      "B": "Llevarse los expedientes originales a su residencia particular al retirarse del cargo.",
+      "C": "Destruir documentos administrativos sin autorización ni tabla de retención.",
+      "D": "Dejar los expedientes sin foliar ni registrar."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La guarda, integridad y entrega oportuna de documentos y expedientes públicos es deber funcional y archivístico esencial para la continuidad administrativa y el control.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-131",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según el artículo 13 de la Constitución Política de Colombia, ¿cuál es el alcance del derecho a la igualdad?",
+    "opciones": {
+      "A": "Todas las personas nacen libres e iguales ante la ley, recibirán la misma protección y trato de las autoridades y gozarán de los mismos derechos, libertades y oportunidades sin ninguna discriminación, promoviendo el Estado condiciones para que la igualdad sea real y efectiva.",
+      "B": "La ley puede establecer discriminaciones arbitrarias por origen familiar, raza, lengua, religión u opinión política.",
+      "C": "El Estado no puede adoptar medidas afirmativas en favor de grupos discriminados o marginados.",
+      "D": "La igualdad solo aplica en asuntos mercantiles privados."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 13 de la Constitución consagra la igualdad formal ante la ley y el mandato de igualdad real y efectiva, incluyendo la protección especial a grupos vulnerables o discriminados.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-132",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál es la relación entre los tratados internacionales sobre derechos humanos ratificados por Colombia y el ordenamiento interno?",
+    "opciones": {
+      "A": "Los tratados y convenios internacionales ratificados por el Congreso que reconocen los derechos humanos y que prohíben su limitación en los estados de excepción prevalecen en el orden interno, y los derechos y deberes consagrados en la Constitución se interpretan de conformidad con ellos (bloque de constitucionalidad en los términos constitucionales).",
+      "B": "Los tratados internacionales de derechos humanos carecen de toda relevancia interpretativa en Colombia.",
+      "C": "Los decretos de alcaldía prevalecen sobre los tratados internacionales de derechos humanos.",
+      "D": "Solo rigen si los aprueba un concejo municipal."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 93 de la Constitución Política establece la prevalencia en el orden interno de los tratados de derechos humanos ratificados que prohíben su limitación en estados de excepción y el criterio hermenéutico conforme a los tratados ratificados.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-133",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué órgano ejerce la función de ministerio público a nivel municipal en coordinación con la Procuraduría General de la Nación?",
+    "opciones": {
+      "A": "El personero municipal.",
+      "B": "El comandante de estación de policía.",
+      "C": "El tesorero municipal.",
+      "D": "El gerente de una empresa privada."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 118 de la Constitución incluye a los personeros municipales en el ejercicio del Ministerio Público, defendiendo los derechos humanos, el interés público y vigilando la conducta oficial en el ámbito local.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-134",
+    "ejes_tematicos": ["constitucional", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la Constitución Política de Colombia, ¿cuál es una característica de las corporaciones autónomas regionales (CAR)?",
+    "opciones": {
+      "A": "Son entes encargados por la ley de administrar, dentro del área de su jurisdicción, el medio ambiente y los recursos naturales renovables y propender por su desarrollo sostenible, conforme a las políticas y disposiciones legales.",
+      "B": "Son órganos de juzgamiento disciplinario de los congresistas.",
+      "C": "Son entidades encargadas de emitir moneda legal.",
+      "D": "Son juzgados penales de circuito."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Las corporaciones autónomas regionales tienen naturaleza y funciones ambientales y de desarrollo sostenible en su jurisdicción conforme a la Constitución y la ley.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-135",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1437 de 2011 (CPACA), ¿qué implica el principio de celeridad en las actuaciones administrativas?",
+    "opciones": {
+      "A": "Que las autoridades impulsen oficiosamente los procedimientos, e incentiven el uso de las tecnologías de la información y las comunicaciones, a efectos de que los procedimientos se adelanten con diligencia, dentro de los términos legales y sin dilaciones injustificadas.",
+      "B": "Que las autoridades decidan sin estudiar el expediente ni respetar el debido proceso.",
+      "C": "Que se omitan notificaciones obligatorias para ganar tiempo.",
+      "D": "Que se rechacen pruebas pertinentes sin motivación."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El principio de celeridad (artículo 3.º del CPACA) exige impulso oficioso, diligencia y cumplimiento de términos sin dilaciones injustificadas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-136",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el CPACA, ¿cuándo procede la aclaración o corrección de errores puramente aritméticos o de digitación en un acto administrativo?",
+    "opciones": {
+      "A": "En cualquier tiempo, de oficio o a petición de parte, siempre que no altere el sentido esencial de la decisión ni modifique los fundamentos jurídicos sustanciales del acto, en los términos legales.",
+      "B": "Nunca bajo ninguna circunstancia.",
+      "C": "Solo mediante sentencia de casación.",
+      "D": "Únicamente si lo autoriza el presidente de la República por decreto."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Los errores puramente aritméticos, de transcripción o de digitación que no cambian el sentido material de la decisión pueden corregirse conforme a las reglas del procedimiento administrativo sin vulnerar la seguridad jurídica.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-137",
+    "ejes_tematicos": ["procedimiento_adm", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según la Ley 1755 de 2015, ¿cuál es la regla general sobre la gratuidad del derecho de petición?",
+    "opciones": {
+      "A": "El ejercicio del derecho de petición es gratuito y puede realizarse sin necesidad de apoderado, salvo en los casos en que la ley expresamente disponga otra cosa.",
+      "B": "Toda petición ante una entidad pública requiere abogado titulado y pago previo de arancel.",
+      "C": "Solo es gratuito para quienes tengan tarjeta profesional.",
+      "D": "Las entidades pueden cobrar por recibir una queja o reclamo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El derecho de petición es gratuito y no exige apoderado por regla general, facilitando el acceso directo de toda persona ante las autoridades.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-138",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En el procedimiento administrativo (CPACA), ¿qué significa que un acto administrativo goce de presunción de legalidad?",
+    "opciones": {
+      "A": "Que se presume expedido con sujeción al ordenamiento jurídico mientras no sea anulado por la jurisdicción competente o revocado en sede administrativa conforme a la ley.",
+      "B": "Que es inatacable ante los jueces bajo cualquier circunstancia.",
+      "C": "Que no requiere cumplir requisitos de competencia ni motivación.",
+      "D": "Que pierde validez automáticamente cada veinticuatro horas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La presunción de legalidad ampara los actos administrativos desde su expedición hasta que sean anulados judicialmente o revocados conforme a la ley.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-139",
+    "ejes_tematicos": ["procedimiento_adm", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué implica el principio de coordinación en las actuaciones administrativas según el CPACA?",
+    "opciones": {
+      "A": "Que las autoridades concerten sus actividades con las de otras instancias y entidades en el cumplimiento de sus cometidos y en el reconocimiento de derechos a los particulares.",
+      "B": "Que cada dependencia actúe de forma aislada y contradictoria sin articular procesos.",
+      "C": "Que una entidad asuma competencias de otra sin respaldo legal.",
+      "D": "Que se dupliquen trámites innecesariamente entre oficinas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La coordinación administrativa (artículo 209 constitucional y artículo 3.º del CPACA) promueve articulación interinstitucional e intrainstitucional para cumplir fines públicos con coherencia y eficacia.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-140",
+    "ejes_tematicos": ["gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es el propósito de los indicadores de gestión y desempeño en una entidad pública?",
+    "opciones": {
+      "A": "Medir de forma objetiva el avance, la eficiencia, la eficacia y la calidad de los planes, programas y procesos frente a las metas y necesidades ciudadanas, orientando decisiones y mejoras.",
+      "B": "Maquillar cifras para aparentar resultados inexistentes.",
+      "C": "Reemplazar el análisis cualitativo y normativo de los procesos.",
+      "D": "Sancionar sin diagnóstico a las áreas operativas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Los indicadores permiten evaluar objetivamente el desempeño institucional, detectar desviaciones y tomar decisiones informadas de planeación y mejora.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-141",
+    "ejes_tematicos": ["gestion_publica", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la contratación estatal (Ley 80 de 1993 y Ley 1150 de 2007), ¿qué busca el principio de responsabilidad?",
+    "opciones": {
+      "A": "Que los servidores públicos y contratistas respondan por sus actuaciones y omisiones antijurídicas en la actividad contractual, protegiendo los fines de la contratación y el patrimonio público.",
+      "B": "Que los interventores queden exentos de reportar incumplimientos graves.",
+      "C": "Que las entidades contraten sin verificar idoneidad ni cumplimiento de requisitos legales.",
+      "D": "Que los daños causados por culpa o dolo no generen consecuencias legales."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El principio de responsabilidad en la contratación estatal exige diligencia, cumplimiento de fines legales y asunción de consecuencias jurídicas y patrimoniales o disciplinarias frente a actuaciones u omisiones indebidas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-142",
+    "ejes_tematicos": ["gestion_publica", "disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Qué función cumple el control social ejercido por ciudadanos y organizaciones civiles sobre la gestión pública?",
+    "opciones": {
+      "A": "Vigilar, hacer seguimiento y formular observaciones o veedurías sobre la ejecución de planes, programas, presupuestos y contratos públicos, fortaleciendo la transparencia y la lucha contra la corrupción.",
+      "B": "Sustituir las decisiones judiciales o administrativas de las autoridades competentes.",
+      "C": "Imponer multas penales directas a los funcionarios.",
+      "D": "Bloquear legalmente el funcionamiento de las entidades públicas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El control social es un derecho y mecanismo participativo que complementa el control institucional y contribuye a la transparencia y la probidad en la gestión pública.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-143",
+    "ejes_tematicos": ["nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué caracteriza a la función preventiva de la Procuraduría General de la Nación en su relación con las entidades públicas y la ciudadanía?",
+    "opciones": {
+      "A": "Actuar de manera anticipada, orientadora, de seguimiento y alerta frente a riesgos de afectación del orden jurídico, los derechos humanos o el patrimonio público, sin sustituir la responsabilidad de los administradores.",
+      "B": "Administrar directamente la nómina y las compras de cada alcaldía o ministerio.",
+      "C": "Dictar fallos penales de condena.",
+      "D": "Aprobar los proyectos de ley en el Congreso."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La función preventiva es proactiva y orientadora: busca evitar daños o vulneraciones antes de que se consoliden, respetando las competencias propias de cada entidad y autoridad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-144",
+    "ejes_tematicos": ["nucleo_basico", "gestion_publica"],
+    "nivel_cargo": ["tecnico", "asistencial", "profesional"],
+    "enunciado": "En gestión documental pública, ¿qué es la clasificación documental dentro de un archivo?",
+    "opciones": {
+      "A": "La labor intelectual y técnica mediante la cual se identifican y agrupan los documentos de acuerdo con la estructura orgánica y las funciones o actividades de la entidad, conforme a los cuadros y tablas aplicables.",
+      "B": "Apilar documentos por tamaño o color de carpeta sin criterio funcional.",
+      "C": "Mezclar correspondencia personal con expedientes oficiales.",
+      "D": "Ocultar documentos de consulta pública."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La clasificación documental organiza los documentos según su procedencia orgánica y función/actividad, facilitando su recuperación, control y conservación adecuada.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-145",
+    "ejes_tematicos": ["nucleo_basico", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Cuál es el sentido de la cláusula de Estado social de derecho en la Constitución Política de Colombia?",
+    "opciones": {
+      "A": "Combinar las garantías del Estado de derecho y la legalidad con el compromiso activo del Estado por la dignidad humana, la justicia social, la efectividad de los derechos y la atención del interés general.",
+      "B": "Limitar el papel del Estado a la seguridad privada sin deberes sociales ni de garantía de derechos.",
+      "C": "Permitir que las autoridades actúen sin sujeción a la ley en nombre del bienestar.",
+      "D": "Eliminar los derechos fundamentales de los ciudadanos."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El Estado social de derecho articula la sujeción a la ley y los derechos fundamentales con la realización efectiva de la dignidad humana y el bienestar general.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-146",
+    "ejes_tematicos": ["nucleo_basico", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1712 de 2014, ¿qué es la información clasificada?",
+    "opciones": {
+      "A": "Aquella información que estando en poder o custodia de un sujeto obligado en su calidad de tal, pertenece al ámbito propio, particular y privado o semiprivado de persona natural o jurídica, por lo que su acceso podrá ser rechazado o exceptuado en los términos legales.",
+      "B": "Toda estadística pública de libre consulta ciudadana.",
+      "C": "Los informes de gestión aprobados para publicación abierta.",
+      "D": "Las normas publicadas en el Diario Oficial."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La Ley 1712 de 2014 distingue entre información pública, información pública clasificada (asociada a ámbitos privados/semiprivados o datos personales protegidos) e información pública reservada por razones de interés público previstas en la ley.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-147",
+    "ejes_tematicos": ["nucleo_basico", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "De acuerdo con la Ley 1712 de 2014, ¿qué es la información reservada?",
+    "opciones": {
+      "A": "Aquella información que estando en poder o custodia de un sujeto obligado en su calidad de tal, es exceptuada de acceso a la ciudadanía por daño a intereses públicos expresamente señalados en la Constitución o la ley.",
+      "B": "La información que el funcionario decide ocultar por comodidad sin ley que lo respalde.",
+      "C": "Los horarios de atención al público de las oficinas.",
+      "D": "Los formularios gratuitos de trámites."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La reserva de información pública exige fundamento constitucional o legal expreso y protección de bienes jurídicos o intereses públicos específicos conforme a la Ley 1712 de 2014.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-148",
+    "ejes_tematicos": ["disciplinario", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la actuación disciplinaria, ¿qué implica el principio de investigación integral?",
+    "opciones": {
+      "A": "Que la autoridad investigadora indague e investigue tanto las circunstancias favorables como las desfavorables al investigado, buscando la verdad material con respeto de las garantías procesales.",
+      "B": "Que solo se recojan pruebas de cargo y se ignoren las de descargo.",
+      "C": "Que se sancione sin verificar los hechos.",
+      "D": "Que se extienda indefinidamente el proceso sin justificación legal."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La búsqueda de la verdad y el respeto por el debido proceso exigen investigar con objetividad tanto lo que compromete como lo que favorece o exime de responsabilidad al disciplinado.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-149",
+    "ejes_tematicos": ["constitucional", "procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es la finalidad principal de la acción de tutela frente a la subsidiariedad?",
+    "opciones": {
+      "A": "Procede cuando el afectado no disponga de otro medio de defensa judicial, salvo que aquella se utilice como mecanismo transitorio para evitar un perjuicio irremediable, o cuando el medio ordinario no resulte idóneo o eficaz en las circunstancias del caso concreto.",
+      "B": "Procede siempre para reemplazar cualquier recurso o proceso ordinario en cualquier etapa sin excepción.",
+      "C": "Solo procede después de que hayan transcurrido cinco años del hecho.",
+      "D": "Nunca procede como mecanismo transitorio."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 86 de la Constitución establece el carácter subsidiario de la acción de tutela, admitiendo su procedencia transitoria ante perjuicio irremediable o cuando los medios ordinarios no sean idóneos ni eficaces.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-150",
+    "ejes_tematicos": ["gestion_publica", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué garantiza el principio de moralidad en el ejercicio de la función administrativa?",
+    "opciones": {
+      "A": "Que las actuaciones administrativas se ajusten a la rectitud, honradez, lealtad al interés general y respeto por la ética pública, previniendo desviaciones de poder, corrupción o abusos.",
+      "B": "Que cada funcionario aplique su moral privada por encima de la ley.",
+      "C": "Que se justifiquen irregularidades si el fin perseguido parece conveniente.",
+      "D": "Que se omita la rendición de cuentas."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "La moralidad administrativa (artículo 209 de la Constitución) es principio rector de la función pública y derecho/interés colectivo vinculado a la probidad y al recto ejercicio del poder.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]
