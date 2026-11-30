@@ -1,0 +1,287 @@
+[
+  {
+    "id": "PGN-007",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "Bajo el régimen disciplinario colombiano, ¿qué diferencia principal existe entre la falta cometida con dolo y la cometida con culpa gravísima?",
+    "opciones": {
+      "A": "El dolo supone querer o aceptar la realización de la conducta típica, mientras que la culpa gravísima ocurre por ignorancia supina o desatención elemental de deberes.",
+      "B": "La culpa gravísima solo aplica a contratistas y el dolo solo a directivos.",
+      "C": "Ambas figuras exigen siempre un provecho económico personal.",
+      "D": "No existe diferencia sancionatoria entre dolo y culpa leve."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En el derecho disciplinario (Ley 1952 de 2019), el dolo implica conocimiento y voluntad de la conducta, mientras que la culpa gravísima responde a una infracción grave del deber objetivo de cuidado por desatención elemental o ignorancia supina.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-008",
+    "ejes_tematicos": ["disciplinario", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es la sanción disciplinaria principal prevista para las faltas gravísimas cometidas con dolo o culpa gravísima frente a la permanencia en el cargo?",
+    "opciones": {
+      "A": "Amonestación escrita con anotación en la hoja de vida.",
+      "B": "Multa de hasta diez salarios mínimos diarios legales vigentes.",
+      "C": "Destitución e inhabilidad general.",
+      "D": "Traslado de dependencia sin pérdida de asignación básica."
+    },
+    "respuesta_correcta": "C",
+    "retroalimentacion_normativa": "Para las faltas gravísimas cometidas con dolo o culpa gravísima, la sanción principal típica en el régimen disciplinario es la destitución e inhabilidad general en los términos legales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-009",
+    "ejes_tematicos": ["disciplinario"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿En qué consiste la causal de exclusión de responsabilidad disciplinaria denominada cumplimiento de un deber constitucional o legal?",
+    "opciones": {
+      "A": "Cuando el servidor actúa por orden superior manifiestamente ilícita.",
+      "B": "Cuando el servidor ejecuta una conducta exigida por el ordenamiento jurídico dentro del ámbito de su competencia y deber funcional.",
+      "C": "Cuando el servidor desconoce la norma aplicable por falta de capacitación.",
+      "D": "Cuando la conducta ocurre fuera del horario laboral sin relación con el servicio."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El cumplimiento estricto de un deber constitucional o legal excluye la responsabilidad disciplinaria cuando la actuación se ajusta al ordenamiento y al ámbito funcional del servidor.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-010",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Según la Constitución Política de Colombia, ¿cuál es el período institucional del Procurador General de la Nación?",
+    "opciones": {
+      "A": "Dos años.",
+      "B": "Tres años.",
+      "C": "Cuatro años.",
+      "D": "Seis años."
+    },
+    "respuesta_correcta": "C",
+    "retroalimentacion_normativa": "El Procurador General de la Nación es elegido por el Senado para un período de cuatro (4) años, conforme a las reglas constitucionales del Ministerio Público.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-011",
+    "ejes_tematicos": ["constitucional", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "¿Cuál de las siguientes acciones constitucionales procede para hacer efectivo el cumplimiento de una ley o de un acto administrativo?",
+    "opciones": {
+      "A": "Acción de cumplimiento.",
+      "B": "Acción de hábeas corpus.",
+      "C": "Acción popular.",
+      "D": "Acción de grupo."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 87 de la Constitución Política consagra la acción de cumplimiento para que toda persona pueda acudir ante la autoridad judicial a fin de hacer efectivo el cumplimiento de una ley o acto administrativo.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-012",
+    "ejes_tematicos": ["constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "¿Qué derecho fundamental protege la acción de hábeas corpus consagrada en el artículo 30 de la Constitución Política?",
+    "opciones": {
+      "A": "El derecho a la honra y al buen nombre.",
+      "B": "La libertad personal cuando alguien es aprehendido con violación de las garantías constitucionales o legales, o se prolonga ilícitamente su privación de libertad.",
+      "C": "El derecho de petición ante organizaciones privadas.",
+      "D": "El derecho a un medio ambiente sano."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El artículo 30 de la Constitución garantiza el hábeas corpus como mecanismo de protección inmediata de la libertad personal frente a capturas o prolongaciones ilegales de privación de la libertad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-013",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "De acuerdo con la Ley 1437 de 2011 (CPACA), ¿cuál es el término ordinario para interponer el recurso de reposición y el de apelación contra decisiones adoptadas en audiencia o diligencia?",
+    "opciones": {
+      "A": "Deben interponerse y sustentarse en la misma audiencia o diligencia.",
+      "B": "Dentro de los quince (15) días hábiles siguientes a la notificación.",
+      "C": "Dentro de un (1) mes calendario contado desde su publicación.",
+      "D": "Solo proceden por escrito dentro de los treinta (30) días siguientes."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "En el Código de Procedimiento Administrativo y de lo Contencioso Administrativo (Ley 1437 de 2011), los recursos frente a decisiones proferidas en audiencia o diligencia se interponen y sustentan en el acto mismo de la audiencia.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-014",
+    "ejes_tematicos": ["procedimiento_adm"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "En el procedimiento administrativo regulado por el CPACA, ¿qué efecto produce por regla general la interposición del recurso de apelación sobre el acto administrativo impugnado?",
+    "opciones": {
+      "A": "Efecto suspensivo, salvo disposición legal en contrario.",
+      "B": "Efecto devolutivo automático sin suspensión de efectos.",
+      "C": "Revocatoria directa inmediata del acto.",
+      "D": "Caducidad del medio de control judicial."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "Conforme a las reglas de los recursos en sede administrativa del CPACA, la apelación se concede en el efecto suspensivo, salvo que la ley disponga expresamente otra cosa.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-015",
+    "ejes_tematicos": ["procedimiento_adm", "gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Si una autoridad recibe una petición que no es de su competencia, ¿cuál es el deber legal inmediato según el derecho de petición (Ley 1755 de 2015)?",
+    "opciones": {
+      "A": "Rechazarla de plano sin informar al peticionario.",
+      "B": "Informar en el acto al interesado si actúa verbalmente, o dentro de los cinco (5) días siguientes al de su recepción si es escrita, y remitirla al competente.",
+      "C": "Esperar treinta (30) días para archivar el expediente.",
+      "D": "Exigir que el ciudadano la presente nuevamente ante otra entidad."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "Según la Ley 1755 de 2015 (sustitutiva del CPACA en derecho de petición), si la autoridad no es competente debe informarlo de inmediato si es petición verbal, o dentro de los cinco (5) días siguientes si es escrita, enviando copia al competente.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-016",
+    "ejes_tematicos": ["gestion_publica"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "¿Cuál es el propósito principal del control interno en las entidades públicas colombianas?",
+    "opciones": {
+      "A": "Reemplazar la función del jefe de planeación presupuestal.",
+      "B": "Promover la efectividad, eficiencia, eficacia, transparencia y legalidad de los procesos y operaciones, salvaguardando los recursos públicos.",
+      "C": "Sancionar disciplinariamente a los ciudadanos que incumplen trámites.",
+      "D": "Sustituir las auditorías externas de los organismos de control."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El Sistema de Control Interno busca garantizar que las actividades, operaciones y actuaciones de la entidad se realicen conforme a las normas constitucionales y legales, con enfoque preventivo, de evaluación y de mejora continua.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-017",
+    "ejes_tematicos": ["gestion_publica", "nucleo_basico"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En la contratación estatal (Ley 80 de 1993 y Ley 1150 de 2007), ¿qué busca garantizar el principio de selección objetiva?",
+    "opciones": {
+      "A": "Elegir el ofrecimiento más favorable a la entidad y a los fines que ella busca, sin tener en consideración factores de afecto o de interés y, en general, cualquier clase de motivación subjetiva.",
+      "B": "Adjudicar siempre al proponente con mayor antigüedad en el mercado sin evaluar capacidad jurídica ni técnica.",
+      "C": "Permitir la negociación libre del precio después de cerrada la evaluación sin criterios previos.",
+      "D": "Limitar la participación a proponentes de un solo municipio en todos los casos."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El deber de selección objetiva exige escoger la oferta más favorable para la entidad y los fines estatales con base en criterios claros, objetivos y previamente establecidos en los pliegos, excluyendo motivaciones subjetivas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-018",
+    "ejes_tematicos": ["nucleo_basico", "constitucional"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "En el marco de la función administrativa del Estado (artículo 209 de la Constitución Política), ¿cuáles son principios expresamente consagrados?",
+    "opciones": {
+      "A": "Igualdad, moralidad, eficacia, economía, celeridad, imparcialidad y publicidad.",
+      "B": "Lucro, reserva absoluta, discrecionalidad ilimitada y retroactividad.",
+      "C": "Inmunidad, extraterritorialidad, jerarquía militar y secreto sumarial.",
+      "D": "Arbitraje obligatorio, subsidio estatal y prevalencia del interés particular."
+    },
+    "respuesta_correcta": "A",
+    "retroalimentacion_normativa": "El artículo 209 de la Constitución Política establece que la función administrativa está al servicio de los intereses generales y se desarrolla con fundamento en los principios de igualdad, moralidad, eficacia, economía, celeridad, imparcialidad y publicidad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-019",
+    "ejes_tematicos": ["nucleo_basico", "gestion_publica"],
+    "nivel_cargo": ["tecnico", "asistencial", "profesional"],
+    "enunciado": "¿Qué implica el principio de protección de datos personales en el tratamiento de información por parte de entidades públicas?",
+    "opciones": {
+      "A": "Publicar libremente datos sensibles o privados de los ciudadanos en portales abiertos sin base legal.",
+      "B": "Tratar los datos bajo finalidad legítima, seguridad, confidencialidad y respeto por los derechos de habeas data del titular.",
+      "C": "Conservar indefinidamente cualquier dato personal sin importar si ya cumplió su finalidad.",
+      "D": "Transferir bases de datos a terceros sin autorización ni habilitación legal."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El tratamiento de datos personales exige respeto por los principios de finalidad, libertad, veracidad, transparencia, acceso y circulación restringida, seguridad y confidencialidad.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-020",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una diligencia de inspección o atención ciudadana, un conocido te solicita agilizar un trámite por fuera del turno y sin cumplir un requisito documental exigido a todos. ¿Cuál es la conducta más coherente con la integridad pública?",
+    "opciones": {
+      "A": "Atenderlo primero para evitar un malentendido personal y pedirle que luego complete el documento.",
+      "B": "Explicar con respeto las reglas de turno y requisitos aplicables a todos los usuarios, orientándolo sobre cómo cumplirlos de forma legal.",
+      "C": "Delegar la decisión en un compañero para no asumir el rechazo directamente.",
+      "D": "Registrar el trámite como incompleto y cerrarlo sin dar orientación."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La integridad en el servicio público implica tratar a todas las personas con equidad, rechazar tratos preferenciales indebidos y orientar de manera clara y respetuosa sobre los procedimientos legales.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-021",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Un ciudadano llega molesto porque su solicitud lleva más días de los previstos y no entiende el lenguaje técnico de la respuesta preliminar. ¿Cómo debes actuar?",
+    "opciones": {
+      "A": "Leerle el artículo de la ley de forma literal para demostrar que el procedimiento está ajustado a la norma.",
+      "B": "Escuchar con empatía, traducir el estado del trámite a un lenguaje claro y comprensible, y darle una fecha o canal concreto de seguimiento.",
+      "C": "Pedirle que regrese otro día cuando esté más calmado.",
+      "D": "Indicarle que el retraso depende exclusivamente de otra área y que no es asunto de tu puesto."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La orientación al servicio al ciudadano requiere escucha activa, lenguaje claro, empatía y corresponsabilidad institucional para brindar respuestas útiles y comprensibles.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-022",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor"],
+    "enunciado": "En un equipo interdisciplinario se asigna un informe urgente con plazos ajustados y surge una discrepancia técnica sobre el enfoque de análisis. ¿Cuál es la actuación más constructiva?",
+    "opciones": {
+      "A": "Imponer el propio criterio por considerar que el otro enfoque es incorrecto.",
+      "B": "Postergar el análisis hasta que haya consenso absoluto, aun si se vence el plazo.",
+      "C": "Contrastar los argumentos técnicos con base en la evidencia y la norma, acordar criterios comunes y distribuir tareas para cumplir a tiempo.",
+      "D": "Enviar dos informes separados sin coordinar con el resto del equipo."
+    },
+    "respuesta_correcta": "C",
+    "retroalimentacion_normativa": "El trabajo colaborativo y orientado a resultados exige resolver diferencias técnicas con argumentos objetivos, priorizar el cumplimiento oportuno y alinear esfuerzos hacia el objetivo común.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-023",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Al revisar un expediente o proyecto de respuesta antes de enviarlo, notas un error de cálculo o de citación normativa cometido por ti mismo. ¿Qué debes hacer?",
+    "opciones": {
+      "A": "Enviarlo así y esperar que nadie lo observe durante la revisión posterior.",
+      "B": "Corregirlo de inmediato, verificar el resto del documento y comunicar el ajuste a quien corresponda con transparencia.",
+      "C": "Culpar a la falta de tiempo o a la plantilla del sistema para justificar el fallo.",
+      "D": "Dejar la corrección para la siguiente versión sin avisar."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El compromiso con la calidad, la honestidad y la diligencia exige corregir oportunamente los propios errores, revisar impactos colaterales y actuar con transparencia.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-024",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico"],
+    "enunciado": "Se implementa un nuevo procedimiento digital que modifica la forma habitual de registrar actuaciones y al inicio genera demoras en el equipo. ¿Cuál es la mejor actitud?",
+    "opciones": {
+      "A": "Seguir usando el método antiguo en paralelo para no complicarse.",
+      "B": "Adaptarse al nuevo procedimiento, documentar los cuellos de botella encontrados y proponer mejoras prácticas con base en la experiencia real.",
+      "C": "Criticar el cambio en reuniones sin aportar alternativas operativas.",
+      "D": "Esperar a que otros resuelvan las dificultades antes de usar la herramienta."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "La adaptabilidad al cambio y la mejora continua se evidencian al apropiar las nuevas herramientas, identificar fallas con objetividad y aportar soluciones constructivas.",
+    "vigencia_normativa": "2026-11-30"
+  },
+  {
+    "id": "PGN-025",
+    "ejes_tematicos": ["comportamental"],
+    "nivel_cargo": ["profesional", "asesor", "tecnico", "asistencial"],
+    "enunciado": "Durante una actuación en terreno o atención al público, percibes que una persona está en situación de vulnerabilidad y desconoce sus derechos básicos frente al trámite. ¿Cómo debes proceder?",
+    "opciones": {
+      "A": "Limitar la interacción a lo estrictamente preguntado sin explicar alternativas.",
+      "B": "Brindar información clara, accesible y respetuosa sobre sus derechos y rutas de atención, facilitando una orientación oportuna.",
+      "C": "Remitirla sin explicación a otra dependencia lejana.",
+      "D": "Exigirle que consulte previamente un manual o guía institucional."
+    },
+    "respuesta_correcta": "B",
+    "retroalimentacion_normativa": "El enfoque de derechos, trato digno y orientación al servicio demanda facilitar información clara y accesible, especialmente frente a personas en condición de vulnerabilidad.",
+    "vigencia_normativa": "2026-11-30"
+  }
+]
