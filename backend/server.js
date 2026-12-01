@@ -289,6 +289,26 @@ app.get("/api/v1/study-limit", async (req, res) => {
 
     const today = new Date().toISOString().split('T')[0];
 
+    // Verificar si el usuario tiene algún pago verificado en general
+    const [paidRows] = await db.query(
+      "SELECT COUNT(*) as paidCount FROM payments p JOIN attempts a ON p.attempt_id = a.id WHERE a.user_id = ? AND p.status = 'verified'",
+      [numericUserId]
+    );
+
+    const hasVerifiedPayment = paidRows[0].paidCount > 0;
+
+    if (hasVerifiedPayment) {
+      return res.json({
+        userId: numericUserId,
+        totalQuestions24h: 0,
+        limitReached: false,
+        limit: 20,
+        canAttemptMore: true,
+        isPaid: true
+      });
+    }
+
+    // Si no tiene pago verificado global, contar preguntas de hoy no pagadas
     const [rows] = await db.query(
       "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND DATE(created_at) = ? AND is_paid = FALSE",
       [numericUserId, today]
@@ -302,7 +322,8 @@ app.get("/api/v1/study-limit", async (req, res) => {
       totalQuestions24h: totalToday,
       limitReached,
       limit: 20,
-      canAttemptMore: !limitReached
+      canAttemptMore: !limitReached,
+      isPaid: false
     });
   } catch (error) {
     console.error("[DEBUG] Error verificando límite de estudio:", error);

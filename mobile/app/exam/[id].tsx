@@ -214,7 +214,7 @@ export default function ExamExecutionScreen() {
         })}
 
         {/* Retroalimentación en Modo Estudio */}
-        {showFeedback && mode === 'simulacro' && (
+        {showFeedback && (
           <View className={`mt-4 p-5 rounded-3xl border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
             <Text className={`font-bold text-lg mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
               {isCorrect ? '¡Correcto! (Verdadero)' : 'Respuesta Incorrecta (Falso)'}
@@ -231,17 +231,15 @@ export default function ExamExecutionScreen() {
 
       {/* Footer / Navegación */}
       <View className="p-5 border-t border-gray-100">
-        {(mode === 'simulacro' || showFeedback) && (
-          <TouchableOpacity
-            onPress={handleNext}
-            className="bg-blue-900 p-4 rounded-2xl items-center"
-            style={{ backgroundColor: COLORS.primary }}
-          >
-            <Text className="text-white font-bold text-lg">
-              {currentIndex === questions.length - 1 ? 'FINALIZAR' : 'SIGUIENTE'}
-            </Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          onPress={handleNext}
+          className="bg-blue-900 p-4 rounded-2xl items-center"
+          style={{ backgroundColor: COLORS.primary }}
+        >
+          <Text className="text-white font-bold text-lg">
+            {currentIndex === questions.length - 1 ? 'FINALIZAR' : 'SIGUIENTE'}
+          </Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
