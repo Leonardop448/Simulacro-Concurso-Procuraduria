@@ -283,17 +283,23 @@ app.post("/api/v1/exams/submit", async (req, res) => {
 
     // Lógica para Modo Estudio: Contar preguntas hechas hoy ANTES de guardar
     if (mode === 'study') {
+      const numericUserId = parseInt(userId);
+      if (isNaN(numericUserId)) {
+        console.error(`[DEBUG] userId inválido recibido: ${userId}`);
+        return res.status(400).json({ error: "ID de usuario inválido" });
+      }
+
       const today = new Date().toISOString().split('T')[0];
       const [rows] = await db.query(
         "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND DATE(created_at) = ? AND is_paid = FALSE",
-        [userId, today]
+        [numericUserId, today]
       );
       const totalToday = rows[0].total || 0;
 
-      console.log(`[DEBUG] Modo Estudio. Usuario: ${userId}, Fecha: ${today}, Total preguntas hoy: ${totalToday}`);
+      console.log(`[DEBUG] Modo Estudio. Usuario: ${numericUserId}, Fecha: ${today}, Total preguntas hoy: ${totalToday}`);
 
       if (totalToday >= 20) {
-        console.log(`[DEBUG] Límite alcanzado para usuario ${userId}. Bloqueando.`);
+        console.log(`[DEBUG] Límite alcanzado para usuario ${numericUserId}. Bloqueando.`);
         return res.json({
           limitReached: true,
           questionsUsedToday: totalToday

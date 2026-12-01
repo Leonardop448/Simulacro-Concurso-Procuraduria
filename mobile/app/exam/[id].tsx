@@ -68,7 +68,7 @@ export default function ExamExecutionScreen() {
         selectedOption: option
       }));
 
-      const result = await apiService.submitExam(formattedAnswers, 'user-123', mode);
+      const result = await apiService.submitExam(formattedAnswers, '1', mode);
 
       if (mode === 'study' && result.limitReached) {
         setLimitReached(true);
