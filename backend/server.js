@@ -279,15 +279,8 @@ app.post("/api/v1/exams/submit", async (req, res) => {
 
     const total = answers && answers.length > 0 ? answers.length : 1;
     const percentage = Math.round((correctCount / total) * 100);
-    const attemptId = "att-" + Date.now();
 
-    // Guardar intento
-    await db.query(
-      "INSERT INTO attempts (id, user_id, score, total_questions, percentage, passed, answers, is_paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-      [attemptId, userId, percentage, total, percentage, percentage >= 70, JSON.stringify(evaluatedAnswers), false]
-    );
-
-    // Lógica para Modo Estudio: Contar preguntas hechas hoy
+    // Lógica para Modo Estudio: Contar preguntas hechas hoy ANTES de guardar
     if (mode === 'study') {
       const today = new Date().toISOString().split('T')[0];
       const [rows] = await db.query(
@@ -296,15 +289,21 @@ app.post("/api/v1/exams/submit", async (req, res) => {
       );
       const totalToday = rows[0].total || 0;
 
-      return res.json({
-        id: attemptId,
-        score: percentage,
-        percentage,
-        isPaid: false,
-        questionsUsedToday: totalToday,
-        limitReached: totalToday >= 20
-      });
+      if (totalToday >= 20) {
+        return res.json({
+          limitReached: true,
+          questionsUsedToday: totalToday
+        });
+      }
     }
+
+    const attemptId = "att-" + Date.now();
+
+    // Guardar intento
+    await db.query(
+      "INSERT INTO attempts (id, user_id, score, total_questions, percentage, passed, answers, is_paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [attemptId, userId, percentage, total, percentage, percentage >= 70, JSON.stringify(evaluatedAnswers), false]
+    );
 
     res.json({ id: attemptId, score: percentage, percentage, isPaid: false });
   } catch (error) {

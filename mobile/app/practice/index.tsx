@@ -39,24 +39,24 @@ export default function PracticeConfigScreen() {
       <ScrollView className="p-4">
         <View className="flex-row items-center mb-6">
           <TouchableOpacity onPress={() => router.back()} className="mr-4">
-            <Text className="font-bold" style={{ color: COLORS.primary }}>← Volver</Text>
+            <Text className="font-bold" style={{ color: '#FEE600' }}>← Volver</Text>
           </TouchableOpacity>
-          <Text className="text-2xl font-bold" style={{ color: COLORS.primary }}>
+          <Text className="text-2xl font-bold text-white">
             Configura tu práctica
           </Text>
         </View>
 
         {/* Nivel de Cargo */}
         <View className="mb-6">
-          <Text className="text-lg font-semibold mb-3 text-gray-700">Nivel de Cargo</Text>
+          <Text className="text-lg font-semibold mb-3 text-gray-300">Nivel de Cargo</Text>
           <View className="flex-row flex-wrap gap-2">
             {CARGOS.map((c) => (
               <TouchableOpacity
                 key={c.value}
                 onPress={() => setCargo(c.value)}
-                className={`px-4 py-2 rounded-full border ${cargo === c.value ? 'bg-blue-900 border-blue-900' : 'bg-white border-gray-300'}`}
+                className={`px-4 py-2 rounded-full border ${cargo === c.value ? 'bg-blue-900 border-blue-700' : 'bg-slate-800 border-gray-600'}`}
               >
-                <Text className={cargo === c.value ? 'text-white' : 'text-gray-600'}>{c.label}</Text>
+                <Text className={cargo === c.value ? 'text-white' : 'text-gray-400'}>{c.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -64,25 +64,25 @@ export default function PracticeConfigScreen() {
 
         {/* Modo de Práctica */}
         <View className="mb-8">
-          <Text className="text-lg font-semibold mb-3 text-gray-700">Selecciona el Modo</Text>
+          <Text className="text-lg font-semibold mb-3 text-gray-300">Selecciona el Modo</Text>
           {MODOS.map((m) => (
             <TouchableOpacity
               key={m.value}
               onPress={() => setModo(m.value)}
-              className={`p-4 mb-3 rounded-2xl border ${modo === m.value ? 'bg-blue-50 border-blue-900' : 'bg-white border-gray-200'}`}
+              className={`p-4 mb-3 rounded-2xl border ${modo === m.value ? 'bg-blue-900 border-blue-700' : 'bg-slate-800 border-gray-600'}`}
             >
-              <Text className="font-bold text-gray-800">{m.label}</Text>
-              <Text className="text-gray-500 text-sm">{m.description}</Text>
+              <Text className="font-bold text-gray-100">{m.label}</Text>
+              <Text className="text-gray-400 text-sm">{m.description}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
         <TouchableOpacity
           onPress={startExam}
-          className="bg-blue-900 p-5 rounded-2xl shadow-lg items-center mb-10"
-          style={{ backgroundColor: COLORS.primary }}
+          className="p-5 rounded-2xl shadow-lg items-center mb-10"
+          style={{ backgroundColor: '#FEE600' }}
         >
-          <Text className="text-white text-xl font-bold">EMPEZAR AHORA</Text>
+          <Text className="text-slate-900 text-xl font-bold">EMPEZAR AHORA</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

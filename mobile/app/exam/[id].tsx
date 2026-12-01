@@ -87,9 +87,9 @@ export default function ExamExecutionScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-white">
+      <View className="flex-1 justify-center items-center bg-slate-900">
         <ActivityIndicator size="large" color={COLORS.primary} />
-        <Text className="mt-4 text-gray-500">Cargando...</Text>
+        <Text className="mt-4 text-gray-400">Cargando...</Text>
       </View>
     );
   }
@@ -97,18 +97,18 @@ export default function ExamExecutionScreen() {
   // Pantalla de límite alcanzado (Modo Estudio)
   if (limitReached) {
     return (
-      <SafeAreaView className="flex-1 bg-white p-6">
-        <Text className="text-center text-xl font-bold text-red-600 mb-4">
+      <SafeAreaView className="flex-1 bg-slate-900 p-6">
+        <Text className="text-center text-xl font-bold text-red-400 mb-4">
           Límite Diario Alcanzado
         </Text>
-        <Text className="text-center text-gray-700 mb-8">
+        <Text className="text-center text-gray-300 mb-8">
           {studyLimitMessage}
         </Text>
         <TouchableOpacity
           onPress={() => router.replace('/')}
-          className="bg-red-600 py-4 rounded-xl items-center text-white font-bold"
+          className="bg-red-900 py-4 rounded-xl items-center"
         >
-          Volver al Inicio
+          <Text className="text-white font-bold">Volver al Inicio</Text>
         </TouchableOpacity>
       </SafeAreaView>
     );
@@ -143,7 +143,7 @@ export default function ExamExecutionScreen() {
         </View>
 
         {/* Enunciado */}
-        <Text className="text-lg text-gray-800 leading-7 font-semibold mb-6">
+        <Text className="text-lg text-white leading-7 font-semibold mb-6">
           {currentQuestion.enunciado}
         </Text>
 

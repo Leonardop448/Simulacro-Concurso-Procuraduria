@@ -50,9 +50,10 @@ export default function HomeScreen() {
         <View className="space-y-4 items-center">
           <TouchableOpacity
             onPress={() => router.push("/practice")}
-            className="bg-amber-600 py-4 px-12 rounded-xl items-center shadow-lg active:bg-amber-700"
+            className="py-4 px-12 rounded-xl items-center shadow-lg"
+            style={{ backgroundColor: '#FEE600' }}
           >
-            <Text className="text-white font-bold text-lg">Comenzar</Text>
+            <Text className="text-slate-900 font-bold text-lg">Comenzar</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
