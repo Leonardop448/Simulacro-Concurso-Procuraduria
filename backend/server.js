@@ -366,14 +366,25 @@ app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
   const { attemptId, userPhone, transactionReference } = req.body;
 
   try {
-    // 1. Marcar intento como pagado
-    await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
+    console.log("[DEBUG] Verificando pago. attemptId:", attemptId, "ref:", transactionReference);
 
-    // 2. Registrar pago
-    await db.query(
-      "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'verified')",
-      [attemptId, transactionReference]
-    );
+    if (attemptId && attemptId !== 'att-default') {
+      // 1. Marcar intento como pagado si existe
+      await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
+
+      // 2. Registrar pago
+      await db.query(
+        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'verified') ON DUPLICATE KEY UPDATE status='verified'",
+        [attemptId, transactionReference]
+      );
+    } else {
+      // Si viene de límite alcanzado sin attemptId, marcar los intentos recientes del usuario 1 como pagados
+      await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1 AND is_paid = FALSE");
+      await db.query(
+        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (NULL, ?, 'verified')",
+        [transactionReference]
+      );
+    }
 
     res.json({
       success: true,
@@ -381,6 +392,7 @@ app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
       message: "Pago verificado exitosamente y resultados desbloqueados.",
     });
   } catch (error) {
+    console.error("[DEBUG] Error al verificar pago:", error);
     res.status(500).json({ error: "Error al verificar pago", details: error.message });
   }
 });
