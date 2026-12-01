@@ -263,6 +263,7 @@ app.post("/api/v1/users/register", async (req, res) => {
 
 // Endpoint: Enviar examen y calificar (Actualizado para MySQL)
 app.post("/api/v1/exams/submit", async (req, res) => {
+  console.log("[DEBUG] Recibida solicitud submit. Body:", JSON.stringify(req.body));
   const { answers, userId, mode } = req.body;
 
   try {
