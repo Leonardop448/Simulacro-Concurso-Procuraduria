@@ -25,10 +25,13 @@ export default function ExamExecutionScreen() {
   const loadQuestions = async () => {
     try {
       setLoading(true);
+      // Limitamos a 20 preguntas en modo estudio
+      const limitConfig = mode === 'study' ? 20 : 100;
+
       const data = await apiService.getQuestions({
         type: type as any,
         cargo: cargo as string,
-        limit: 100 // Cargar un volumen grande para dar sensación de ilimitado
+        limit: limitConfig
       });
       setQuestions(data.questions);
     } catch (error) {
