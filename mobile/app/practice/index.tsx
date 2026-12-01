@@ -24,7 +24,8 @@ export default function PracticeConfigScreen() {
   const startExam = async () => {
     if (modo === 'study') {
       try {
-        const response = await fetch(`${APP_CONFIG.apiBaseUrl}/study-limit?userId=1`);
+        const userId = await AsyncStorage.getItem('userId') || '1';
+        const response = await fetch(`${APP_CONFIG.apiBaseUrl}/study-limit?userId=${userId}`);
         const data = await response.json();
 
         if (data.limitReached) {

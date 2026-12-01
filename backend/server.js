@@ -79,10 +79,12 @@ async function initDatabase() {
       CREATE TABLE IF NOT EXISTS payments (
         id INT AUTO_INCREMENT PRIMARY KEY,
         attempt_id VARCHAR(100),
+        user_id INT,
         transaction_reference VARCHAR(100) UNIQUE,
         status VARCHAR(50) DEFAULT 'pending',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (attempt_id) REFERENCES attempts(id)
+        FOREIGN KEY (attempt_id) REFERENCES attempts(id),
+        FOREIGN KEY (user_id) REFERENCES users(id)
       )
     `);
 
@@ -398,21 +400,25 @@ app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
   try {
     console.log("[DEBUG] Solicitud de pago recibida. attemptId:", attemptId, "ref:", transactionReference, "phone:", userPhone);
 
-    // 1. Registrar pago como PENDIENTE y dejar el intento como NO PAGADO (bloqueado)
-    let paymentId;
-    if (attemptId && attemptId !== 'att-default') {
-      const [result] = await db.query(
-        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'pending') ON DUPLICATE KEY UPDATE status='pending'",
-        [attemptId, transactionReference]
-      );
-      paymentId = result.insertId;
-    } else {
-      const [result] = await db.query(
-        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (NULL, ?, 'pending')",
-        [transactionReference]
-      );
-      paymentId = result.insertId;
+    // 1. Asegurar que el usuario existe en la tabla users y obtener su ID por su teléfono
+    let targetUserId = 1;
+    if (userPhone) {
+      const [userRows] = await db.query("SELECT id FROM users WHERE phone = ?", [userPhone]);
+      if (userRows.length > 0) {
+        targetUserId = userRows[0].id;
+      } else {
+        const [newUser] = await db.query("INSERT INTO users (phone) VALUES (?)", [userPhone]);
+        targetUserId = newUser.insertId;
+      }
     }
+
+    // 2. Registrar pago como PENDIENTE asociado al intento y al usuario correcto
+    let paymentId;
+    const [result] = await db.query(
+      "INSERT INTO payments (attempt_id, user_id, transaction_reference, status) VALUES (?, ?, ?, 'pending')",
+      [attemptId && attemptId !== 'att-default' ? attemptId : null, targetUserId, transactionReference]
+    );
+    paymentId = result.insertId;
 
     // 2. Obtener URL base del servidor actual o usar la pública
     const protocol = req.protocol;
@@ -470,29 +476,30 @@ app.get("/api/v1/payments/approve", async (req, res) => {
   const { paymentId, attemptId, action } = req.query;
 
   try {
+    // 1. Obtener el pago y el user_id asociado
+    const [paymentRows] = await db.query("SELECT user_id, attempt_id FROM payments WHERE id = ?", [paymentId]);
+    const payment = paymentRows[0] || {};
+    const userId = payment.user_id;
+
     if (action === 'approve') {
       // Marcar pago como aprobado
       await db.query("UPDATE payments SET status = 'verified' WHERE id = ?", [paymentId]);
 
-      // Desbloquear el acceso ilimitado al usuario que realizó este pago.
-      // Si hay un attemptId válido, desbloqueamos ese intento específico y los de ese usuario.
-      // Para el flujo de límite de estudio (attemptId = att-default), desbloqueamos todos los intentos del usuario 1
-      // (que es el usuario activo actual en la aplicación).
-      if (attemptId && attemptId !== 'att-default' && attemptId !== '') {
-        await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
-        // Desbloquear todos los intentos restantes del mismo usuario
-        await db.query("UPDATE attempts SET is_paid = true WHERE user_id IN (SELECT user_id FROM attempts WHERE id = ?)", [attemptId]);
+      // Desbloquear acceso ilimitado estricto para ESTE user_id específico
+      if (userId) {
+        await db.query("UPDATE attempts SET is_paid = true WHERE user_id = ?", [userId]);
+      } else if (attemptId && attemptId !== 'att-default' && attemptId !== '') {
+        await db.query("UPDATE attempts SET is_paid = true WHERE id = ? OR user_id IN (SELECT user_id FROM attempts WHERE id = ?)", [attemptId, attemptId]);
       } else {
-        // Flujo de límite diario de estudio: desbloquear acceso ilimitado para el usuario activo (id=1)
-        await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1 AND is_paid = FALSE");
+        await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1");
       }
 
       res.send(`
         <html>
           <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0fdf4;">
             <h1 style="color: #16a34a;">¡Pago Aprobado Exitosamente! ✅</h1>
-            <p style="font-size: 18px; color: #374151;">El acceso ilimitado ha sido desbloqueado exclusivamente para el usuario que realizó el pago.</p>
-            <p style="color: #6b7280; margin-top: 30px;">Puedes cerrar esta ventana.</p>
+            <p style="font-size: 18px; color: #374151;">El acceso ilimitado ha sido desbloqueado de forma permanente para el usuario (ID: ${userId || 1}).</p>
+            <p style="color: #6b7280; margin-top: 30px;">Ya puedes volver a la aplicación y disfrutar de preguntas ilimitadas.</p>
           </body>
         </html>
       `);
