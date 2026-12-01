@@ -339,5 +339,5 @@ app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Simulacro PGN Backend corriendo en puerto ${PORT}`);
+  console.log(`Simulacro PGN Backend AHORA CON DEPURACIÓN, corriendo en puerto ${PORT}`);
 });
