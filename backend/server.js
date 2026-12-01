@@ -287,20 +287,19 @@ app.get("/api/v1/study-limit", async (req, res) => {
       return res.status(400).json({ error: "ID de usuario inválido" });
     }
 
-    const now = new Date();
-    const date24hAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const today = new Date().toISOString().split('T')[0];
 
     const [rows] = await db.query(
-      "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND created_at >= ? AND is_paid = FALSE",
-      [numericUserId, date24hAgo]
+      "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND DATE(created_at) = ? AND is_paid = FALSE",
+      [numericUserId, today]
     );
 
-    const total24h = rows[0].total || 0;
-    const limitReached = total24h >= 20;
+    const totalToday = rows[0].total || 0;
+    const limitReached = totalToday >= 20;
 
     res.json({
       userId: numericUserId,
-      totalQuestions24h: total24h,
+      totalQuestions24h: totalToday,
       limitReached,
       limit: 20,
       canAttemptMore: !limitReached
