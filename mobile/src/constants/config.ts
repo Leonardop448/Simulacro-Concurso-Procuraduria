@@ -6,7 +6,7 @@ const DEFAULT_API_URL = Platform.select({
 });
 
 export const APP_CONFIG = {
-  appName: "Simulacro PGN",
+  appName: "Simulacro para el concurso de Méritos",
   appSubtitle: "Preparación Concursos de Méritos - Procuraduría General de la Nación",
   version: "1.0.0",
   bundleIdentifier: "com.procuraduria.simulacro",

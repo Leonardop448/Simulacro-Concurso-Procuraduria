@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { APP_CONFIG, COLORS } from '../src/constants/config';
@@ -11,11 +11,13 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={{ paddingVertical: 20 }}>
         {/* Header institucional */}
         <View className="items-center mb-8">
-          <View className="w-20 h-20 bg-amber-600 rounded-full items-center justify-center mb-4 shadow-lg">
-            <Text className="text-white text-3xl font-bold">PGN</Text>
-          </View>
+          <Image
+            source={{ uri: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg/960px-Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg' }}
+            className="w-48 h-24 mb-4"
+            resizeMode="contain"
+          />
           <Text className="text-2xl font-bold text-white text-center mb-2">
-            {APP_CONFIG.appName}
+            Simulacro del concurso de meritos
           </Text>
           <Text className="text-slate-400 text-center text-sm px-4">
             {APP_CONFIG.appSubtitle}
@@ -27,18 +29,9 @@ export default function HomeScreen() {
           <Text className="text-amber-400 font-semibold text-lg mb-2">
             ⚖️ Metodología Oficial
           </Text>
-          <Text className="text-slate-300 text-sm leading-6 mb-4">
+          <Text className="text-slate-300 text-sm leading-6">
             Presenta tus simulacros de preguntas tipo concurso de méritos sincronizadas directamente desde nuestro servidor seguro.
           </Text>
-
-          <View className="bg-slate-900/80 p-3 rounded-xl border border-amber-500/30">
-            <Text className="text-amber-300 text-xs font-bold uppercase mb-1">
-              Desbloqueo de Resultados ($5.000 COP)
-            </Text>
-            <Text className="text-slate-300 text-xs leading-5">
-              Haz el simulacro gratis. Para ver tu puntaje exacto, promedio, correcciones detalladas y la retroalimentación normativa con citas de ley, realiza tu transferencia a <Text className="font-bold text-white">Bancolombia</Text> y valida tu comprobante.
-            </Text>
-          </View>
         </View>
 
         {/* Botones de Acción */}

@@ -1,76 +1,102 @@
 const express = require("express");
 const cors = require("cors");
-const fs = require("fs");
-const path = require("path");
+const mysql = require("mysql2/promise");
+require('dotenv').config();
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 const PORT = process.env.PORT || 3000;
-const DATA_DIR = path.join(__dirname, "data");
-const SEED_FILE = path.join(DATA_DIR, "questions-seed.json");
 
-// Asegurar que la carpeta data exista
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
+// Configuración de conexión a MySQL
+const dbConfig = {
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASS,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT || 3306,
+};
 
-// Cargar preguntas iniciales
-let questions = [];
-try {
-  if (fs.existsSync(SEED_FILE)) {
-    const rawData = fs.readFileSync(SEED_FILE, "utf8");
-    questions = JSON.parse(rawData);
-    console.log(
-      `[Backend] Se cargaron ${questions.length} preguntas desde ${SEED_FILE}`,
-    );
-  } else {
-    // Si no existe en data, intentar copiar el inicial de la raíz si existe
-    const rootSeed = path.join(__dirname, "questions-seed.json");
-    if (fs.existsSync(rootSeed)) {
-      const rawData = fs.readFileSync(rootSeed, "utf8");
-      questions = JSON.parse(rawData);
-      fs.writeFileSync(SEED_FILE, rawData);
-      console.log(
-        `[Backend] Se inicializó data/questions-seed.json desde la raíz`,
-      );
-    }
+let db;
+
+// Inicializar conexión y tablas
+async function initDatabase() {
+  try {
+    db = await mysql.createPool(dbConfig);
+    console.log("[Backend] Conectado a MySQL");
+
+    // Crear tablas si no existen
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        phone VARCHAR(20) UNIQUE NOT NULL,
+        cargo_nivel VARCHAR(50),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS questions (
+        id VARCHAR(50) PRIMARY KEY,
+        enunciado TEXT NOT NULL,
+        opciones JSON NOT NULL,
+        respuesta_correcta VARCHAR(255) NOT NULL,
+        tipo VARCHAR(50),
+        nivel_cargo VARCHAR(50),
+        ejes_tematicos JSON,
+        retroalimentacion_normativa TEXT,
+        vigencia_normativa DATE
+      )
+    `);
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS attempts (
+        id VARCHAR(100) PRIMARY KEY,
+        user_id INT,
+        score INT,
+        total_questions INT,
+        percentage INT,
+        passed BOOLEAN,
+        is_paid BOOLEAN DEFAULT FALSE,
+        answers JSON,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+      )
+    `);
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS payments (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        attempt_id VARCHAR(100),
+        transaction_reference VARCHAR(100) UNIQUE,
+        status VARCHAR(50) DEFAULT 'pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (attempt_id) REFERENCES attempts(id)
+      )
+    `);
+
+    console.log("[Backend] Tablas verificadas/creadas correctamente");
+  } catch (error) {
+    console.error("[Backend] Error inicializando base de datos:", error);
   }
-} catch (error) {
-  console.error("[Backend] Error cargando base de datos:", error);
 }
 
-let attempts = [];
+initDatabase();
 
-// Función utilitaria para mezclar y seleccionar un número aleatorio de preguntas (Fisher-Yates)
-function getRandomSubarray(arr, count) {
-  const shuffled = [...arr].sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, count);
-}
-
-// Endpoint de información y bienvenida
-app.get("/", (req, res) => {
-  res.json({
-    name: "Simulacro PGN API",
-    version: "1.0.0",
-    endpoints: [
-      "/api/v1/health",
-      "/api/v1/questions",
-      "/api/v1/exams/submit",
-      "/api/v1/payments/verify-bancolombia",
-    ],
-  });
-});
-
-// Endpoint de salud
-app.get("/api/v1/health", (req, res) => {
-  res.json({
-    status: "ok",
-    app: "Simulacro PGN Backend",
-    totalQuestionsInDatabase: questions.length,
-    timestamp: new Date(),
-  });
+// Endpoint de salud actualizado
+app.get("/api/v1/health", async (req, res) => {
+  try {
+    const [rows] = await db.query("SELECT COUNT(*) as count FROM questions");
+    res.json({
+      status: "ok",
+      app: "Simulacro PGN Backend",
+      totalQuestionsInDatabase: rows[0].count,
+      timestamp: new Date(),
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Database error", details: error.message });
+  }
 });
 
 // Obtener banco de preguntas con soporte para aleatorización y selección por tipo de prueba
