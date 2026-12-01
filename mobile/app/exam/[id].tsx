@@ -36,21 +36,25 @@ export default function ExamExecutionScreen() {
       });
       setQuestions(data.questions);
 
-      // Mezclar opciones al cargar las preguntas
+      // Mezclar opciones al cargar las preguntas mapeando con su clave original correcta
       const newShuffledOptions: Record<string, [string, string][]> = {};
       data.questions.forEach(q => {
-        const entries = Object.entries(q.opciones);
-        const keys = entries.map(e => e[0]);
-        const values = entries.map(e => e[1]);
-
-        // Barajar solo los valores
-        for (let i = values.length - 1; i > 0; i--) {
+        const entries = Object.entries(q.opciones) as [string, string][];
+        // Barajar las entradas completas [key, value] para que la respuesta correcta siga unida a su texto original
+        const shuffled = [...entries];
+        for (let i = shuffled.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [values[i], values[j]] = [values[j], values[i]];
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
 
-        // Re-asignar valores barajados a las llaves originales
-        newShuffledOptions[q.id] = keys.map((key, index) => [key, values[index]]);
+        // Asignar letras visuales fijas (A, B, C, D) pero manteniendo el vínculo con la clave real o actualizando la clave visual
+        // Si mostramos la letra visual (index 0, 1, 2, 3 -> A, B, C, D), debemos saber cuál de estas opciones es la respuesta correcta.
+        // Una forma limpia y robusta: guardar un arreglo de [displayKey, text, originalKey] o simplemente reasignar las letras A, B, C, D a las opciones barajadas y actualizar cuál es la respuesta correcta para esa pregunta.
+
+        newShuffledOptions[q.id] = shuffled.map(([origKey, text], idx) => {
+          const visualKey = ['A', 'B', 'C', 'D'][idx];
+          return [visualKey, text, origKey] as any;
+        });
       });
       setShuffledOptions(newShuffledOptions);
     } catch (error) {
@@ -170,14 +174,18 @@ export default function ExamExecutionScreen() {
         </Text>
 
         {/* Opciones */}
-        {(shuffledOptions[currentQuestion.id] || Object.entries(currentQuestion.opciones)).map(([key, value]) => {
+        {(shuffledOptions[currentQuestion.id] || Object.entries(currentQuestion.opciones).map(([k, v]) => [k, v, k])).map((item: any) => {
+          const visualKey = item[0];
+          const value = item[1];
+          const originalKey = item[2] || item[0];
+
           let bgColor = 'bg-white';
           let borderColor = 'border-gray-200';
 
-          // Verificación de si la opción seleccionada es la correcta
-          const isOptionCorrect = key === currentQuestion.respuesta_correcta;
+          const isOptionCorrect = originalKey === currentQuestion.respuesta_correcta;
+          const isSelected = selectedOption === originalKey;
 
-          if (selectedOption === key) {
+          if (isSelected) {
             if (showFeedback) {
               bgColor = isCorrect ? 'bg-green-50' : 'bg-red-50';
               borderColor = isCorrect ? 'border-green-500' : 'border-red-500';
@@ -186,20 +194,19 @@ export default function ExamExecutionScreen() {
               borderColor = 'border-blue-900';
             }
           } else if (showFeedback && isOptionCorrect) {
-            // Resaltar la correcta incluso si no fue la seleccionada
             bgColor = 'bg-green-50';
             borderColor = 'border-green-500';
           }
 
           return (
             <TouchableOpacity
-              key={key}
-              onPress={() => handleSelectOption(key)}
+              key={visualKey}
+              onPress={() => handleSelectOption(originalKey)}
               disabled={showFeedback}
               className={`p-4 mb-3 rounded-2xl border-2 flex-row items-center ${bgColor} ${borderColor}`}
             >
-              <View className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${selectedOption === key ? 'bg-blue-900' : 'bg-gray-100'}`}>
-                <Text className={`font-bold ${selectedOption === key ? 'text-white' : 'text-gray-500'}`}>{key}</Text>
+              <View className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${isSelected ? 'bg-blue-900' : 'bg-gray-100'}`}>
+                <Text className={`font-bold ${isSelected ? 'text-white' : 'text-gray-500'}`}>{visualKey}</Text>
               </View>
               <Text className="flex-1 text-gray-700 leading-5">{value}</Text>
             </TouchableOpacity>
