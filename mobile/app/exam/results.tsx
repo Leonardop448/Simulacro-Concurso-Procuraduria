@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS } from '../../src/constants/config';
+import { COLORS, APP_CONFIG } from '../../src/constants/config';
 import { apiService } from '../../src/services/apiService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -60,12 +60,12 @@ export default function ExamResultsScreen() {
         {!examResult.isPaid && (
           <View className="bg-amber-900/20 p-5 rounded-2xl border border-amber-500/30 mb-6">
             <Text className="text-amber-400 font-bold mb-2">
-              {isSimulacro ? "¡Obtén tu Informe Completo!" : "¿Quieres explicaciones detalladas?"}
+              {isSimulacro ? "¡Obtén tu Informe Completo!" : "¡Acceso Ilimitado!"}
             </Text>
             <Text className="text-slate-300 text-sm mb-4">
               {isSimulacro
                 ? "Realiza un único pago de $10.000 COP para recibir tu informe completo, análisis de puntos a mejorar, explicación detallada de cada respuesta errada con sustento normativo y la posibilidad de generar tu PDF."
-                : "Desbloquea las retroalimentaciones normativas y el desglose detallado realizando tu aporte único de $5.000 COP a Bancolombia."}
+                : "Quieres responder preguntas de manera ilimitada, y desbloquear las retroalimentaciones, realiza tu aporte único de $5.000 COP a Bancolombia."}
             </Text>
             <TouchableOpacity
               onPress={handleVerifyPayment}

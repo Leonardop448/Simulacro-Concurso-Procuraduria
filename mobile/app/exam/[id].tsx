@@ -184,7 +184,7 @@ export default function ExamExecutionScreen() {
         })}
 
         {/* Retroalimentación en Modo Estudio */}
-        {showFeedback && (
+        {showFeedback && mode === 'simulacro' && (
           <View className={`mt-4 p-5 rounded-3xl border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
             <Text className={`font-bold text-lg mb-2 ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
               {isCorrect ? '¡Correcto! (Verdadero)' : 'Respuesta Incorrecta (Falso)'}
