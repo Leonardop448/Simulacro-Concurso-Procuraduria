@@ -42,10 +42,10 @@ class ApiService {
   }
 
   // Enviar examen resuelto
-  async submitExam(answers: { questionId: string; selectedOption: string }[], userId: string): Promise<ExamAttempt> {
+  async submitExam(answers: { questionId: string; selectedOption: string }[], userId: string, mode: string): Promise<ExamAttempt> {
     return await this.request<ExamAttempt>('/exams/submit', {
       method: 'POST',
-      body: JSON.stringify({ answers, userId }),
+      body: JSON.stringify({ answers, userId, mode }),
     });
   }
 
