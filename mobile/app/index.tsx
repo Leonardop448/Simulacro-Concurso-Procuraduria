@@ -47,7 +47,7 @@ export default function HomeScreen() {
             onPress={() => router.push('/settings')}
             className="bg-slate-800 border border-slate-700 py-4 rounded-xl items-center active:bg-slate-700"
           >
-            <Text className="text-slate-300 font-semibold text-base">Configuración y Cuenta Bancolombia</Text>
+            <Text className="text-slate-300 font-semibold text-base">Configuración</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

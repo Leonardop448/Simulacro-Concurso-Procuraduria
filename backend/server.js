@@ -99,61 +99,115 @@ app.get("/api/v1/health", async (req, res) => {
   }
 });
 
-// Obtener banco de preguntas con soporte para aleatorización y selección por tipo de prueba
-app.get("/api/v1/questions", (req, res) => {
-  let result = [...questions];
+const fs = require("fs");
+const path = require("path");
+
+// ... (rest of imports remains the same)
+
+// Inicializar conexión y tablas
+async function initDatabase() {
+  try {
+    db = await mysql.createPool(dbConfig);
+    console.log("[Backend] Conectado a MySQL");
+
+    // Crear tablas
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        phone VARCHAR(20) UNIQUE NOT NULL,
+        cargo_nivel VARCHAR(50),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS questions (
+        id VARCHAR(50) PRIMARY KEY,
+        enunciado TEXT NOT NULL,
+        opciones JSON NOT NULL,
+        respuesta_correcta VARCHAR(255) NOT NULL,
+        tipo VARCHAR(50),
+        nivel_cargo JSON,
+        ejes_tematicos JSON,
+        retroalimentacion_normativa TEXT,
+        vigencia_normativa DATE
+      )
+    `);
+
+    // ... (tables attempts and payments remain same)
+
+    // Cargar preguntas desde JSON si la tabla está vacía
+    const [existingQuestions] = await db.query("SELECT COUNT(*) as count FROM questions");
+    if (existingQuestions[0].count === 0) {
+      const seedData = JSON.parse(fs.readFileSync(path.join(__dirname, "questions-seed.json"), "utf8"));
+      for (const q of seedData) {
+        await db.query(
+          "INSERT INTO questions (id, enunciado, opciones, respuesta_correcta, tipo, nivel_cargo, ejes_tematicos, retroalimentacion_normativa, vigencia_normativa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [q.id, q.enunciado, JSON.stringify(q.opciones), q.respuesta_correcta, q.type || 'conocimientos', JSON.stringify(q.nivel_cargo), JSON.stringify(q.ejes_tematicos), q.retroalimentacion_normativa, q.vigencia_normativa]
+        );
+      }
+      console.log(`[Backend] Se cargaron ${seedData.length} preguntas desde questions-seed.json a MySQL`);
+    }
+
+    console.log("[Backend] Tablas verificadas/creadas y datos semilla cargados");
+  } catch (error) {
+    console.error("[Backend] Error inicializando base de datos:", error);
+  }
+}
+
+// ... (initDatabase call)
+
+// Actualizar endpoint de preguntas para consultar MySQL
+app.get("/api/v1/questions", async (req, res) => {
   const { type, limit, cargo, eje } = req.query;
+  let query = "SELECT * FROM questions WHERE 1=1";
+  const params = [];
 
-  // Filtrar por tipo de prueba (conocimientos vs comportamentales)
   if (type === "comportamentales") {
-    result = result.filter(
-      (q) =>
-        q.type === "comportamentales" ||
-        (Array.isArray(q.ejes_tematicos) &&
-          q.ejes_tematicos.includes("comportamental")),
-    );
+    query += " AND (tipo = 'comportamentales' OR JSON_CONTAINS(ejes_tematicos, '\"comportamental\"'))";
   } else if (type === "conocimientos") {
-    result = result.filter(
-      (q) =>
-        q.type === "conocimientos" ||
-        (Array.isArray(q.ejes_tematicos) &&
-          !q.ejes_tematicos.includes("comportamental")),
-    );
+    query += " AND (tipo = 'conocimientos' OR NOT JSON_CONTAINS(ejes_tematicos, '\"comportamental\"'))";
   }
 
-  // Filtrar por nivel de cargo si se especifica
   if (cargo) {
-    result = result.filter(
-      (q) => q.nivel_cargo && q.nivel_cargo.includes(cargo),
-    );
+    query += " AND JSON_CONTAINS(nivel_cargo, ?)";
+    params.push(JSON.stringify(cargo));
   }
 
-  // Filtrar por eje temático si se especifica
   if (eje) {
-    result = result.filter(
-      (q) => q.ejes_tematicos && q.ejes_tematicos.includes(eje),
-    );
+    query += " AND JSON_CONTAINS(ejes_tematicos, ?)";
+    params.push(JSON.stringify(eje));
   }
 
-  // Mezclar preguntas (Randomize)
-  result = getRandomSubarray(result, result.length);
+  query += " ORDER BY RAND()";
 
-  // Definir límites por defecto según tipo de prueba PGN
   let finalLimit = parseInt(limit, 10);
   if (isNaN(finalLimit)) {
-    if (type === "conocimientos") finalLimit = 100;
-    else if (type === "comportamentales") finalLimit = 60;
-    else finalLimit = result.length;
+    finalLimit = type === "conocimientos" ? 100 : (type === "comportamentales" ? 60 : 500);
   }
+  query += " LIMIT ?";
+  params.push(finalLimit);
 
-  const selectedQuestions = result.slice(0, finalLimit);
+  try {
+    const [questions] = await db.query(query, params);
 
-  res.json({
-    totalAvailable: result.length,
-    selectedCount: selectedQuestions.length,
-    tipoPrueba: type || "general",
-    questions: selectedQuestions,
-  });
+    // Parsear JSON fields que vienen como string
+    const parsedQuestions = questions.map(q => ({
+        ...q,
+        opciones: typeof q.opciones === 'string' ? JSON.parse(q.opciones) : q.opciones,
+        nivel_cargo: typeof q.nivel_cargo === 'string' ? JSON.parse(q.nivel_cargo) : q.nivel_cargo,
+        ejes_tematicos: typeof q.ejes_tematicos === 'string' ? JSON.parse(q.ejes_tematicos) : q.ejes_tematicos
+    }));
+
+    res.json({
+      totalAvailable: parsedQuestions.length,
+      selectedCount: parsedQuestions.length,
+      tipoPrueba: type || "general",
+      questions: parsedQuestions,
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Error consultando preguntas", details: error.message });
+  }
 });
 
 // Agregar o actualizar pregunta (Administración)
