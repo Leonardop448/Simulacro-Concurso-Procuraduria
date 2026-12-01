@@ -11,27 +11,25 @@ const CARGOS = [
   { label: 'Asistencial', value: 'asistencial' },
 ];
 
-const TIPOS = [
-  { label: 'Conocimientos (Eliminatoria)', value: 'conocimientos' },
-  { label: 'Comportamentales (Clasificatoria)', value: 'comportamentales' },
+const MODOS = [
+  { label: 'Modo Estudio', value: 'study', description: 'Retroalimentación inmediata, máx 20 preguntas.' },
+  { label: 'Modo Simulacro', value: 'simulacro', description: 'Simulación real, resultados al finalizar.' },
 ];
 
 export default function PracticeConfigScreen() {
   const router = useRouter();
   const [cargo, setCargo] = useState('profesional');
-  const [tipo, setTipo] = useState('conocimientos');
-  const [isStudyMode, setIsStudyMode] = useState(false);
-  const [limit, setLimit] = useState(20);
+  const [modo, setModo] = useState('study'); // 'study' o 'simulacro'
 
   const startExam = () => {
     router.push({
       pathname: '/exam/[id]',
       params: {
         id: 'new',
-        type: tipo,
+        type: 'conocimientos', // O hacer selector de tipo si es necesario
         cargo: cargo,
-        mode: isStudyMode ? 'study' : 'simulacro',
-        limit: limit
+        mode: modo,
+        limit: modo === 'study' ? 20 : 100 // Lógica de límite según modo
       }
     });
   };
@@ -39,9 +37,14 @@ export default function PracticeConfigScreen() {
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
       <ScrollView className="p-4">
-        <Text className="text-2xl font-bold mb-6" style={{ color: COLORS.primary }}>
-          Configura tu práctica
-        </Text>
+        <View className="flex-row items-center mb-6">
+          <TouchableOpacity onPress={() => router.back()} className="mr-4">
+            <Text className="font-bold" style={{ color: COLORS.primary }}>← Volver</Text>
+          </TouchableOpacity>
+          <Text className="text-2xl font-bold" style={{ color: COLORS.primary }}>
+            Configura tu práctica
+          </Text>
+        </View>
 
         {/* Nivel de Cargo */}
         <View className="mb-6">
@@ -59,54 +62,19 @@ export default function PracticeConfigScreen() {
           </View>
         </View>
 
-        {/* Tipo de Prueba */}
-        <View className="mb-6">
-          <Text className="text-lg font-semibold mb-3 text-gray-700">Tipo de Prueba</Text>
-          {TIPOS.map((t) => (
+        {/* Modo de Práctica */}
+        <View className="mb-8">
+          <Text className="text-lg font-semibold mb-3 text-gray-700">Selecciona el Modo</Text>
+          {MODOS.map((m) => (
             <TouchableOpacity
-              key={t.value}
-              onPress={() => setTipo(t.value)}
-              className={`p-4 mb-2 rounded-xl border ${tipo === t.value ? 'bg-blue-50 border-blue-900' : 'bg-white border-gray-200'}`}
+              key={m.value}
+              onPress={() => setModo(m.value)}
+              className={`p-4 mb-3 rounded-2xl border ${modo === m.value ? 'bg-blue-50 border-blue-900' : 'bg-white border-gray-200'}`}
             >
-              <Text className={`font-medium ${tipo === t.value ? 'text-blue-900' : 'text-gray-700'}`}>{t.label}</Text>
+              <Text className="font-bold text-gray-800">{m.label}</Text>
+              <Text className="text-gray-500 text-sm">{m.description}</Text>
             </TouchableOpacity>
           ))}
-        </View>
-
-        {/* Modo de Práctica */}
-        <View className="bg-white p-4 rounded-2xl shadow-sm mb-6 border border-gray-100">
-          <View className="flex-row justify-between items-center mb-2">
-            <View>
-              <Text className="text-lg font-bold text-gray-800">Modo Estudio</Text>
-              <Text className="text-gray-500 text-xs">Retroalimentación inmediata</Text>
-            </View>
-            <Switch
-              value={isStudyMode}
-              onValueChange={setIsStudyMode}
-              trackColor={{ false: '#D1D5DB', true: COLORS.primary }}
-            />
-          </View>
-          <Text className="text-gray-600 text-sm italic">
-            {isStudyMode
-              ? "Verás la explicación normativa después de cada respuesta."
-              : "Simulación real. Verás resultados y retroalimentación al finalizar."}
-          </Text>
-        </View>
-
-        {/* Cantidad de preguntas */}
-        <View className="mb-8">
-          <Text className="text-lg font-semibold mb-3 text-gray-700">Preguntas: {limit}</Text>
-          <View className="flex-row gap-4">
-            {[10, 20, 50, 100].map(n => (
-              <TouchableOpacity
-                key={n}
-                onPress={() => setLimit(n)}
-                className={`flex-1 p-3 rounded-lg border items-center ${limit === n ? 'bg-gray-800 border-gray-800' : 'bg-white border-gray-300'}`}
-              >
-                <Text className={limit === n ? 'text-white font-bold' : 'text-gray-600'}>{n}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
         </View>
 
         <TouchableOpacity
@@ -120,3 +88,4 @@ export default function PracticeConfigScreen() {
     </SafeAreaView>
   );
 }
+

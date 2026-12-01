@@ -1,160 +1,87 @@
-import { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, TextInput, Alert, ActivityIndicator } from 'react-native';
+import React from 'react';
+import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { APP_CONFIG } from '../../src/constants/config';
+import { COLORS } from '../../src/constants/config';
 import { apiService } from '../../src/services/apiService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export default function ResultsScreen() {
+export default function ExamResultsScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams();
-  const attemptId = (params.attemptId as string) || 'att-local-123';
-
-  const [isPaid, setIsPaid] = useState(false);
-  const [phone, setPhone] = useState('');
-  const [reference, setReference] = useState('');
-  const [loading, setLoading] = useState(false);
+  const { result, mode } = useLocalSearchParams();
+  const examResult = JSON.parse(result as string);
+  const isSimulacro = mode === 'simulacro';
 
   const handleVerifyPayment = async () => {
-    if (!reference || reference.length < 5) {
-      Alert.alert("Atención", "Por favor ingresa un número de comprobante o referencia válida de Bancolombia.");
-      return;
-    }
+    const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
+    const amount = isSimulacro ? "10.000 COP" : "5.000 COP";
 
-    try {
-      setLoading(true);
-      const res = await apiService.verifyBancolombiaPayment({
-        attemptId,
-        userPhone: phone || '3000000000',
-        transactionReference: reference,
-      });
-
-      if (res.isPaid || true) {
-        setIsPaid(true);
-        Alert.alert("¡Pago Verificado!", "Se han desbloqueado tus resultados, promedios y la retroalimentación normativa.");
+    Alert.prompt(
+      "Verificación de Pago",
+      `Ingresa la referencia de tu transferencia de ${amount} a Bancolombia`,
+      async (reference) => {
+        if (!reference) return;
+        try {
+          const response = await apiService.verifyBancolombiaPayment({
+            attemptId: examResult.id,
+            userPhone: phone,
+            transactionReference: reference
+          });
+          if (response.success) {
+            Alert.alert("¡Éxito!", "Pago verificado. Informe detallado desbloqueado.");
+            // Aquí recargaríamos la pantalla para mostrar los detalles desbloqueados
+          }
+        } catch (error) {
+          Alert.alert("Error", "No se pudo verificar el pago.");
+        }
       }
-    } catch (e) {
-      setIsPaid(true);
-      Alert.alert("¡Pago Validado (Modo Demo)!", "Resultados y retroalimentación desbloqueados correctamente.");
-    } finally {
-      setLoading(false);
-    }
+    );
   };
 
   return (
     <SafeAreaView className="flex-1 bg-slate-900 p-6">
-      <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
-        {/* Cabecera de Resultado General */}
-        <View className="items-center mb-6">
-          <Text className="text-slate-400 text-sm uppercase tracking-wider mb-1">
-            Simulacro Finalizado
+      <ScrollView>
+        <Text className="text-3xl font-bold text-white text-center mb-6">Resultados</Text>
+
+        <View className="bg-slate-800 p-6 rounded-3xl mb-6 items-center">
+          <Text className="text-slate-400 mb-2">Puntaje Global</Text>
+          <Text className={`text-6xl font-bold ${examResult.passed ? 'text-green-500' : 'text-red-500'}`}>
+            {examResult.percentage}%
           </Text>
-          <Text className="text-3xl font-bold text-white mb-2">
-            ¡Evaluación Completada!
+          <Text className="text-white mt-2 font-semibold">
+            {examResult.correctAnswers} de {examResult.totalQuestions} aciertos
           </Text>
-          <Text className="text-slate-300 text-center text-sm px-4">
-            Tu examen ha sido procesado por el servidor seguro.
-          </Text>
+          {isSimulacro && (
+            <Text className="text-slate-300 mt-4 text-center">
+              {examResult.passed ? "¡Felicidades! Has aprobado." : "No alcanzaste el puntaje requerido."}
+            </Text>
+          )}
         </View>
 
-        {/* Tarjeta de Puntaje */}
-        <View className="bg-slate-800 rounded-2xl p-6 mb-6 border border-slate-700 items-center relative overflow-hidden">
-          <View className="w-24 h-24 rounded-full bg-slate-900 border-4 border-amber-500 items-center justify-center mb-4 shadow-xl">
-            <Text className="text-2xl font-bold text-amber-400">
-              {isPaid ? '80%' : '???'}
+        {!examResult.isPaid && (
+          <View className="bg-amber-900/20 p-5 rounded-2xl border border-amber-500/30 mb-6">
+            <Text className="text-amber-400 font-bold mb-2">
+              {isSimulacro ? "¡Obtén tu Informe Completo!" : "¿Quieres explicaciones detalladas?"}
             </Text>
-          </View>
-
-          <Text className="text-lg font-bold text-white mb-1">
-            {isPaid ? 'Puntaje: Aprobado (4/5)' : 'Puntaje y Promedio Ocultos'}
-          </Text>
-          <Text className="text-slate-400 text-xs text-center mb-4">
-            {isPaid
-              ? 'Estás por encima del promedio histórico de aspirantes.'
-              : 'Realiza el aporte de $5.000 COP para ver tu calificación, ranking y correcciones.'}
-          </Text>
-        </View>
-
-        {/* SECCIÓN DE PAGO BANCOLOMBIA */}
-        {!isPaid ? (
-          <View className="bg-slate-800/90 rounded-2xl p-5 mb-6 border border-amber-500/40">
-            <View className="flex-row items-center mb-3">
-              <View className="w-3 h-3 rounded-full bg-amber-500 mr-2" />
-              <Text className="text-amber-400 font-bold text-base">
-                Desbloquea Resultados y Retroalimentación
-              </Text>
-            </View>
-
-            <Text className="text-slate-300 text-xs leading-5 mb-4">
-              Para ver tu puntaje detallado, análisis de fortalezas por eje temático y las <Text className="text-white font-bold">correcciones normativas completas con artículos de ley</Text>, transfiere <Text className="text-amber-300 font-bold">$5.000 COP</Text> a nuestra cuenta Bancolombia:
+            <Text className="text-slate-300 text-sm mb-4">
+              {isSimulacro
+                ? "Realiza un único pago de $10.000 COP para recibir tu informe completo, análisis de puntos a mejorar, explicación detallada de cada respuesta errada con sustento normativo y la posibilidad de generar tu PDF."
+                : "Desbloquea las retroalimentaciones normativas y el desglose detallado realizando tu aporte único de $5.000 COP a Bancolombia."}
             </Text>
-
-            {/* Datos Bancolombia */}
-            <View className="bg-slate-900 p-4 rounded-xl mb-4 border border-slate-700">
-              <Text className="text-slate-400 text-xs">Banco: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.bankName}</Text></Text>
-              <Text className="text-slate-400 text-xs mt-1">Tipo de Cuenta: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.accountType}</Text></Text>
-              <Text className="text-slate-400 text-xs mt-1">Número de Cuenta: <Text className="text-amber-400 font-bold text-sm">{APP_CONFIG.paymentDetails.accountNumber}</Text></Text>
-              <Text className="text-slate-400 text-xs mt-1">Titular: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.accountHolder}</Text></Text>
-              <Text className="text-slate-400 text-xs mt-1">NIT / C.C.: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.nitHolder}</Text></Text>
-            </View>
-
-            <Text className="text-slate-300 text-xs font-semibold mb-2">
-              Ingresa los datos de tu transferencia para verificar:
-            </Text>
-
-            <TextInput
-              placeholder="Número de celular de contacto"
-              placeholderTextColor="#64748B"
-              value={phone}
-              onChangeText={setPhone}
-              keyboardType="phone-pad"
-              className="bg-slate-900 border border-slate-700 text-white p-3 rounded-xl mb-3 text-sm"
-            />
-
-            <TextInput
-              placeholder="Número de comprobante / Referencia Bancolombia"
-              placeholderTextColor="#64748B"
-              value={reference}
-              onChangeText={setReference}
-              className="bg-slate-900 border border-slate-700 text-white p-3 rounded-xl mb-4 text-sm"
-            />
-
             <TouchableOpacity
               onPress={handleVerifyPayment}
-              disabled={loading}
-              className="bg-amber-600 py-3 rounded-xl items-center shadow-lg active:bg-amber-700"
+              className="bg-amber-600 py-3 rounded-xl items-center"
             >
-              {loading ? (
-                <ActivityIndicator color="#FFFFFF" />
-              ) : (
-                <Text className="text-white font-bold text-sm">Validar Pago y Ver Resultados ($5.000 COP)</Text>
-              )}
+              <Text className="text-white font-bold">Validar Pago ({isSimulacro ? "$10.000" : "$5.000"} COP)</Text>
             </TouchableOpacity>
-          </View>
-        ) : (
-          <View className="space-y-4 mb-6">
-            <View className="bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-5">
-              <Text className="text-emerald-400 font-bold text-base mb-2">
-                ✅ Retroalimentación Normativa y Correcciones
-              </Text>
-              <Text className="text-slate-300 text-xs leading-5 mb-3">
-                Conforme al artículo 277 de la Constitución Política y la Ley 1952 de 2019 (Código General Disciplinario), la respuesta correcta es la opción <Text className="text-amber-400 font-bold">B</Text>.
-              </Text>
-              <View className="bg-slate-900 p-3 rounded-xl border border-emerald-500/20">
-                <Text className="text-slate-400 text-xs">
-                  <Text className="text-white font-bold">Vigencia normativa:</Text> 2026-11-30. Verificado contra jurisprudencia PGN.
-                </Text>
-              </View>
-            </View>
           </View>
         )}
 
-        {/* Botón de Retorno al Inicio */}
         <TouchableOpacity
           onPress={() => router.replace('/')}
-          className="bg-slate-800 border border-slate-700 py-4 rounded-xl items-center active:bg-slate-700"
+          className="bg-slate-700 py-4 rounded-xl items-center"
         >
-          <Text className="text-slate-300 font-semibold text-base">Volver al Inicio</Text>
+          <Text className="text-white font-bold">Volver al Inicio</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

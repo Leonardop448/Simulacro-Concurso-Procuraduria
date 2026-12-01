@@ -56,7 +56,12 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-slate-900 p-6">
-      <Text className="text-2xl font-bold text-white mb-6">Configuración</Text>
+      <View className="flex-row items-center mb-6">
+        <TouchableOpacity onPress={() => router.back()} className="mr-4">
+          <Text className="text-blue-400 font-bold">← Volver</Text>
+        </TouchableOpacity>
+        <Text className="text-2xl font-bold text-white">Configuración</Text>
+      </View>
 
       <Text className="text-slate-400 mb-2">Número de teléfono (identificador)</Text>
       <TextInput
