@@ -11,6 +11,7 @@ export default function ExamExecutionScreen() {
   const router = useRouter();
 
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [shuffledOptions, setShuffledOptions] = useState<Record<string, [string, string][]>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -34,6 +35,13 @@ export default function ExamExecutionScreen() {
         limit: limitConfig
       });
       setQuestions(data.questions);
+
+      // Mezclar opciones al cargar las preguntas
+      const newShuffledOptions: Record<string, [string, string][]> = {};
+      data.questions.forEach(q => {
+        newShuffledOptions[q.id] = Object.entries(q.opciones).sort(() => Math.random() - 0.5);
+      });
+      setShuffledOptions(newShuffledOptions);
     } catch (error) {
       Alert.alert('Error', 'No se pudieron cargar las preguntas del servidor.');
       router.back();
@@ -151,39 +159,37 @@ export default function ExamExecutionScreen() {
         </Text>
 
         {/* Opciones */}
-        {Object.entries(currentQuestion.opciones)
-          .sort(() => Math.random() - 0.5)
-          .map(([key, value]) => {
-            let bgColor = 'bg-white';
-            let borderColor = 'border-gray-200';
+        {(shuffledOptions[currentQuestion.id] || Object.entries(currentQuestion.opciones)).map(([key, value]) => {
+          let bgColor = 'bg-white';
+          let borderColor = 'border-gray-200';
 
-            if (selectedOption === key) {
-              if (showFeedback) {
-                bgColor = isCorrect ? 'bg-green-50' : 'bg-red-50';
-                borderColor = isCorrect ? 'border-green-500' : 'border-red-500';
-              } else {
-                bgColor = 'bg-blue-50';
-                borderColor = 'border-blue-900';
-              }
-            } else if (showFeedback && key === currentQuestion.respuesta_correcta) {
-              bgColor = 'bg-green-50';
-              borderColor = 'border-green-500';
+          if (selectedOption === key) {
+            if (showFeedback) {
+              bgColor = isCorrect ? 'bg-green-50' : 'bg-red-50';
+              borderColor = isCorrect ? 'border-green-500' : 'border-red-500';
+            } else {
+              bgColor = 'bg-blue-50';
+              borderColor = 'border-blue-900';
             }
+          } else if (showFeedback && key === currentQuestion.respuesta_correcta) {
+            bgColor = 'bg-green-50';
+            borderColor = 'border-green-500';
+          }
 
-            return (
-              <TouchableOpacity
-                key={key}
-                onPress={() => handleSelectOption(key)}
-                disabled={showFeedback}
-                className={`p-4 mb-3 rounded-2xl border-2 flex-row items-center ${bgColor} ${borderColor}`}
-              >
-                <View className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${selectedOption === key ? 'bg-blue-900' : 'bg-gray-100'}`}>
-                  <Text className={`font-bold ${selectedOption === key ? 'text-white' : 'text-gray-500'}`}>{key}</Text>
-                </View>
-                <Text className="flex-1 text-gray-700 leading-5">{value}</Text>
-              </TouchableOpacity>
-            );
-          })}
+          return (
+            <TouchableOpacity
+              key={key}
+              onPress={() => handleSelectOption(key)}
+              disabled={showFeedback}
+              className={`p-4 mb-3 rounded-2xl border-2 flex-row items-center ${bgColor} ${borderColor}`}
+            >
+              <View className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${selectedOption === key ? 'bg-blue-900' : 'bg-gray-100'}`}>
+                <Text className={`font-bold ${selectedOption === key ? 'text-white' : 'text-gray-500'}`}>{key}</Text>
+              </View>
+              <Text className="flex-1 text-gray-700 leading-5">{value}</Text>
+            </TouchableOpacity>
+          );
+        })}
 
         {/* Retroalimentación en Modo Estudio */}
         {showFeedback && mode === 'simulacro' && (
