@@ -191,60 +191,96 @@ app.post("/api/v1/questions", (req, res) => {
   });
 });
 
-// Enviar examen y calificar
-app.post("/api/v1/exams/submit", (req, res) => {
-  const { answers, userId } = req.body;
-
-  let correctCount = 0;
-  const evaluatedAnswers = (answers || []).map((ans) => {
-    const q = questions.find((item) => item.id === ans.questionId);
-    const isCorrect = q ? q.respuesta_correcta === ans.selectedOption : false;
-    if (isCorrect) correctCount++;
-    return {
-      questionId: ans.questionId,
-      selectedOption: ans.selectedOption,
-      isCorrect,
-    };
-  });
-
-  const total = answers && answers.length > 0 ? answers.length : 1;
-  const percentage = Math.round((correctCount / total) * 100);
-
-  const attempt = {
-    id: "att-" + Date.now(),
-    userId: userId || "anonymous",
-    score: percentage,
-    totalQuestions: total,
-    correctAnswers: correctCount,
-    percentage,
-    passed: percentage >= 70,
-    isPaid: false, // Requiere transferencia Bancolombia de $5.000 COP
-    answers: evaluatedAnswers,
-    createdAt: new Date().toISOString(),
-  };
-
-  attempts.push(attempt);
-  res.json(attempt);
-});
-
-// Verificar pago Bancolombia ($5.000 COP)
-app.post("/api/v1/payments/verify-bancolombia", (req, res) => {
-  const { attemptId, userPhone, transactionReference } = req.body;
-
-  const attempt = attempts.find((a) => a.id === attemptId);
-  if (attempt) {
-    attempt.isPaid = true;
+// Endpoint: Registrar usuario
+app.post("/api/v1/users/register", async (req, res) => {
+  const { phone, cargo_nivel } = req.body;
+  if (!phone) {
+    return res.status(400).json({ error: "El número de teléfono es obligatorio." });
   }
 
-  console.log(
-    `[Pago Bancolombia recibido] Intento: ${attemptId}, Teléfono: ${userPhone}, Ref: ${transactionReference}, Monto: $5.000 COP`,
-  );
+  try {
+    // Intentar insertar o actualizar si ya existe
+    await db.query(
+      "INSERT INTO users (phone, cargo_nivel) VALUES (?, ?) ON DUPLICATE KEY UPDATE cargo_nivel = ?",
+      [phone, cargo_nivel, cargo_nivel]
+    );
 
-  res.json({
-    success: true,
-    isPaid: true,
-    message: "Pago verificado exitosamente y resultados desbloqueados.",
-  });
+    // Obtener el usuario registrado
+    const [rows] = await db.query("SELECT * FROM users WHERE phone = ?", [phone]);
+    res.json({ success: true, user: rows[0] });
+  } catch (error) {
+    res.status(500).json({ error: "Error al registrar usuario", details: error.message });
+  }
+});
+
+// Endpoint: Enviar examen y calificar (Actualizado para MySQL)
+app.post("/api/v1/exams/submit", async (req, res) => {
+  const { answers, userId } = req.body;
+
+  try {
+    // 1. Obtener todas las preguntas necesarias para calcular el resultado
+    const [questions] = await db.query("SELECT * FROM questions");
+
+    let correctCount = 0;
+    const evaluatedAnswers = (answers || []).map((ans) => {
+      const q = questions.find((item) => item.id == ans.questionId);
+      const isCorrect = q ? q.respuesta_correcta == ans.selectedOption : false;
+      if (isCorrect) correctCount++;
+      return {
+        questionId: ans.questionId,
+        selectedOption: ans.selectedOption,
+        isCorrect,
+      };
+    });
+
+    const total = answers && answers.length > 0 ? answers.length : 1;
+    const percentage = Math.round((correctCount / total) * 100);
+
+    const attemptId = "att-" + Date.now();
+
+    // 2. Guardar intento en MySQL
+    await db.query(
+      "INSERT INTO attempts (id, user_id, score, total_questions, percentage, passed, answers) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [attemptId, userId, percentage, total, percentage, percentage >= 70, JSON.stringify(evaluatedAnswers)]
+    );
+
+    res.json({
+      id: attemptId,
+      score: percentage,
+      totalQuestions: total,
+      correctAnswers: correctCount,
+      percentage,
+      passed: percentage >= 70,
+      isPaid: false,
+      createdAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Error al procesar examen", details: error.message });
+  }
+});
+
+// Endpoint: Verificar pago Bancolombia (Actualizado para MySQL)
+app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
+  const { attemptId, userPhone, transactionReference } = req.body;
+
+  try {
+    // 1. Marcar intento como pagado
+    await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
+
+    // 2. Registrar pago
+    await db.query(
+      "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'verified')",
+      [attemptId, transactionReference]
+    );
+
+    res.json({
+      success: true,
+      isPaid: true,
+      message: "Pago verificado exitosamente y resultados desbloqueados.",
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Error al verificar pago", details: error.message });
+  }
 });
 
 app.listen(PORT, "0.0.0.0", () => {

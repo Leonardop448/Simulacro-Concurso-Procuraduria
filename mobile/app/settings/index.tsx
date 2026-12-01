@@ -1,59 +1,97 @@
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, { useState, useEffect } from 'react';
+import { View, Text, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useRouter } from 'expo-router';
 import { APP_CONFIG } from '../../src/constants/config';
 
 export default function SettingsScreen() {
   const router = useRouter();
+  const [phone, setPhone] = useState('');
+  const [cargoNivel, setCargoNivel] = useState('Profesional'); // Valor por defecto
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    // Cargar datos previos si existen
+    const loadData = async () => {
+      const storedPhone = await AsyncStorage.getItem('userPhone');
+      const storedCargo = await AsyncStorage.getItem('userCargo');
+      if (storedPhone) setPhone(storedPhone);
+      if (storedCargo) setCargoNivel(storedCargo);
+    };
+    loadData();
+  }, []);
+
+  const handleSave = async () => {
+    if (!phone) {
+      Alert.alert('Error', 'Por favor ingresa tu número de teléfono.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${APP_CONFIG.apiBaseUrl}/users/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, cargo_nivel: cargoNivel }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        await AsyncStorage.setItem('userPhone', phone);
+        await AsyncStorage.setItem('userCargo', cargoNivel);
+        await AsyncStorage.setItem('userId', data.user.id.toString());
+        Alert.alert('Éxito', 'Perfil guardado correctamente.');
+        router.back();
+      } else {
+        Alert.alert('Error', 'No se pudo guardar el perfil.');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Error de conexión con el servidor.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-slate-900 p-6">
-      <ScrollView contentContainerStyle={{ paddingBottom: 30 }}>
-        {/* Header */}
-        <View className="flex-row items-center mb-6">
-          <TouchableOpacity onPress={() => router.back()} className="mr-4">
-            <Text className="text-amber-400 font-semibold text-base">← Volver</Text>
+      <Text className="text-2xl font-bold text-white mb-6">Configuración</Text>
+
+      <Text className="text-slate-400 mb-2">Número de teléfono (identificador)</Text>
+      <TextInput
+        className="bg-slate-800 text-white p-4 rounded-xl mb-6 border border-slate-700"
+        placeholder="Ej: 3001234567"
+        placeholderTextColor="#64748b"
+        value={phone}
+        onChangeText={setPhone}
+        keyboardType="phone-pad"
+      />
+
+      <Text className="text-slate-400 mb-2">Nivel de cargo objetivo</Text>
+      <View className="flex-row flex-wrap gap-2 mb-8">
+        {['Asistencial', 'Técnico', 'Profesional', 'Asesor'].map((nivel) => (
+          <TouchableOpacity
+            key={nivel}
+            onPress={() => setCargoNivel(nivel)}
+            className={`p-3 rounded-lg ${cargoNivel === nivel ? 'bg-amber-600' : 'bg-slate-800 border border-slate-700'}`}
+          >
+            <Text className="text-white">{nivel}</Text>
           </TouchableOpacity>
-          <Text className="text-xl font-bold text-white">Configuración y Pagos</Text>
-        </View>
+        ))}
+      </View>
 
-        {/* Tarjeta de Cuenta Bancolombia */}
-        <View className="bg-slate-800 rounded-2xl p-5 mb-6 border border-slate-700">
-          <Text className="text-amber-400 font-bold text-base mb-2">
-            🏦 Cuenta Bancolombia Oficial
-          </Text>
-          <Text className="text-slate-300 text-xs leading-5 mb-4">
-            Para desbloquear de forma permanente los puntajes y retroalimentaciones detalladas de tus simulacros, puedes transferir en cualquier momento el valor de <Text className="text-white font-bold">$5.000 COP</Text> a la siguiente cuenta:
-          </Text>
-
-          <View className="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2">
-            <Text className="text-slate-400 text-xs">Banco: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.bankName}</Text></Text>
-            <Text className="text-slate-400 text-xs">Tipo: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.accountType}</Text></Text>
-            <Text className="text-slate-400 text-xs">Número: <Text className="text-amber-400 font-bold text-sm">{APP_CONFIG.paymentDetails.accountNumber}</Text></Text>
-            <Text className="text-slate-400 text-xs">Titular: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.accountHolder}</Text></Text>
-            <Text className="text-slate-400 text-xs">NIT: <Text className="text-white font-bold">{APP_CONFIG.paymentDetails.nitHolder}</Text></Text>
-          </View>
-        </View>
-
-        {/* Conexión VPS Easypanel */}
-        <View className="bg-slate-800 rounded-2xl p-5 mb-6 border border-slate-700">
-          <Text className="text-amber-400 font-bold text-base mb-2">
-            🌐 Servidor Backend (Easypanel VPS)
-          </Text>
-          <Text className="text-slate-300 text-xs leading-5 mb-3">
-            Las preguntas, banco de ítems y validaciones de pagos se sincronizan de forma segura con tu infraestructura en la nube.
-          </Text>
-          <View className="bg-slate-900 p-3 rounded-xl border border-slate-700">
-            <Text className="text-slate-400 text-xs">URL Base: <Text className="text-slate-300 font-mono text-xs">{APP_CONFIG.apiBaseUrl}</Text></Text>
-          </View>
-        </View>
-
-        <View className="items-center py-4">
-          <Text className="text-slate-500 text-xs">
-            {APP_CONFIG.appName} v{APP_CONFIG.version} • Todos los derechos reservados
-          </Text>
-        </View>
-      </ScrollView>
+      <TouchableOpacity
+        onPress={handleSave}
+        disabled={loading}
+        className="bg-amber-600 py-4 rounded-xl items-center"
+      >
+        {loading ? (
+          <ActivityIndicator color="white" />
+        ) : (
+          <Text className="text-white font-bold text-lg">Guardar Perfil</Text>
+        )}
+      </TouchableOpacity>
     </SafeAreaView>
   );
 }
