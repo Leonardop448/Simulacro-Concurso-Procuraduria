@@ -289,7 +289,10 @@ app.post("/api/v1/exams/submit", async (req, res) => {
       );
       const totalToday = rows[0].total || 0;
 
+      console.log(`[DEBUG] Modo Estudio. Usuario: ${userId}, Fecha: ${today}, Total preguntas hoy: ${totalToday}`);
+
       if (totalToday >= 20) {
+        console.log(`[DEBUG] Límite alcanzado para usuario ${userId}. Bloqueando.`);
         return res.json({
           limitReached: true,
           questionsUsedToday: totalToday
