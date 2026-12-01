@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Switch } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS } from '../../src/constants/config';
+import { COLORS, APP_CONFIG } from '../../src/constants/config';
 
 const CARGOS = [
   { label: 'Profesional', value: 'profesional' },
@@ -21,15 +21,32 @@ export default function PracticeConfigScreen() {
   const [cargo, setCargo] = useState('profesional');
   const [modo, setModo] = useState('study'); // 'study' o 'simulacro'
 
-  const startExam = () => {
+  const startExam = async () => {
+    if (modo === 'study') {
+      try {
+        const response = await fetch(`${APP_CONFIG.apiBaseUrl}/study-limit?userId=1`);
+        const data = await response.json();
+
+        if (data.limitReached) {
+          router.replace({
+            pathname: '/exam/results',
+            params: { result: JSON.stringify({ id: '', score: 0, percentage: 0, isPaid: false }), mode: 'study' }
+          });
+          return;
+        }
+      } catch (error) {
+        console.error("Error verificando límite:", error);
+      }
+    }
+
     router.push({
       pathname: '/exam/[id]',
       params: {
         id: 'new',
-        type: 'conocimientos', // O hacer selector de tipo si es necesario
+        type: 'conocimientos',
         cargo: cargo,
         mode: modo,
-        limit: modo === 'study' ? 20 : 100 // Lógica de límite según modo
+        limit: modo === 'study' ? 20 : 100
       }
     });
   };
