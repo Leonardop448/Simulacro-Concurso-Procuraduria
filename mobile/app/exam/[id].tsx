@@ -121,7 +121,7 @@ export default function ExamExecutionScreen() {
   const isCorrect = selectedOption === currentQuestion.respuesta_correcta;
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-slate-900">
       {/* Header / Progreso */}
       <View className="px-4 py-3 border-b border-gray-100 flex-row justify-between items-center">
         <Text className="font-bold text-gray-400">
