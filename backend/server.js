@@ -261,6 +261,44 @@ app.post("/api/v1/users/register", async (req, res) => {
   }
 });
 
+// Endpoint: Verificar límite de estudio (20 preguntas cada 24 horas)
+app.get("/api/v1/study-limit", async (req, res) => {
+  const { userId } = req.query;
+
+  if (!userId) {
+    return res.status(400).json({ error: "ID de usuario requerido" });
+  }
+
+  try {
+    const numericUserId = parseInt(userId);
+    if (isNaN(numericUserId)) {
+      return res.status(400).json({ error: "ID de usuario inválido" });
+    }
+
+    const now = new Date();
+    const date24hAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+
+    const [rows] = await db.query(
+      "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND created_at >= ? AND is_paid = FALSE",
+      [numericUserId, date24hAgo]
+    );
+
+    const total24h = rows[0].total || 0;
+    const limitReached = total24h >= 20;
+
+    res.json({
+      userId: numericUserId,
+      totalQuestions24h: total24h,
+      limitReached,
+      limit: 20,
+      canAttemptMore: !limitReached
+    });
+  } catch (error) {
+    console.error("[DEBUG] Error verificando límite de estudio:", error);
+    res.status(500).json({ error: "Error verificando límite", details: error.message });
+  }
+});
+
 // Endpoint: Enviar examen y calificar (Actualizado para MySQL)
 app.post("/api/v1/exams/submit", async (req, res) => {
   console.log("[DEBUG] Recibida solicitud submit. Body:", JSON.stringify(req.body));

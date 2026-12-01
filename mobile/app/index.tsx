@@ -1,10 +1,31 @@
 import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, useEffect } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { APP_CONFIG, COLORS } from "../src/constants/config";
+import { apiService } from "../src/services/apiService";
 
 export default function HomeScreen() {
   const router = useRouter();
+
+  const handleStartExam = async () => {
+    try {
+      const response = await fetch(`${APP_CONFIG.apiBaseUrl}/study-limit?userId=1`);
+      const data = await response.json();
+
+      if (data.limitReached) {
+        // Redirigir a resultados para invitar al pago
+        router.replace({
+          pathname: '/exam/results',
+          params: { result: JSON.stringify({ id: '', score: 0, percentage: 0, isPaid: false }), mode: 'study' }
+        });
+      } else {
+        router.push("/practice");
+      }
+    } catch (error) {
+      console.error("Error verificando límite:", error);
+      router.push("/practice");
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-slate-900 justify-between p-6">
