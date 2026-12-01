@@ -1,11 +1,18 @@
+import { Platform } from 'react-native';
+
+const DEFAULT_API_URL = Platform.select({
+  android: 'http://10.0.2.2:3000/api/v1',
+  default: 'http://localhost:3000/api/v1',
+});
+
 export const APP_CONFIG = {
   appName: "Simulacro PGN",
   appSubtitle: "Preparación Concursos de Méritos - Procuraduría General de la Nación",
   version: "1.0.0",
   bundleIdentifier: "com.procuraduria.simulacro",
   packageName: "com.procuraduria.simulacro",
-  // Conexión al backend (local por defecto, o variable de entorno para VPS Easypanel)
-  apiBaseUrl: process.env.EXPO_PUBLIC_API_URL || "http://localhost:3000/api/v1",
+  // Conexión al backend (10.0.2.2 en emulador Android para conectar al localhost de la máquina host)
+  apiBaseUrl: process.env.EXPO_PUBLIC_API_URL || DEFAULT_API_URL,
   paymentDetails: {
     bankName: "Bancolombia",
     accountType: "Ahorros",
