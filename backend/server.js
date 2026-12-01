@@ -146,7 +146,33 @@ async function initDatabase() {
       )
     `);
 
-    // ... (tables attempts and payments remain same)
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS attempts (
+        id VARCHAR(100) PRIMARY KEY,
+        user_id INT,
+        score INT,
+        total_questions INT,
+        percentage INT,
+        passed BOOLEAN,
+        is_paid BOOLEAN DEFAULT FALSE,
+        answers JSON,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+      )
+    `);
+
+    await db.query(`
+      CREATE TABLE IF NOT EXISTS payments (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        attempt_id VARCHAR(100),
+        user_id INT,
+        transaction_reference VARCHAR(100) UNIQUE,
+        status VARCHAR(50) DEFAULT 'pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (attempt_id) REFERENCES attempts(id),
+        FOREIGN KEY (user_id) REFERENCES users(id)
+      )
+    `);
 
     // Cargar preguntas desde JSON si la tabla está vacía
     const [existingQuestions] = await db.query("SELECT COUNT(*) as count FROM questions");
