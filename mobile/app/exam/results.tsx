@@ -14,11 +14,11 @@ export default function ExamResultsScreen() {
 
   const handleVerifyPayment = async () => {
     const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
-    const amount = isSimulacro ? "10.000 COP" : "5.000 COP";
+    const plan = isSimulacro ? APP_CONFIG.paymentDetails.plans.simulacro : APP_CONFIG.paymentDetails.plans.estudio;
 
     Alert.prompt(
       "Verificación de Pago",
-      `Ingresa la referencia de tu transferencia de ${amount} a Bancolombia`,
+      `Ingresa la referencia de tu transferencia de ${plan.amountFormatted} a Bancolombia`,
       async (reference) => {
         if (!reference) return;
         try {
@@ -28,8 +28,7 @@ export default function ExamResultsScreen() {
             transactionReference: reference
           });
           if (response.success) {
-            Alert.alert("¡Éxito!", "Pago verificado. Informe detallado desbloqueado.");
-            // Aquí recargaríamos la pantalla para mostrar los detalles desbloqueados
+            Alert.alert("¡Éxito!", "Pago verificado. Contenido desbloqueado.");
           }
         } catch (error) {
           Alert.alert("Error", "No se pudo verificar el pago.");

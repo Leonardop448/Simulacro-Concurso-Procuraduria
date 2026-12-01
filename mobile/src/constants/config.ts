@@ -16,11 +16,13 @@ export const APP_CONFIG = {
   paymentDetails: {
     bankName: "Bancolombia",
     accountType: "Ahorros",
-    accountNumber: "123-456789-01",
-    accountHolder: "Procuraduría Simulacro / EdTech",
-    nitHolder: "900.123.456-1",
-    amountCOP: 5000,
-    amountFormatted: "$5.000 COP"
+    accountNumber: "91293630343",
+    accountHolder: "Jose Leonardo Pulgarin C",
+    nitHolder: "1112768898-0",
+    plans: {
+      estudio: { amountCOP: 5000, amountFormatted: "$5.000 COP" },
+      simulacro: { amountCOP: 10000, amountFormatted: "$10.000 COP" }
+    }
   }
 };
 

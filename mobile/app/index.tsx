@@ -1,7 +1,7 @@
-import { View, Text, TouchableOpacity, ScrollView, Image } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { APP_CONFIG, COLORS } from '../src/constants/config';
+import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
+import { useRouter } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { APP_CONFIG, COLORS } from "../src/constants/config";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -12,7 +12,9 @@ export default function HomeScreen() {
         {/* Header institucional */}
         <View className="items-center mb-8">
           <Image
-            source={{ uri: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg/960px-Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg' }}
+            source={{
+              uri: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg/960px-Logo_tipo_Principal_Procuradur%C3%ADa_General_de_la_Naci%C3%B3n_2026.jpg",
+            }}
             className="w-48 h-24 mb-4"
             resizeMode="contain"
           />
@@ -25,29 +27,41 @@ export default function HomeScreen() {
         </View>
 
         {/* Tarjeta Informativa / Modelo de Negocio */}
-        <View className="bg-slate-800 rounded-2xl p-5 mb-6 border border-slate-700">
-          <Text className="text-amber-400 font-semibold text-lg mb-2">
+        <View className="w-full max-w-md self-center bg-slate-800 rounded-2xl p-5 mb-6 border border-slate-700 items-center">
+          <Text className="text-amber-400 font-semibold text-lg mb-2 text-center">
             ⚖️ Metodología Oficial
           </Text>
-          <Text className="text-slate-300 text-sm leading-6">
-            Presenta tus simulacros de preguntas tipo concurso de méritos sincronizadas directamente desde nuestro servidor seguro.
+          <Text className="text-slate-300 text-sm leading-6 text-center">
+            Presenta tus simulacros de preguntas tipo concurso de méritos
+            sincronizadas directamente desde nuestro servidor seguro.
           </Text>
+
+          <View className="mt-4 p-3 bg-slate-900 rounded-lg border border-slate-600">
+            <Text className="text-slate-400 text-[11px] text-center italic">
+              ⚠️ Aclaración: Esta plataforma es una herramienta de estudio. No
+              es posible predecir las preguntas oficiales de los concursos de
+              méritos. Este material tiene fines netamente educativos para
+              ayudar a familiarizarte con el formato y los temas.
+            </Text>
+          </View>
         </View>
 
         {/* Botones de Acción */}
-        <View className="space-y-4">
+        <View className="space-y-4 items-center">
           <TouchableOpacity
-            onPress={() => router.push('/practice')}
-            className="bg-amber-600 py-4 rounded-xl items-center shadow-lg active:bg-amber-700 mb-3"
+            onPress={() => router.push("/practice")}
+            className="bg-amber-600 py-4 px-12 rounded-xl items-center shadow-lg active:bg-amber-700"
           >
-            <Text className="text-white font-bold text-lg">Comenzar Simulacro</Text>
+            <Text className="text-white font-bold text-lg">Comenzar</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={() => router.push('/settings')}
-            className="bg-slate-800 border border-slate-700 py-4 rounded-xl items-center active:bg-slate-700"
+            onPress={() => router.push("/settings")}
+            className="bg-slate-800 border border-slate-700 py-4 px-6 rounded-xl items-center active:bg-slate-700"
           >
-            <Text className="text-slate-300 font-semibold text-base">Configuración</Text>
+            <Text className="text-slate-300 font-semibold text-base text-center">
+              Para conservar tus datos guarda tu perfil aquí
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -55,7 +69,8 @@ export default function HomeScreen() {
       {/* Footer */}
       <View className="items-center py-2">
         <Text className="text-slate-500 text-xs">
-          Versión {APP_CONFIG.version} • Conectado a Easypanel VPS
+          Versión {APP_CONFIG.version} • UnIngeniero Co •{" "}
+          {new Date().getFullYear()}
         </Text>
       </View>
     </SafeAreaView>

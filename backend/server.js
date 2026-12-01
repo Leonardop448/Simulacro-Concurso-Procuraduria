@@ -263,45 +263,50 @@ app.post("/api/v1/users/register", async (req, res) => {
 
 // Endpoint: Enviar examen y calificar (Actualizado para MySQL)
 app.post("/api/v1/exams/submit", async (req, res) => {
-  const { answers, userId } = req.body;
+  const { answers, userId, mode } = req.body;
 
   try {
     // 1. Obtener todas las preguntas necesarias para calcular el resultado
-    const [questions] = await db.query("SELECT * FROM questions");
+    const [questionsFromDb] = await db.query("SELECT * FROM questions");
 
     let correctCount = 0;
     const evaluatedAnswers = (answers || []).map((ans) => {
-      const q = questions.find((item) => item.id == ans.questionId);
+      const q = questionsFromDb.find((item) => item.id == ans.questionId);
       const isCorrect = q ? q.respuesta_correcta == ans.selectedOption : false;
       if (isCorrect) correctCount++;
-      return {
-        questionId: ans.questionId,
-        selectedOption: ans.selectedOption,
-        isCorrect,
-      };
+      return { questionId: ans.questionId, selectedOption: ans.selectedOption, isCorrect };
     });
 
     const total = answers && answers.length > 0 ? answers.length : 1;
     const percentage = Math.round((correctCount / total) * 100);
-
     const attemptId = "att-" + Date.now();
 
-    // 2. Guardar intento en MySQL
+    // Guardar intento
     await db.query(
-      "INSERT INTO attempts (id, user_id, score, total_questions, percentage, passed, answers) VALUES (?, ?, ?, ?, ?, ?, ?)",
-      [attemptId, userId, percentage, total, percentage, percentage >= 70, JSON.stringify(evaluatedAnswers)]
+      "INSERT INTO attempts (id, user_id, score, total_questions, percentage, passed, answers, is_paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [attemptId, userId, percentage, total, percentage, percentage >= 70, JSON.stringify(evaluatedAnswers), false]
     );
 
-    res.json({
-      id: attemptId,
-      score: percentage,
-      totalQuestions: total,
-      correctAnswers: correctCount,
-      percentage,
-      passed: percentage >= 70,
-      isPaid: false,
-      createdAt: new Date().toISOString(),
-    });
+    // Lógica para Modo Estudio: Contar preguntas hechas hoy
+    if (mode === 'study') {
+      const today = new Date().toISOString().split('T')[0];
+      const [rows] = await db.query(
+        "SELECT SUM(total_questions) as total FROM attempts WHERE user_id = ? AND DATE(created_at) = ? AND is_paid = FALSE",
+        [userId, today]
+      );
+      const totalToday = rows[0].total || 0;
+
+      return res.json({
+        id: attemptId,
+        score: percentage,
+        percentage,
+        isPaid: false,
+        questionsUsedToday: totalToday,
+        limitReached: totalToday >= 20
+      });
+    }
+
+    res.json({ id: attemptId, score: percentage, percentage, isPaid: false });
   } catch (error) {
     res.status(500).json({ error: "Error al procesar examen", details: error.message });
   }

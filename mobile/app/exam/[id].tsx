@@ -15,6 +15,8 @@ export default function ExamExecutionScreen() {
   const [loading, setLoading] = useState(true);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showFeedback, setShowFeedback] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
+  const [studyLimitMessage, setStudyLimitMessage] = useState('');
 
   useEffect(() => {
     loadQuestions();
@@ -26,7 +28,7 @@ export default function ExamExecutionScreen() {
       const data = await apiService.getQuestions({
         type: type as any,
         cargo: cargo as string,
-        limit: parseInt(limit as string) || 20
+        limit: 100 // Cargar un volumen grande para dar sensación de ilimitado
       });
       setQuestions(data.questions);
     } catch (error) {
@@ -39,21 +41,19 @@ export default function ExamExecutionScreen() {
 
   const handleSelectOption = (option: string) => {
     if (showFeedback) return;
-
     const questionId = questions[currentIndex].id;
     setAnswers(prev => ({ ...prev, [questionId]: option }));
-
     if (mode === 'study') {
       setShowFeedback(true);
     }
   };
 
-  const nextQuestion = () => {
+  const handleNext = async () => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
       setShowFeedback(false);
     } else {
-      finishExam();
+      await finishExam();
     }
   };
 
@@ -65,11 +65,18 @@ export default function ExamExecutionScreen() {
         selectedOption: option
       }));
 
-      const result = await apiService.submitExam(formattedAnswers, 'user-123');
+      const result = await apiService.submitExam(formattedAnswers, 'user-123', mode);
+
+      if (mode === 'study' && result.limitReached) {
+        setLimitReached(true);
+        setStudyLimitMessage(`Has alcanzado las 20 preguntas gratuitas de estudio hoy. Realiza un pago de $5.000 COP para continuar con preguntas ilimitadas.`);
+        setLoading(false);
+        return;
+      }
 
       router.replace({
         pathname: '/exam/results',
-        params: { result: JSON.stringify(result) }
+        params: { result: JSON.stringify(result), mode: mode }
       });
     } catch (error) {
       Alert.alert('Error', 'No se pudo enviar el examen.');
@@ -82,8 +89,28 @@ export default function ExamExecutionScreen() {
     return (
       <View className="flex-1 justify-center items-center bg-white">
         <ActivityIndicator size="large" color={COLORS.primary} />
-        <Text className="mt-4 text-gray-500">Cargando simulacro...</Text>
+        <Text className="mt-4 text-gray-500">Cargando...</Text>
       </View>
+    );
+  }
+
+  // Pantalla de límite alcanzado (Modo Estudio)
+  if (limitReached) {
+    return (
+      <SafeAreaView className="flex-1 bg-white p-6">
+        <Text className="text-center text-xl font-bold text-red-600 mb-4">
+          Límite Diario Alcanzado
+        </Text>
+        <Text className="text-center text-gray-700 mb-8">
+          {studyLimitMessage}
+        </Text>
+        <TouchableOpacity
+          onPress={() => router.replace('/')}
+          className="bg-red-600 py-4 rounded-xl items-center text-white font-bold"
+        >
+          Volver al Inicio
+        </TouchableOpacity>
+      </SafeAreaView>
     );
   }
 
@@ -97,8 +124,10 @@ export default function ExamExecutionScreen() {
     <SafeAreaView className="flex-1 bg-white">
       {/* Header / Progreso */}
       <View className="px-4 py-3 border-b border-gray-100 flex-row justify-between items-center">
-        <Text className="font-bold text-gray-400">Pregunta {currentIndex + 1} de {questions.length}</Text>
-        <TouchableOpacity onPress={() => Alert.alert('Salir', '¿Seguro que quieres abandonar?', [{text: 'Cancelar'}, {text: 'Salir', onPress: () => router.back()}])}>
+        <Text className="font-bold text-gray-400">
+          {mode === 'study' ? 'Modo Estudio' : `Pregunta ${currentIndex + 1} de ${questions.length}`}
+        </Text>
+        <TouchableOpacity onPress={() => router.back()}>
           <Text className="text-red-500 font-medium">Salir</Text>
         </TouchableOpacity>
       </View>
@@ -171,7 +200,7 @@ export default function ExamExecutionScreen() {
       <View className="p-5 border-t border-gray-100">
         {(mode === 'simulacro' || showFeedback) && (
           <TouchableOpacity
-            onPress={nextQuestion}
+            onPress={handleNext}
             className="bg-blue-900 p-4 rounded-2xl items-center"
             style={{ backgroundColor: COLORS.primary }}
           >
