@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, ScrollView, Alert, TextInput, Modal } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, APP_CONFIG } from '../../src/constants/config';
@@ -12,29 +12,39 @@ export default function ExamResultsScreen() {
   const examResult = JSON.parse(result as string);
   const isSimulacro = mode === 'simulacro';
 
-  const handleVerifyPayment = async () => {
-    const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
-    const plan = isSimulacro ? APP_CONFIG.paymentDetails.plans.simulacro : APP_CONFIG.paymentDetails.plans.estudio;
+  const [modalVisible, setModalVisible] = useState(false);
+  const [transactionRef, setTransactionRef] = useState('');
+  const [verifying, setVerifying] = useState(false);
 
-    Alert.prompt(
-      "Verificación de Pago",
-      `Ingresa la referencia de tu transferencia de ${plan.amountFormatted} a Bancolombia`,
-      async (reference) => {
-        if (!reference) return;
-        try {
-          const response = await apiService.verifyBancolombiaPayment({
-            attemptId: examResult.id,
-            userPhone: phone,
-            transactionReference: reference
-          });
-          if (response.success) {
-            Alert.alert("¡Éxito!", "Pago verificado. Contenido desbloqueado.");
-          }
-        } catch (error) {
-          Alert.alert("Error", "No se pudo verificar el pago.");
-        }
+  const handleVerifyPayment = async () => {
+    setModalVisible(true);
+  };
+
+  const submitVerification = async () => {
+    if (!transactionRef.trim()) {
+      Alert.alert("Error", "Ingresa la referencia de la transacción.");
+      return;
+    }
+
+    try {
+      setVerifying(true);
+      const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
+      const response = await apiService.verifyBancolombiaPayment({
+        attemptId: examResult.id || 'att-default',
+        userPhone: phone,
+        transactionReference: transactionRef.trim()
+      });
+      if (response.success) {
+        setModalVisible(false);
+        Alert.alert("¡Éxito!", "Pago verificado. Contenido desbloqueado.", [
+          { text: "OK", onPress: () => router.replace('/') }
+        ]);
       }
-    );
+    } catch (error) {
+      Alert.alert("Error", "No se pudo verificar el pago.");
+    } finally {
+      setVerifying(false);
+    }
   };
 
   return (
@@ -82,6 +92,48 @@ export default function ExamResultsScreen() {
         >
           <Text className="text-white font-bold">Volver al Inicio</Text>
         </TouchableOpacity>
+
+        {/* Modal de Validación de Pago */}
+        <Modal
+          animationType="slide"
+          transparent={true}
+          visible={modalVisible}
+          onRequestClose={() => setModalVisible(false)}
+        >
+          <View className="flex-1 justify-center items-center bg-black/70 p-5">
+            <View className="bg-slate-800 w-full max-w-md p-6 rounded-3xl border border-slate-700">
+              <Text className="text-xl font-bold text-white mb-2 text-center">Verificación de Pago Bancolombia</Text>
+              <Text className="text-slate-300 text-sm mb-4 text-center">
+                Ingresa la referencia o número de comprobante de tu transferencia de {isSimulacro ? "$10.000" : "$5.000"} COP.
+              </Text>
+
+              <TextInput
+                className="bg-slate-900 border border-slate-600 rounded-xl p-4 text-white mb-4"
+                placeholder="Ej. TRN-12345678"
+                placeholderTextColor="#94a3b8"
+                value={transactionRef}
+                onChangeText={setTransactionRef}
+              />
+
+              <TouchableOpacity
+                onPress={submitVerification}
+                disabled={verifying}
+                className="bg-amber-600 py-4 rounded-xl items-center mb-3"
+              >
+                <Text className="text-white font-bold">
+                  {verifying ? "Verificando..." : "Confirmar Referencia"}
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                onPress={() => setModalVisible(false)}
+                className="bg-slate-700 py-3 rounded-xl items-center"
+              >
+                <Text className="text-slate-300 font-semibold">Cancelar</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </Modal>
       </ScrollView>
     </SafeAreaView>
   );
