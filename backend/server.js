@@ -399,13 +399,13 @@ app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
     const host = req.get('host');
     const baseUrl = `${protocol}://${host}`;
 
-    // 3. Enviar correo a Leonardop448@hotmail.com con botones de Aprobar / Rechazar
+    // 3. Enviar correo al administrador (GMAIL_USER) con botones de Aprobar / Rechazar
     const approveUrl = `${baseUrl}/api/v1/payments/approve?paymentId=${paymentId}&attemptId=${attemptId || ''}&action=approve`;
     const rejectUrl = `${baseUrl}/api/v1/payments/approve?paymentId=${paymentId}&attemptId=${attemptId || ''}&action=reject`;
 
     const mailOptions = {
       from: process.env.GMAIL_USER,
-      to: 'Leonardop448@hotmail.com',
+      to: process.env.GMAIL_USER,
       subject: `🔔 Nueva Solicitud de Pago Bancolombia - Ref: ${transactionReference}`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f8; border-radius: 10px;">
