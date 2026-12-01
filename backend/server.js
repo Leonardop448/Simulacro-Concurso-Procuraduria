@@ -163,10 +163,12 @@ app.get("/api/v1/questions", async (req, res) => {
   let query = "SELECT * FROM questions WHERE 1=1";
   const params = [];
 
+  // Lógica de filtrado mejorada para equilibrar ejes temáticos
   if (type === "comportamentales") {
     query += " AND (tipo = 'comportamentales' OR JSON_CONTAINS(ejes_tematicos, '\"comportamental\"'))";
   } else if (type === "conocimientos") {
-    query += " AND (tipo = 'conocimientos' OR NOT JSON_CONTAINS(ejes_tematicos, '\"comportamental\"'))";
+    // Excluir explícitamente comportamentales para dar más peso a conocimientos
+    query += " AND tipo != 'comportamentales' AND NOT JSON_CONTAINS(ejes_tematicos, '\"comportamental\"')";
   }
 
   if (cargo) {
