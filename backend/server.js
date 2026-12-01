@@ -1,11 +1,21 @@
 const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2/promise");
+const nodemailer = require("nodemailer");
 require('dotenv').config();
 
 const app = express();
 app.use(express.json());
 app.use(cors());
+
+// Configurar transportador de Nodemailer con Gmail
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_PASS,
+  },
+});
 
 const PORT = process.env.PORT || 3000;
 
@@ -361,39 +371,121 @@ app.post("/api/v1/exams/submit", async (req, res) => {
   }
 });
 
-// Endpoint: Verificar pago Bancolombia (Actualizado para MySQL)
+// Endpoint: Solicitar verificación de pago Bancolombia (Envía correo al admin con botones de aprobación)
 app.post("/api/v1/payments/verify-bancolombia", async (req, res) => {
   const { attemptId, userPhone, transactionReference } = req.body;
 
   try {
-    console.log("[DEBUG] Verificando pago. attemptId:", attemptId, "ref:", transactionReference);
+    console.log("[DEBUG] Solicitud de pago recibida. attemptId:", attemptId, "ref:", transactionReference, "phone:", userPhone);
 
+    // 1. Registrar pago como PENDIENTE y dejar el intento como NO PAGADO (bloqueado)
+    let paymentId;
     if (attemptId && attemptId !== 'att-default') {
-      // 1. Marcar intento como pagado si existe
-      await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
-
-      // 2. Registrar pago
-      await db.query(
-        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'verified') ON DUPLICATE KEY UPDATE status='verified'",
+      const [result] = await db.query(
+        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (?, ?, 'pending') ON DUPLICATE KEY UPDATE status='pending'",
         [attemptId, transactionReference]
       );
+      paymentId = result.insertId;
     } else {
-      // Si viene de límite alcanzado sin attemptId, marcar los intentos recientes del usuario 1 como pagados
-      await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1 AND is_paid = FALSE");
-      await db.query(
-        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (NULL, ?, 'verified')",
+      const [result] = await db.query(
+        "INSERT INTO payments (attempt_id, transaction_reference, status) VALUES (NULL, ?, 'pending')",
         [transactionReference]
       );
+      paymentId = result.insertId;
+    }
+
+    // 2. Obtener URL base del servidor actual o usar la pública
+    const protocol = req.protocol;
+    const host = req.get('host');
+    const baseUrl = `${protocol}://${host}`;
+
+    // 3. Enviar correo a Leonardop448@hotmail.com con botones de Aprobar / Rechazar
+    const approveUrl = `${baseUrl}/api/v1/payments/approve?paymentId=${paymentId}&attemptId=${attemptId || ''}&action=approve`;
+    const rejectUrl = `${baseUrl}/api/v1/payments/approve?paymentId=${paymentId}&attemptId=${attemptId || ''}&action=reject`;
+
+    const mailOptions = {
+      from: process.env.GMAIL_USER,
+      to: 'Leonardop448@hotmail.com',
+      subject: `🔔 Nueva Solicitud de Pago Bancolombia - Ref: ${transactionReference}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f8; border-radius: 10px;">
+          <h2 style="color: #0F2C59;">Solicitud de Pago Simulacro PGN</h2>
+          <p>Se ha registrado un nuevo comprobante de transferencia:</p>
+          <ul style="background: white; padding: 15px; border-radius: 8px; list-style: none;">
+            <li><strong>Teléfono Usuario:</strong> ${userPhone || 'No registrado'}</li>
+            <li><strong>Referencia / Comprobante:</strong> ${transactionReference}</li>
+            <li><strong>ID de Intento:</strong> ${attemptId || 'Límite de Estudio'}</li>
+            <li><strong>Fecha:</strong> ${new Date().toLocaleString()}</li>
+          </ul>
+          <p style="margin-top: 20px;">Por favor, verifica en tu cuenta de Bancolombia si el dinero ha ingresado antes de aprobar.</p>
+          <div style="margin-top: 30px;">
+            <a href="${approveUrl}" style="background-color: #16a34a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-right: 15px;">APROBAR PAGO ✅</a>
+            <a href="${rejectUrl}" style="background-color: #dc2626; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">RECHAZAR ❌</a>
+          </div>
+        </div>
+      `,
+    };
+
+    if (process.env.GMAIL_USER && process.env.GMAIL_PASS) {
+      await transporter.sendMail(mailOptions);
+      console.log("[DEBUG] Correo de aprobación enviado exitosamente a Leonardop448@hotmail.com");
+    } else {
+      console.warn("[WARN] GMAIL_USER o GMAIL_PASS no configurados. No se pudo enviar el correo.");
     }
 
     res.json({
       success: true,
-      isPaid: true,
-      message: "Pago verificado exitosamente y resultados desbloqueados.",
+      isPaid: false,
+      pending: true,
+      message: "Comprobante enviado. Tu pago está pendiente de aprobación por el administrador.",
     });
   } catch (error) {
-    console.error("[DEBUG] Error al verificar pago:", error);
-    res.status(500).json({ error: "Error al verificar pago", details: error.message });
+    console.error("[DEBUG] Error al solicitar verificación de pago:", error);
+    res.status(500).json({ error: "Error al registrar solicitud de pago", details: error.message });
+  }
+});
+
+// Endpoint: Aprobar o Rechazar Pago (Vía enlace de correo)
+app.get("/api/v1/payments/approve", async (req, res) => {
+  const { paymentId, attemptId, action } = req.query;
+
+  try {
+    if (action === 'approve') {
+      // Marcar pago como aprobado
+      await db.query("UPDATE payments SET status = 'verified' WHERE id = ?", [paymentId]);
+
+      if (attemptId && attemptId !== 'att-default' && attemptId !== '') {
+        await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
+      } else {
+        await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1 AND is_paid = FALSE");
+      }
+
+      res.send(`
+        <html>
+          <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0fdf4;">
+            <h1 style="color: #16a34a;">¡Pago Aprobado Exitosamente! ✅</h1>
+            <p style="font-size: 18px; color: #374151;">El acceso ha sido desbloqueado para el usuario en la aplicación.</p>
+            <p style="color: #6b7280; margin-top: 30px;">Puedes cerrar esta ventana.</p>
+          </body>
+        </html>
+      `);
+    } else {
+      // Marcar pago como rechazado
+      await db.query("UPDATE payments SET status = 'rejected' WHERE id = ?", [paymentId]);
+
+      res.send(`
+        <html>
+          <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #fef2f2;">
+            <h1 style="color: #dc2626;">Pago Rechazado ❌</h1>
+            <p style="font-size: 18px; color: #374151;">El comprobante ha sido rechazado. El acceso permanecerá bloqueado.</p>
+            <p style="color: #6b7280; margin-top: 30px;">Puedes cerrar esta ventana.</p>
+          </body>
+        </html>
+      `);
+    }
+  } catch (error) {
+    console.error("[DEBUG] Error procesando aprobación de pago:", error);
+    res.status(500).send("Error procesando la solicitud.");
   }
 });
 

@@ -36,7 +36,7 @@ export default function ExamResultsScreen() {
       });
       if (response.success) {
         setModalVisible(false);
-        Alert.alert("¡Éxito!", "Pago verificado. Contenido desbloqueado.", [
+        Alert.alert("¡Solicitud Enviada!", "Tu comprobante ha sido enviado al administrador. En breve será verificado y se desbloqueará tu acceso.", [
           { text: "OK", onPress: () => router.replace('/') }
         ]);
       }
