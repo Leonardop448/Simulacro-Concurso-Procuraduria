@@ -39,7 +39,18 @@ export default function ExamExecutionScreen() {
       // Mezclar opciones al cargar las preguntas
       const newShuffledOptions: Record<string, [string, string][]> = {};
       data.questions.forEach(q => {
-        newShuffledOptions[q.id] = Object.entries(q.opciones).sort(() => Math.random() - 0.5);
+        const entries = Object.entries(q.opciones);
+        const keys = entries.map(e => e[0]);
+        const values = entries.map(e => e[1]);
+
+        // Barajar solo los valores
+        for (let i = values.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [values[i], values[j]] = [values[j], values[i]];
+        }
+
+        // Re-asignar valores barajados a las llaves originales
+        newShuffledOptions[q.id] = keys.map((key, index) => [key, values[index]]);
       });
       setShuffledOptions(newShuffledOptions);
     } catch (error) {
@@ -163,6 +174,9 @@ export default function ExamExecutionScreen() {
           let bgColor = 'bg-white';
           let borderColor = 'border-gray-200';
 
+          // Verificación de si la opción seleccionada es la correcta
+          const isOptionCorrect = key === currentQuestion.respuesta_correcta;
+
           if (selectedOption === key) {
             if (showFeedback) {
               bgColor = isCorrect ? 'bg-green-50' : 'bg-red-50';
@@ -171,7 +185,8 @@ export default function ExamExecutionScreen() {
               bgColor = 'bg-blue-50';
               borderColor = 'border-blue-900';
             }
-          } else if (showFeedback && key === currentQuestion.respuesta_correcta) {
+          } else if (showFeedback && isOptionCorrect) {
+            // Resaltar la correcta incluso si no fue la seleccionada
             bgColor = 'bg-green-50';
             borderColor = 'border-green-500';
           }
