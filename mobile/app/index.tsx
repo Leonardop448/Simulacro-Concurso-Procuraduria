@@ -70,7 +70,7 @@ export default function HomeScreen() {
         {/* Botones de Acción */}
         <View className="space-y-4 items-center">
           <TouchableOpacity
-            onPress={() => router.push("/practice")}
+            onPress={handleStartExam}
             className="py-4 px-12 rounded-xl items-center shadow-lg"
             style={{ backgroundColor: '#FEE600' }}
           >
