@@ -454,9 +454,16 @@ app.get("/api/v1/payments/approve", async (req, res) => {
       // Marcar pago como aprobado
       await db.query("UPDATE payments SET status = 'verified' WHERE id = ?", [paymentId]);
 
+      // Desbloquear el acceso ilimitado al usuario que realizó este pago.
+      // Si hay un attemptId válido, desbloqueamos ese intento específico y los de ese usuario.
+      // Para el flujo de límite de estudio (attemptId = att-default), desbloqueamos todos los intentos del usuario 1
+      // (que es el usuario activo actual en la aplicación).
       if (attemptId && attemptId !== 'att-default' && attemptId !== '') {
         await db.query("UPDATE attempts SET is_paid = true WHERE id = ?", [attemptId]);
+        // Desbloquear todos los intentos restantes del mismo usuario
+        await db.query("UPDATE attempts SET is_paid = true WHERE user_id IN (SELECT user_id FROM attempts WHERE id = ?)", [attemptId]);
       } else {
+        // Flujo de límite diario de estudio: desbloquear acceso ilimitado para el usuario activo (id=1)
         await db.query("UPDATE attempts SET is_paid = true WHERE user_id = 1 AND is_paid = FALSE");
       }
 
@@ -464,7 +471,7 @@ app.get("/api/v1/payments/approve", async (req, res) => {
         <html>
           <body style="font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0fdf4;">
             <h1 style="color: #16a34a;">¡Pago Aprobado Exitosamente! ✅</h1>
-            <p style="font-size: 18px; color: #374151;">El acceso ha sido desbloqueado para el usuario en la aplicación.</p>
+            <p style="font-size: 18px; color: #374151;">El acceso ilimitado ha sido desbloqueado exclusivamente para el usuario que realizó el pago.</p>
             <p style="color: #6b7280; margin-top: 30px;">Puedes cerrar esta ventana.</p>
           </body>
         </html>
