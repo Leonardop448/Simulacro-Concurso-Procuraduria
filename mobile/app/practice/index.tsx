@@ -12,7 +12,7 @@ const CARGOS = [
 ];
 
 const MODOS = [
-  { label: 'Modo Estudio', value: 'study', description: 'Retroalimentación inmediata, máx 20 preguntas.' },
+  { label: 'Modo Estudio', value: 'study', description: 'Retroalimentación inmediata.' },
   { label: 'Modo Simulacro', value: 'simulacro', description: 'Simulación real, resultados al finalizar.' },
 ];
 
