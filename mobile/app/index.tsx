@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
-import { useRouter, useEffect } from "expo-router";
+import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { APP_CONFIG, COLORS } from "../src/constants/config";
 import { apiService } from "../src/services/apiService";
 

@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiService } from '../../src/services/apiService';
 import { Question } from '../../src/types';
 import { COLORS } from '../../src/constants/config';
 
 export default function ExamExecutionScreen() {
   const { type, cargo, mode, limit } = useLocalSearchParams();
+  const examMode = Array.isArray(mode) ? mode[0] : (mode ?? 'simulacro');
   const router = useRouter();
 
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -92,9 +94,9 @@ export default function ExamExecutionScreen() {
       }));
 
       const userId = await AsyncStorage.getItem('userId') || '1';
-      const result = await apiService.submitExam(formattedAnswers, userId, mode);
+      const result = await apiService.submitExam(formattedAnswers, userId, examMode);
 
-      if (mode === 'study' && result.limitReached) {
+      if (examMode === 'study' && result.limitReached) {
         setLimitReached(true);
         setStudyLimitMessage(`Has alcanzado las 20 preguntas gratuitas de estudio hoy. Realiza un pago de $5.000 COP para continuar con preguntas ilimitadas.`);
         setLoading(false);
@@ -103,7 +105,7 @@ export default function ExamExecutionScreen() {
 
       router.replace({
         pathname: '/exam/results',
-        params: { result: JSON.stringify(result), mode: mode }
+        params: { result: JSON.stringify(result), mode: examMode }
       });
     } catch (error) {
       Alert.alert('Error', 'No se pudo enviar el examen.');

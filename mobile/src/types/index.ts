@@ -44,6 +44,7 @@ export interface ExamAttempt {
   percentage: number;
   passed: boolean;
   isPaid: boolean;
+  limitReached?: boolean;
   tipoPrueba: string;
   answers: {
     questionId: string;
