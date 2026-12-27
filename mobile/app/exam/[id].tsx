@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { apiService } from '../../src/services/apiService';
+import { ApiError, apiService } from '../../src/services/apiService';
 import { Question } from '../../src/types';
 import { COLORS } from '../../src/constants/config';
 
@@ -34,6 +33,7 @@ export default function ExamExecutionScreen() {
       const data = await apiService.getQuestions({
         type: type as any,
         cargo: cargo as string,
+        mode: examMode,
         limit: limitConfig
       });
       setQuestions(data.questions);
@@ -60,6 +60,11 @@ export default function ExamExecutionScreen() {
       });
       setShuffledOptions(newShuffledOptions);
     } catch (error) {
+      if (error instanceof ApiError && error.limitReached) {
+        setLimitReached(true);
+        setStudyLimitMessage('Has alcanzado las 20 preguntas gratuitas de estudio hoy. Realiza un pago de $5.000 COP para continuar con preguntas ilimitadas.');
+        return;
+      }
       Alert.alert('Error', 'No se pudieron cargar las preguntas del servidor.');
       router.back();
     } finally {
@@ -93,8 +98,7 @@ export default function ExamExecutionScreen() {
         selectedOption: option
       }));
 
-      const userId = await AsyncStorage.getItem('userId') || '1';
-      const result = await apiService.submitExam(formattedAnswers, userId, examMode);
+      const result = await apiService.submitExam(formattedAnswers, examMode);
 
       if (examMode === 'study' && result.limitReached) {
         setLimitReached(true);

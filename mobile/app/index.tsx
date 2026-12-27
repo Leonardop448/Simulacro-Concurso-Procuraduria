@@ -1,8 +1,7 @@
 import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { APP_CONFIG, COLORS } from "../src/constants/config";
+import { APP_CONFIG } from "../src/constants/config";
 import { apiService } from "../src/services/apiService";
 
 export default function HomeScreen() {
@@ -10,10 +9,7 @@ export default function HomeScreen() {
 
   const handleStartExam = async () => {
     try {
-      const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
-      const userId = await AsyncStorage.getItem('userId') || '1';
-      const response = await fetch(`${APP_CONFIG.apiBaseUrl}/study-limit?userId=${userId}`);
-      const data = await response.json();
+      const data = await apiService.getStudyLimit();
 
       if (data.limitReached) {
         // Redirigir a resultados para invitar al pago

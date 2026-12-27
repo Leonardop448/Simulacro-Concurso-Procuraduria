@@ -1,20 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Alert, TextInput, Modal } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS, APP_CONFIG } from '../../src/constants/config';
-import { apiService } from '../../src/services/apiService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { apiService } from '../../src/services/apiService';
 
 export default function ExamResultsScreen() {
   const router = useRouter();
   const { result, mode } = useLocalSearchParams();
-  const examResult = JSON.parse(result as string);
+
+  let examResult: any = { id: '', score: 0, percentage: 0, correctAnswers: 0, totalQuestions: 0, passed: false, isPaid: false };
+  try {
+    if (typeof result === 'string' && result) {
+      examResult = { ...examResult, ...JSON.parse(result) };
+    }
+  } catch {
+    // Mantener valores por defecto si el parámetro viene malformado
+  }
+
   const isSimulacro = mode === 'simulacro';
 
   const [modalVisible, setModalVisible] = useState(false);
+  const [userPhone, setUserPhone] = useState('');
   const [transactionRef, setTransactionRef] = useState('');
   const [verifying, setVerifying] = useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem('userPhone').then((stored) => {
+      if (stored) setUserPhone(stored);
+    });
+  }, []);
 
   const handleVerifyPayment = async () => {
     setModalVisible(true);
@@ -28,10 +43,9 @@ export default function ExamResultsScreen() {
 
     try {
       setVerifying(true);
-      const phone = await AsyncStorage.getItem('userPhone') || '3000000000';
       const response = await apiService.verifyBancolombiaPayment({
         attemptId: examResult.id || 'att-default',
-        userPhone: phone,
+        userPhone: userPhone.trim(),
         transactionReference: transactionRef.trim()
       });
       if (response.success) {
@@ -106,6 +120,15 @@ export default function ExamResultsScreen() {
               <Text className="text-slate-300 text-sm mb-4 text-center">
                 Ingresa la referencia o número de comprobante de tu transferencia de {isSimulacro ? "$10.000" : "$5.000"} COP.
               </Text>
+
+              <TextInput
+                className="bg-slate-900 border border-slate-600 rounded-xl p-4 text-white mb-3"
+                placeholder="Tu número de celular (opcional si ya lo guardaste)"
+                placeholderTextColor="#94a3b8"
+                value={userPhone}
+                onChangeText={setUserPhone}
+                keyboardType="phone-pad"
+              />
 
               <TextInput
                 className="bg-slate-900 border border-slate-600 rounded-xl p-4 text-white mb-4"
